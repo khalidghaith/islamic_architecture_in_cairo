@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter IV: Early Islamic Architecture in Cairo — Monuments</title>
+  <meta name="description" content="Bilingual architectural guide to Chapter IV (Early Islamic Architecture in Cairo) of Doris Behrens-Abouseif's Islamic Architecture in Cairo: Mosque of Amr, Nilometer at Rawda, and Mosque of Ibn Tulun." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111315'/%3E%3Cpath d='M16 7a7 7 0 0 0-7 7v11h14V14a7 7 0 0 0-7-7zm0 3a4 4 0 0 1 4 4v8h-8v-8a4 4 0 0 1 4-4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=4" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <div class="sticky-header">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html" aria-label="Cairo 632–1805 timeline">
+          <span id="brand-name" class="brand-name">Cairo</span>
+          <span id="brand-span" class="brand-span">632–1805</span>
+        </a>
+
+        <nav class="segmented" aria-label="Primary navigation">
+          <a id="nav-timeline" class="seg-btn" href="../index.html">Timeline</a>
+          <a id="nav-plates" class="seg-btn" href="../index.html">Plates</a>
+          <a id="nav-monuments" class="seg-btn active" href="early-islamic.html" aria-current="page">Monuments</a>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search-input" class="search-input" type="text" placeholder="Search monument, index [319], feature…" aria-label="Search monuments in this chapter" />
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+          </div>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language to Arabic">العربية</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sticky-chapters" aria-label="Book chapters navigation">
+      <div class="chapter-scroll">
+        <div id="chapter-strip" class="chapter-strip"></div>
+      </div>
+    </nav>
+  </div>
+
+  <section id="top" class="hero">
+    <p id="hero-eyebrow" class="hero-eyebrow">Part II &bull; Chapter IV &bull; pp. 47–57</p>
+    <h1 id="hero-title">Early Islamic Architecture in Cairo</h1>
+    <p id="hero-subtitle" class="hero-subtitle">
+      The three foundational monuments surveyed in Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989), tracing Cairo’s transition from al-Fusṭāṭ’s earliest congregational mosque to Abbasid engineering and Tulunid monumentality.
+    </p>
+  </section>
+
+  <main class="main">
+    <div id="utility-bar" class="utility-bar" role="region" aria-label="Monument filters">
+      <div class="utility-status">
+        <span id="results-count">Showing <strong>3</strong> of 3 monuments</span><span id="active-filter-note" class="utility-note"></span>
+      </div>
+
+      <div class="utility-controls">
+        <div class="select-wrap">
+          <select id="type-select" class="cat-select" aria-label="Filter by building type"></select>
+        </div>
+        <button id="reset-btn" class="reset-btn hidden" type="button">Reset</button>
+      </div>
+    </div>
+
+    <section id="monument-list" class="monument-list" aria-label="Early Islamic monuments"></section>
+
+    <div id="empty-state" class="empty-state hidden">
+      <h3 id="empty-title">No matching monuments</h3>
+      <p id="empty-desc">Try clearing your search or selecting All Types.</p>
+      <button id="empty-reset" class="nav-btn" type="button">Show all monuments</button>
+    </div>
+
+    <nav id="chapter-pager" class="chapter-pager" aria-label="Chapter pagination"></nav>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" id="modal">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close detail view">&times;</button>
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-plate-bar">
+        <span id="modal-plate-label"></span>
+        <span id="modal-era-label"></span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <div id="modal-date" class="modal-date"></div>
+        </div>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-caption" class="modal-caption"></p>
+        <p id="modal-text" class="modal-text"></p>
+        <div id="modal-source" class="modal-source-line"></div>
+      </div>
+      <div class="modal-nav">
+        <button id="modal-prev" class="nav-btn" type="button">&larr; Previous</button>
+        <span id="modal-pos" class="modal-pos"></span>
+        <button id="modal-next" class="nav-btn" type="button">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="top-btn" type="button" aria-label="Back to top">&uarr;</button>
+
+  <footer id="footer-content"></footer>
+
+  <script>
+    window.MONUMENT_CHAPTER = {
+      id: "early-islamic",
+      pageTitle: {
+        en: "Chapter IV: Early Islamic Architecture in Cairo — Monuments",
+        ar: "الفصل الرابع: العمارة الإسلامية المبكرة في القاهرة — الآثار"
+      },
+      eyebrow: {
+        en: "Part II • Chapter IV • pp. 47–57",
+        ar: "الجزء الثاني • الفصل الرابع • ص 47–57"
+      },
+      title: {
+        en: "Early Islamic Architecture in Cairo",
+        ar: "العمارة الإسلامية المبكرة في القاهرة"
+      },
+      subtitleHtml: {
+        en: "The three foundational monuments surveyed in Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989), tracing Cairo’s transition from al-Fusṭāṭ’s earliest congregational mosque to Abbasid engineering and Tulunid monumentality.",
+        ar: "المعالم التأسيسية الثلاثة التي يتناولها الفصل الرابع من كتاب دوريس بهرنس-أبو سيف <em>العمارة الإسلامية في القاهرة: مقدمة</em> (1989)، وتوثّق تحوّل القاهرة من أول مسجد جامع بالفسطاط إلى الهندسة العباسية والعمارة الطولونية الصرحية."
+      },
+      types: [
+        {
+          id: "mosque",
+          label: { en: "Congregational Mosques", ar: "مساجد جامعة" }
+        },
+        {
+          id: "hydraulic",
+          label: { en: "Hydraulic Structures", ar: "منشآت هيدروليكية" }
+        }
+      ],
+      monuments: [
+        {
+          id: "amr",
+          index: "319",
+          date: "641/2",
+          pageRef: { en: "pp. 47–50", ar: "ص 47–50" },
+          eraColor: "#B4532A",
+          typeId: "mosque",
+          photo: {
+            src: "https://upload.wikimedia.org/wikipedia/commons/a/a3/%D8%AC%D8%A7%D9%85%D8%B9_%D8%B9%D9%85%D8%B1%D9%88_%D8%A8%D9%86_%D8%A7%D9%84%D8%B9%D8%A7%D8%B5.jpg",
+            caption: {
+              en: "Courtyard and colonnaded sanctuary arcades of the Mosque of ʿAmr Ibn al-ʿĀṣ in Old Cairo, reflecting centuries of rebuilding on its original 641–642 site.",
+              ar: "صحن جامع عمرو بن العاص وأروقة بيت الصلاة ذات الأعمدة بمصر القديمة، وتُظهر طبقات الترميم وإعادة البناء المتعاقبة فوق موضعه الأصلي منذ عام 641–642."
+            },
+            credit: {
+              en: "Wikimedia Commons (Amr ibn al-As Mosque)",
+              ar: "ويكيميديا كومنز (جامع عمرو بن العاص)"
+            },
+            creditUrl: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"
+          },
+          en: {
+            title: "The Mosque of ʿAmr Ibn al-ʿĀṣ at Fusṭāṭ",
+            subtitle: "First mosque built in Egypt and Africa",
+            summary: "Founded immediately after the Muslim conquest beside the Roman Fortress of Babylon, the Mosque of ʿAmr anchored the new provincial capital of al-Fusṭāṭ. Repeatedly expanded, burnt, and rebuilt across more than a millennium, virtually nothing of the original seventh-century structure survives, yet its present footprint preserves the scale and urban role of early Islamic Egypt’s civic heart.",
+            patron: "ʿAmr ibn al-ʿĀṣ",
+            district: "al-Fusṭāṭ, Old Cairo",
+            typology: "Hypostyle Congregational Mosque",
+            materials: "Brick, limestone, spoliated Greco-Roman columns, timber roof",
+            features: [
+              {
+                title: "Original 641/2 Foundation",
+                text: "Built as a modest mudbrick rectangle (~29 × 17 m) with low palm-trunk supports and thatched palm-leaf roofing, lacking a courtyard, minaret, or concave mihrab; it served simultaneously as place of prayer, court, and garrison center."
+              },
+              {
+                title: "Early Architectural Innovations",
+                text: "In 673, Governor Maslama added the earliest four corner towers (sawāmiʿ) to call prayer in Egypt. Under Qurra ibn Sharīk (711–12), the mosque gained Egypt’s first concave mihrab niche and wooden minbar."
+              },
+              {
+                title: "827 Expansion & Arcaded Plan",
+                text: "Governor ʿAbdallāh ibn Ṭāhir doubled the mosque’s area in 827 to roughly its current dimensions, establishing the multi-aisled hypostyle sanctuary arranged around a vast open courtyard."
+              },
+              {
+                title: "Surviving 1797 Rebuilding & Masonry",
+                text: "Following Crusader-era burning (1168), Mamluk repairs, and decay, the Mamluk amir Murād Bey rebuilt the sanctuary in 1797 using reused marble columns and pointed brick arcades parallel to the qibla wall."
+              }
+            ]
+          },
+          ar: {
+            title: "جامع عمرو بن العاص بالفسطاط",
+            subtitle: "أول مسجد أُسس في مصر وإفريقيا",
+            summary: "أُسّس الجامع عقب فتح مصر مباشرةً شمال حصن بابليون الروماني ليكون قلب العاصمة الجديدة «الفسطاط». ورغم تعرّضه للتوسعة والحرق وإعادة البناء مرارًا عبر أكثر من ألف عام—حتى لم يبقَ شيء يُذكر من بنائه الأول في القرن السابع—فإن مسقطه الحالي يحفظ رحابة الجامع ومكانته المركزية في العمران المصري الإسلامي المبكر.",
+            patron: "عمرو بن العاص",
+            district: "الفسطاط، مصر القديمة",
+            typology: "مسجد جامع ذو رواق أعمدة",
+            materials: "طوب، حجر جيري، أعمدة رخامية يونانية-رومانية معاد استخدامها، سقف خشبي",
+            features: [
+              {
+                title: "التأسيس الأول عام 641/642",
+                text: "شُيّد في بدايته مستطيلًا بسيطًا من اللبن (نحو 29 × 17 م) بسقف منخفض من جريد النخل فوق جذوعه، ودون صحن أو مئذنة أو محراب مجوّف؛ وجمع بين وظيفة المسجد ومقر القضاء وتجمع الجند."
+              },
+              {
+                title: "الابتكارات المعمارية المبكرة",
+                text: "في عام 673 أضاف الوالي مسلمة بن مخلد أربع صوامع في الأركان للآذان تُعد الأقدم من نوعها في مصر، كما أُضيف أول محراب مجوّف ومنبر خشبي في عهد الوالي قرة بن شريك (711–712)."
+              },
+              {
+                title: "توسعة عام 827 وتشكيل المسقط",
+                text: "ضاعف الوالي عبد الله بن طاهر مساحة الجامع عام 827 ليبلغ تقريبًا أبعاده الحالية، مرسّخًا تخطيط رواق الصلاة متعدد الأساكيب المحيط بصحن مكشوف واسع."
+              },
+              {
+                title: "إعادة بناء مراد بك عام 1797",
+                text: "عقب حريق الفسطاط (1168) وإصلاحات العصر المملوكي، أعاد الأمير المملوكي مراد بك تشييد بيت الصلاة عام 1797 معتمدًا على أعمدة رخامية معاد استخدامها وعقود مدببة موازية لجدار القبلة."
+              }
+            ]
+          }
+        },
+        {
+          id: "nilometer",
+          index: "79",
+          date: "861",
+          pageRef: { en: "pp. 50–51", ar: "ص 50–51" },
+          eraColor: "#B4532A",
+          typeId: "hydraulic",
+          photo: {
+            src: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Cairo_Nilometer_2.jpg",
+            caption: {
+              en: "Interior masonry shaft and central graduated octagonal marble column of the Abbasid Nilometer on the southern tip of Rawḍa Island (built 861).",
+              ar: "البئر الحجري الداخلي والعمود الرخامي المثمّن المدرّج في مقياس النيل العباسي بالطرف الجنوبي لجزيرة الروضة (بُني عام 861)."
+            },
+            credit: {
+              en: "Wikimedia Commons (Nilometer, Roda Island)",
+              ar: "ويكيميديا كومنز (مقياس النيل بالروضة)"
+            },
+            creditUrl: "https://commons.wikimedia.org/wiki/File:Cairo_Nilometer_2.jpg"
+          },
+          en: {
+            title: "The Nilometer at Rawḍa",
+            subtitle: "Oldest intact Islamic-era monument in Cairo",
+            summary: "Commissioned under the Abbasid Caliph al-Mutawakkil to measure the annual Nile flood and determine Egypt’s agricultural land tax (kharāj), the Nilometer on Rawḍa Island is the oldest preserved Islamic structure in Cairo still standing in its original form. Built by the Central Asian astronomer and engineer Aḥmad ibn Muḥammad al-Farghānī, it unites functional hydraulics with monumental Abbasid stonecraft.",
+            patron: "Abbasid Caliph al-Mutawakkil; engineer Aḥmad al-Farghānī",
+            district: "Southern tip of Rawḍa Island",
+            typology: "Hydraulic Measuring Well",
+            materials: "Dressed limestone masonry, octagonal marble column, carved timber",
+            features: [
+              {
+                title: "Stepped Stone Pit & Nile Tunnels",
+                text: "A deep, square stone-lined well communicates with the Nile through three subterranean horizontal conduits at varying elevations, allowing river water to rise evenly inside the chamber for accurate seasonal readings."
+              },
+              {
+                title: "Graduated Marble Column",
+                text: "At the center rises an octagonal marble shaft calibrated in cubits (dhirāʿ) and fingers (qīrāṭ). A flood reaching 16 cubits signaled sufficient inundation to open Cairo’s canals and celebrate the Wafāʾ al-Nīl festival."
+              },
+              {
+                title: "Earliest Surviving Pointed Arches",
+                text: "Its four interior recessed wall niches are crowned by carefully cut limestone pointed arches resting on engaged colonnettes—nearly three centuries before comparable pointed arches became widespread in medieval Europe."
+              },
+              {
+                title: "Kufic Epigraphy & Conical Dome",
+                text: "Original angular Kufic Qurʾānic inscriptions quoting rain and fertility verses ring the upper masonry walls. The painted timber conical roof above is a 19th-century restoration echoing the earlier Ottoman pavilion."
+              }
+            ]
+          },
+          ar: {
+            title: "مقياس النيل بجزيرة الروضة",
+            subtitle: "أقدم أثر إسلامي باقٍ على هيئته الأصلية في القاهرة",
+            summary: "أُنشئ المقياس بأمر الخليفة العباسي المتوكل على الله لرصد منسوب فيضان النيل السنوي وتحديد قيمة الخراج، ويُعد أقدم منشأة إسلامية محفوظة في القاهرة حتى اليوم. وأشرف على تصميمه العالم والمهندس أحمد بن محمد الفرغاني، فجمع ببراعة بين الدقة الهيدروليكية وفخامة البناء الحجري العباسي.",
+            patron: "الخليفة العباسي المتوكل؛ المهندس أحمد الفرغاني",
+            district: "الطرف الجنوبي لجزيرة الروضة",
+            typology: "منشأة هيدروليكية لقياس الفيضان",
+            materials: "حجر جيري مهذّب، عمود رخامي مثمّن، خشب منحوت",
+            features: [
+              {
+                title: "البئر الحجري والأنفاق المتصلة بالنيل",
+                text: "بئر مربع عميق مكسو بالحجر الجيري يتصل بمجرى النيل عبر ثلاثة أنفاق سفلية على مناسيب متدرّجة، تسمح بدخول الماء بسلاسة داخل الحجرة لتسجيل القراءة بدقة خلال موسم الفيضان."
+              },
+              {
+                title: "العمود الرخامي المدرّج",
+                text: "يتوسط البئر عمود رخامي مثمّن مقسّم إلى أذرع وقراريط. وكان بلوغ الفيضان 16 ذراعًا إشارةً إلى الوفاء الكافي لفتح الخليج والاحتفال بعيد «وفاء النيل»."
+              },
+              {
+                title: "أقدم العقود المدببة الباقية في مصر",
+                text: "تزدان جدران البئر الأربعة بتجاويف معقودة بعقود حجرية مدببة ترتكز على أعمدة صغيرة مدمجة، أي قبل نحو ثلاثة قرون من شيوع العقد المدبب في العمارة الأوروبية الوسيطة."
+              },
+              {
+                title: "النقوش الكوفية والقبة المخروطية",
+                text: "تحيط بالجزء العلوي من البئر كتابات قرآنية بالخط الكوفي الأصلي تضم آيات تتحدث عن المطر والخصب. أما السقف الخشبي المخروطي المزخرف فأُعيد بناؤه في القرن التاسع عشر محاكاةً للقبة العثمانية السابقة."
+              }
+            ]
+          }
+        },
+        {
+          id: "ibn-tulun",
+          index: "220",
+          date: "876–79",
+          pageRef: { en: "pp. 51–57", ar: "ص 51–57" },
+          eraColor: "#B5892A",
+          typeId: "mosque",
+          photo: {
+            src: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Kairo_Ibn_Tulun_Moschee_BW_4.jpg",
+            caption: {
+              en: "Expansive courtyard of the Mosque of Ibn Ṭūlūn (876–879), showing its brick arcades, central ablution pavilion rebuilt in 1296, and limestone spiral minaret.",
+              ar: "الصحن الواسع لجامع أحمد بن طولون (876–879)، وتظهر فيه الأروقة الآجرية، وقبة الفسقية المركزية المعاد بناؤها عام 1296، والمئذنة الحجرية ذات السلّم الخارجي."
+            },
+            credit: {
+              en: "Wikimedia Commons (Mosque of Ibn Tulun)",
+              ar: "ويكيميديا كومنز (جامع ابن طولون)"
+            },
+            creditUrl: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
+          },
+          en: {
+            title: "The Mosque of Ibn Ṭūlūn",
+            subtitle: "Samarra-inspired brick monumentality at al-Qaṭāʾiʿ",
+            summary: "Erected atop the limestone outcrop of Gebel Yashkur as the congregational centerpiece of Aḥmad ibn Ṭūlūn’s royal capital al-Qaṭāʾiʿ, this vast mosque survives remarkably intact in its original ninth-century form. Bringing imperial Abbasid architectural idioms from Samarra to Egypt, it introduced brick piers, sweeping open enclosures, and deeply carved stucco ornament to Cairo.",
+            patron: "Aḥmad ibn Ṭūlūn",
+            district: "al-Qaṭāʾiʿ, Gebel Yashkur",
+            typology: "Hypostyle Mosque with Ziyāda",
+            materials: "Fired red brick, carved stucco, sycamore wood, limestone minaret",
+            features: [
+              {
+                title: "Brick Piers & Pointed Arches",
+                text: "Instead of spoliated marble columns, massive rectangular brick piers flanked by engaged corner colonnettes support slightly pointed Samarra-style arches pierced with smaller relieving openings to lighten the masonry."
+              },
+              {
+                title: "Triple Ziyāda & Paper-Cut Crenellations",
+                text: "Outer walled buffer courts (ziyādas) surround the mosque on three sides to buffer prayer from street noise. Crowning the outer walls are delicate open-work stucco crenellations shaped like linked human silhouettes."
+              },
+              {
+                title: "Carved Stucco & Kufic Wooden Frieze",
+                text: "More than 128 geometric stucco window grilles admit filtered light, arch soffits display intricate floral reliefs, and a carved sycamore-wood band running ~2 km beneath the ceiling carries Qurʾānic verses in angular Kufic."
+              },
+              {
+                title: "Spiral Minaret & 1296 Ablution Pavilion",
+                text: "The iconic exterior-staircase minaret echoes Samarra’s Malwiya, though its dressed-stone body and Mamluk upper pavilion were rebuilt by Sultan Lājīn (1296–97), who also erected the central domed ablution fountain."
+              }
+            ]
+          },
+          ar: {
+            title: "جامع أحمد بن طولون",
+            subtitle: "عمارة آجُرّية صرحية مستوحاة من سامراء في القطائع",
+            summary: "شُيّد الجامع فوق ربوة جبل يشكر ليكون المسجد الجامع لحاضرة «القطائع» التي أسسها أحمد بن طولون، ولا يزال قائمًا بدرجة مدهشة من الأصالة على هيئته منذ القرن التاسع. وقد نقل إلى مصر تقاليد العمارة العباسية الإمبراطورية من سامراء، مُدخلًا الدعائم الآجرية والفضاءات المحيطة المفتوحة والزخارف الجصية الغائرة إلى عمارة القاهرة.",
+            patron: "أحمد بن طولون",
+            district: "القطائع، جبل يشكر",
+            typology: "مسجد جامع محاط بزيادة",
+            materials: "طوب أحمر محروق، جص منحوت، خشب الجمّيز، مئذنة من الحجر الجيري",
+            features: [
+              {
+                title: "الدعائم الآجرية والعقود المدببة",
+                text: "استغنى الجامع عن أعمدة الرخام المعاد استخدامها، واعتمد على دعائم آجُرّية مستطيلة ضخمة تكتنفها أعمدة صغيرة مدمجة في الأركان تحمل عقودًا مدببة بطراز سامراء، تتخلل أكتافها فتحات لتخفيف الثقل الإنشائي."
+              },
+              {
+                title: "الزيادة الثلاثية والشرفات المفرّغة",
+                text: "تحيط بالمسجد من ثلاث جهات أفنية خارجية مسوّرة تُعرف بـ«الزيادة» لعزل المصلين عن ضوضاء الأسواق. وتتوّج الأسوار شرفات جصية مفرّغة ذات إيقاع بصري رشيق."
+              },
+              {
+                title: "الجص المنحوت وشريط الخشب الكوفي",
+                text: "تنفذ الإضاءة عبر 128 نافذة جصية مخرّمة بأشكال هندسية متنوعة، وتغطي بواطن العقود زخارف نباتية بارزة، كما يمتد تحت السقف إفريز خشبي من الجمّيز بطول يقارب كيلومترين نقشت عليه آيات قرآنية بالخط الكوفي."
+              },
+              {
+                title: "المئذنة الحلزونية وقبة الفسقية (1296)",
+                text: "تستحضر المئذنة ذات السلّم الخارجي صورة «ملوية» سامراء، غير أن بدنها الحجري المهذّب وطابقها العلوي المملوكي جُدّدا في عهد السلطان لاجين (1296–1297) الذي شيّد أيضًا قبة الفسقية المركزية."
+              }
+            ]
+          }
+        }
+      ]
+    };
+  </script>
+  <script src="./monument-page.js?v=1"></script>
+</body>
+</html>

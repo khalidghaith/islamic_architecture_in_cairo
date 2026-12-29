@@ -10,6 +10,7 @@ window.CAIRO_AR = {
     brandSpan: "\u2066632–1805\u2069",
     viewTimeline: "الخط الزمني",
     viewPlates: "اللوحات",
+    viewMonuments: "الآثار",
     searchPlaceholder: "ابحث بالسنة أو الأثر أو الحاكم…",
     searchAria: "ابحث في أحداث الخط الزمني",
     clearSearchAria: "مسح البحث",

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -25,6 +25,7 @@
         <div class="segmented" role="tablist" aria-label="View mode">
           <button id="view-timeline" class="seg-btn active" type="button" role="tab" aria-selected="true">Timeline</button>
           <button id="view-gallery" class="seg-btn" type="button" role="tab" aria-selected="false">Plates</button>
+          <a id="nav-monuments" class="seg-btn" href="./monuments/early-islamic.html">Monuments</a>
         </div>
 
         <div class="topbar-right">
@@ -137,7 +138,7 @@
     <strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.
   </footer>
 
-  <script src="./ar-data.js?v=1"></script>
+  <script src="./ar-data.js?v=2"></script>
   <script>
     const PLATES = {
       babylon: {
@@ -332,6 +333,7 @@
       brandSpan: "632–1805",
       viewTimeline: "Timeline",
       viewPlates: "Plates",
+      viewMonuments: "Monuments",
       searchPlaceholder: "Search year, monument, ruler…",
       searchAria: "Search timeline events",
       clearSearchAria: "Clear search",
@@ -535,6 +537,7 @@
       document.getElementById("brand-span").textContent = t.brandSpan;
       document.getElementById("view-timeline").textContent = t.viewTimeline;
       document.getElementById("view-gallery").textContent = t.viewPlates;
+      document.getElementById("nav-monuments").textContent = t.viewMonuments;
 
       const searchEl = document.getElementById("search-input");
       searchEl.placeholder = t.searchPlaceholder;
