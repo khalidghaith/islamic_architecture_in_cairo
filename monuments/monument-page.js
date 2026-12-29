@@ -87,22 +87,18 @@
       specType: "Typology",
       specMaterials: "Materials",
       featuresHeading: "Key Architectural Features",
-      creditPrefix: "Photo:",
+      galleryHeading: "Photographs",
       drawingHeading: "Architectural Drawing",
       drawingSourcePrefix: "Survey source:",
-      inspectBtn: "Inspect photo →",
-      inspectDrawingBtn: "Inspect drawing →",
-      photoTab: "Photo",
-      drawingTab: "Drawing",
+      enlargePhotoAria: "Enlarge photograph",
+      enlargeDrawingAria: "Enlarge architectural drawing",
+      lightboxCloseAria: "Close enlarged view",
+      lightboxPrevAria: "Previous photograph",
+      lightboxNextAria: "Next photograph",
+      lightboxLabel: "Enlarged view",
       emptyTitle: "No matching monuments",
       emptyDesc: "Try clearing your search or selecting All Types.",
       emptyReset: "Show all monuments",
-      modalPrev: "← Previous",
-      modalNext: "Next →",
-      modalCloseAria: "Close detail view",
-      modalPos: (i, n) => `${i} of ${n}`,
-      sourcePrefix: "Primary Source: Behrens-Abouseif, <em>Islamic Architecture in Cairo</em> (1989),",
-      imageRefPrefix: "Image reference:",
       backTimeline: "← Back to Timeline",
       nextChapterLabel: (title) => `Next: ${title} →`,
       prevChapterLabel: (title) => `← Previous: ${title}`,
@@ -135,22 +131,18 @@
       specType: "النمط المعماري",
       specMaterials: "مواد البناء",
       featuresHeading: "أبرز الخصائص المعمارية",
-      creditPrefix: "الصورة:",
+      galleryHeading: "صور فوتوغرافية",
       drawingHeading: "مخطط معماري",
       drawingSourcePrefix: "مصدر الرفع:",
-      inspectBtn: "عرض الصورة ←",
-      inspectDrawingBtn: "عرض المخطط ←",
-      photoTab: "الصورة",
-      drawingTab: "المخطط",
+      enlargePhotoAria: "تكبير الصورة",
+      enlargeDrawingAria: "تكبير المخطط المعماري",
+      lightboxCloseAria: "إغلاق العرض المكبّر",
+      lightboxPrevAria: "الصورة السابقة",
+      lightboxNextAria: "الصورة التالية",
+      lightboxLabel: "عرض مكبّر",
       emptyTitle: "لا توجد آثار مطابقة",
       emptyDesc: "جرّب مسح البحث أو اختيار «كل الأنواع».",
       emptyReset: "عرض جميع الآثار",
-      modalPrev: "السابق →",
-      modalNext: "← التالي",
-      modalCloseAria: "إغلاق نافذة التفاصيل",
-      modalPos: (i, n) => `${i} من ${n}`,
-      sourcePrefix: "المصدر الأساسي: بهرنس-أبو سيف، <em>العمارة الإسلامية في القاهرة</em> (1989)،",
-      imageRefPrefix: "مرجع الصورة:",
       backTimeline: "العودة إلى الخط الزمني ←",
       nextChapterLabel: (title) => `التالي: ${title} ←`,
       prevChapterLabel: (title) => `السابق: ${title} →`,
@@ -177,8 +169,7 @@
     lang: detectInitialLang(),
     type: "all",
     query: "",
-    modalIndex: null,
-    modalMode: "photo"
+    lightbox: null
   };
 
   function t() {
@@ -334,15 +325,22 @@
     document.getElementById("empty-desc").textContent = ui.emptyDesc;
     document.getElementById("empty-reset").textContent = ui.emptyReset;
 
-    document.getElementById("modal-close").setAttribute("aria-label", ui.modalCloseAria);
-    document.getElementById("modal-prev").textContent = ui.modalPrev;
-    document.getElementById("modal-next").textContent = ui.modalNext;
+    document.getElementById("lightbox-backdrop").setAttribute("aria-label", ui.lightboxLabel);
+    document.getElementById("lightbox-close").setAttribute("aria-label", ui.lightboxCloseAria);
+    document.getElementById("lightbox-prev").setAttribute("aria-label", ui.lightboxPrevAria);
+    document.getElementById("lightbox-next").setAttribute("aria-label", ui.lightboxNextAria);
     document.getElementById("top-btn").setAttribute("aria-label", ui.topBtnAria);
     document.getElementById("footer-content").innerHTML = ui.footerHtml;
 
     renderChapters();
     renderTypeSelect();
     renderPager();
+  }
+
+  function getPhotos(m) {
+    if (Array.isArray(m.photos) && m.photos.length) return m.photos;
+    if (m.photo) return [m.photo];
+    return [];
   }
 
   function renderMonuments(list) {
@@ -354,16 +352,31 @@
       const dateStr = typeof m.date === "object" ? loc(m.date) : m.date;
       const pageStr = typeof m.pageRef === "object" ? loc(m.pageRef) : m.pageRef;
       const delay = Math.min(idx * 35, 220);
+      const photos = getPhotos(m);
+
+      const galleryHtml = photos.length ? `
+          <div class="monument-gallery">
+            <div class="gallery-grid">
+              ${photos.map((p, pIdx) => `
+                <button type="button" class="gallery-tile" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="photo" data-lb-index="${pIdx}" aria-label="${escapeHtml(ui.enlargePhotoAria)} — ${escapeHtml(loc(p.caption) || d.title)}">
+                  <img src="${p.src}" alt="${escapeHtml(loc(p.caption) || d.title)}" loading="lazy" referrerpolicy="no-referrer" />
+                </button>`).join("")}
+            </div>
+          </div>` : "";
 
       const drawingHtml = m.drawing ? `
-          <div class="monument-drawing">
-            <button type="button" class="drawing-frame" data-open-id="${escapeHtml(m.id)}" data-open-mode="drawing" aria-label="${escapeHtml(ui.inspectDrawingBtn)} — ${escapeHtml(loc(m.drawing.title))}">
+          <div class="monument-drawing-stage">
+            <button type="button" class="drawing-canvas" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="drawing" aria-label="${escapeHtml(ui.enlargeDrawingAria)} — ${escapeHtml(loc(m.drawing.title))}">
               <img src="${m.drawing.src}" alt="${escapeHtml(loc(m.drawing.title))}" loading="lazy" />
             </button>
-            <div class="drawing-info">
-              <div class="drawing-eyebrow">${escapeHtml(loc(m.drawing.type) || ui.drawingHeading)}</div>
-              <h3 class="drawing-title">${escapeHtml(loc(m.drawing.title))}</h3>
-              <p class="drawing-caption">${escapeHtml(loc(m.drawing.caption))}</p>
+            <div class="drawing-meta">
+              <div class="drawing-meta-head">
+                <div class="drawing-title-group">
+                  <div class="drawing-eyebrow">${escapeHtml(loc(m.drawing.type) || ui.drawingHeading)}</div>
+                  <h3 class="drawing-title">${escapeHtml(loc(m.drawing.title))}</h3>
+                </div>
+                <a class="drawing-credit" href="${m.drawing.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.drawingSourcePrefix)} ${escapeHtml(loc(m.drawing.credit))} &nearr;</a>
+              </div>
               <ol class="drawing-legend">
                 ${m.drawing.legend.map(item => `
                   <li>
@@ -371,26 +384,20 @@
                     <span>${escapeHtml(loc(item))}</span>
                   </li>`).join("")}
               </ol>
-              <a class="drawing-credit" href="${m.drawing.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.drawingSourcePrefix)} ${escapeHtml(loc(m.drawing.credit))} &nearr;</a>
             </div>
           </div>` : "";
 
       return `
         <article class="monument-card" id="monument-${escapeHtml(m.id)}" style="--era-color:${m.eraColor};animation-delay:${delay}ms;">
-          <div class="monument-top">
-            <div class="monument-header">
-              <div class="monument-index-row">
-                <span class="monument-index" title="${escapeHtml(ui.indexPrefix)} ${escapeHtml(m.index)}">[${escapeHtml(m.index)}]</span>
-                <span class="monument-date">${escapeHtml(dateStr)}</span>
-                <span class="monument-page-ref">${escapeHtml(pageStr)}</span>
-              </div>
-              <h2 class="monument-title">${escapeHtml(d.title)}</h2>
-              ${d.subtitle ? `<p class="monument-subtitle">${escapeHtml(d.subtitle)}</p>` : ""}
-              <p class="monument-summary">${escapeHtml(d.summary)}</p>
+          <div class="monument-header">
+            <div class="monument-index-row">
+              <span class="monument-index" title="${escapeHtml(ui.indexPrefix)} ${escapeHtml(m.index)}">[${escapeHtml(m.index)}]</span>
+              <span class="monument-date">${escapeHtml(dateStr)}</span>
+              <span class="monument-page-ref">${escapeHtml(pageStr)}</span>
             </div>
-            <button type="button" class="monument-media" data-open-id="${escapeHtml(m.id)}" data-open-mode="photo" aria-label="${escapeHtml(ui.inspectBtn)} — ${escapeHtml(d.title)}">
-              <img src="${m.photo.src}" alt="${escapeHtml(d.title)}" loading="lazy" referrerpolicy="no-referrer" />
-            </button>
+            <h2 class="monument-title">${escapeHtml(d.title)}</h2>
+            ${d.subtitle ? `<p class="monument-subtitle">${escapeHtml(d.subtitle)}</p>` : ""}
+            <p class="monument-summary">${escapeHtml(d.summary)}</p>
           </div>
 
           <div class="monument-specs">
@@ -412,6 +419,7 @@
             </div>
           </div>
 
+          ${galleryHtml}
           ${drawingHtml}
 
           <div class="monument-features">
@@ -424,23 +432,16 @@
                 </div>`).join("")}
             </div>
           </div>
-
-          <div class="monument-foot">
-            <a class="monument-credit" href="${m.photo.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.creditPrefix)} ${escapeHtml(loc(m.photo.credit))} &nearr;</a>
-            <div class="monument-foot-actions">
-              ${m.drawing ? `<button type="button" class="monument-inspect-btn is-secondary" data-open-id="${escapeHtml(m.id)}" data-open-mode="drawing">${escapeHtml(ui.inspectDrawingBtn)}</button>` : ""}
-              <button type="button" class="monument-inspect-btn" data-open-id="${escapeHtml(m.id)}" data-open-mode="photo">${escapeHtml(ui.inspectBtn)}</button>
-            </div>
-          </div>
         </article>`;
     }).join("");
 
-    container.querySelectorAll("[data-open-id]").forEach(btn => {
+    container.querySelectorAll("[data-lb-monument]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const targetId = btn.getAttribute("data-open-id");
-        const mode = btn.getAttribute("data-open-mode") || "photo";
-        const mIdx = CHAPTER_DATA.monuments.findIndex(item => item.id === targetId);
-        if (mIdx >= 0) openModal(mIdx, mode);
+        openLightbox({
+          monumentId: btn.getAttribute("data-lb-monument"),
+          type: btn.getAttribute("data-lb-type") || "photo",
+          photoIndex: parseInt(btn.getAttribute("data-lb-index") || "0", 10)
+        });
       });
     });
   }
@@ -481,75 +482,75 @@
     renderMonuments(list);
   }
 
-  function openModal(index, mode) {
-    const m = CHAPTER_DATA.monuments[index];
+  function openLightbox({ monumentId, type, photoIndex }) {
+    const m = CHAPTER_DATA.monuments.find(item => item.id === monumentId);
     if (!m) return;
-    state.modalIndex = index;
-    const hasDrawing = Boolean(m.drawing);
-    const activeMode = (mode === "drawing" && hasDrawing) ? "drawing" : "photo";
-    state.modalMode = activeMode;
 
     const ui = t();
     const d = m[state.lang] || m.en;
-    const dateStr = typeof m.date === "object" ? loc(m.date) : m.date;
-    const pageStr = typeof m.pageRef === "object" ? loc(m.pageRef) : m.pageRef;
+    const isDrawing = type === "drawing" && Boolean(m.drawing);
+    const photos = getPhotos(m);
+    const safeIdx = photos.length ? ((photoIndex % photos.length) + photos.length) % photos.length : 0;
 
-    document.getElementById("modal").style.setProperty("--era-color", m.eraColor);
+    state.lightbox = { monumentId, type: isDrawing ? "drawing" : "photo", photoIndex: safeIdx };
 
-    const mediaEl = document.querySelector(".modal-media");
-    const imgEl = document.getElementById("modal-img");
-    mediaEl.classList.toggle("is-drawing", activeMode === "drawing");
+    const backdrop = document.getElementById("lightbox-backdrop");
+    const stage = document.getElementById("lightbox-stage");
+    const imgEl = document.getElementById("lightbox-img");
+    const captionEl = document.getElementById("lightbox-caption");
+    const counterEl = document.getElementById("lightbox-counter");
+    const creditEl = document.getElementById("lightbox-credit");
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
 
-    if (activeMode === "drawing") {
+    stage.classList.toggle("is-drawing", isDrawing);
+
+    if (isDrawing) {
       imgEl.src = m.drawing.src;
       imgEl.alt = loc(m.drawing.title);
-      document.getElementById("modal-caption").textContent = loc(m.drawing.caption);
-      document.getElementById("modal-source").innerHTML =
-        `${ui.sourcePrefix} ${escapeHtml(pageStr)} — “[${escapeHtml(m.index)}] ${escapeHtml(m.en.title)}”<br />` +
-        `${escapeHtml(ui.drawingSourcePrefix)} <a href="${m.drawing.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(loc(m.drawing.credit))}</a>`;
+      captionEl.textContent = `${loc(m.drawing.title)} — ${loc(m.drawing.caption)}`;
+      counterEl.textContent = "";
+      counterEl.classList.add("hidden");
+      creditEl.textContent = `${ui.drawingSourcePrefix} ${loc(m.drawing.credit)} ↗`;
+      creditEl.href = m.drawing.creditUrl;
+      prevBtn.classList.add("hidden");
+      nextBtn.classList.add("hidden");
     } else {
-      imgEl.src = m.photo.src;
-      imgEl.alt = d.title;
-      document.getElementById("modal-caption").textContent = loc(m.photo.caption);
-      document.getElementById("modal-source").innerHTML =
-        `${ui.sourcePrefix} ${escapeHtml(pageStr)} — “[${escapeHtml(m.index)}] ${escapeHtml(m.en.title)}”<br />` +
-        `${escapeHtml(ui.imageRefPrefix)} <a href="${m.photo.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(loc(m.photo.credit))}</a>`;
+      const p = photos[safeIdx];
+      if (!p) return;
+      imgEl.src = p.src;
+      imgEl.alt = loc(p.caption) || d.title;
+      captionEl.textContent = loc(p.caption) || d.title;
+      const showNav = photos.length > 1;
+      counterEl.textContent = showNav ? `${safeIdx + 1} / ${photos.length}` : "";
+      counterEl.classList.toggle("hidden", !showNav);
+      creditEl.textContent = `${loc(p.credit)} ↗`;
+      creditEl.href = p.creditUrl;
+      prevBtn.classList.toggle("hidden", !showNav);
+      nextBtn.classList.toggle("hidden", !showNav);
     }
 
-    document.getElementById("modal-plate-label").textContent = `[${m.index}] ${d.title}`;
-
-    const eraLabelEl = document.getElementById("modal-era-label");
-    if (hasDrawing) {
-      eraLabelEl.innerHTML =
-        `<span class="modal-mode-switch" role="group">` +
-        `<button type="button" class="modal-mode-btn ${activeMode === "photo" ? "active" : ""}" data-modal-mode="photo">${escapeHtml(ui.photoTab)}</button>` +
-        `<button type="button" class="modal-mode-btn ${activeMode === "drawing" ? "active" : ""}" data-modal-mode="drawing">${escapeHtml(ui.drawingTab)}</button>` +
-        `</span>`;
-      eraLabelEl.querySelectorAll("[data-modal-mode]").forEach(btn => {
-        btn.addEventListener("click", () => openModal(index, btn.getAttribute("data-modal-mode")));
-      });
-    } else {
-      eraLabelEl.textContent = d.typology;
-    }
-
-    const dateEl = document.getElementById("modal-date");
-    dateEl.textContent = dateStr;
-    dateEl.style.color = m.eraColor;
-
-    document.getElementById("modal-title").textContent = d.title;
-    document.getElementById("modal-text").textContent = d.summary;
-    document.getElementById("modal-pos").textContent = ui.modalPos(index + 1, CHAPTER_DATA.monuments.length);
-
-    document.getElementById("modal-prev").disabled = index === 0;
-    document.getElementById("modal-next").disabled = index === CHAPTER_DATA.monuments.length - 1;
-
-    document.getElementById("modal-backdrop").classList.add("open");
+    backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
   }
 
-  function closeModal() {
-    state.modalIndex = null;
-    document.getElementById("modal-backdrop").classList.remove("open");
+  function stepLightbox(delta) {
+    if (!state.lightbox || state.lightbox.type !== "photo") return;
+    const m = CHAPTER_DATA.monuments.find(item => item.id === state.lightbox.monumentId);
+    if (!m) return;
+    const photos = getPhotos(m);
+    if (photos.length <= 1) return;
+    openLightbox({
+      monumentId: m.id,
+      type: "photo",
+      photoIndex: state.lightbox.photoIndex + delta
+    });
+  }
+
+  function closeLightbox() {
+    state.lightbox = null;
+    const backdrop = document.getElementById("lightbox-backdrop");
+    backdrop.classList.remove("open");
     document.body.style.overflow = "";
   }
 
@@ -561,7 +562,7 @@
     } catch (e) {}
     applyLanguage();
     render();
-    if (state.modalIndex != null) openModal(state.modalIndex, state.modalMode);
+    if (state.lightbox) openLightbox(state.lightbox);
   }
 
   function resetFilters() {
@@ -592,28 +593,22 @@
   document.getElementById("reset-btn").addEventListener("click", resetFilters);
   document.getElementById("empty-reset").addEventListener("click", resetFilters);
 
-  document.getElementById("modal-close").addEventListener("click", closeModal);
-  document.getElementById("modal-backdrop").addEventListener("click", e => {
-    if (e.target.id === "modal-backdrop") closeModal();
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox-backdrop").addEventListener("click", e => {
+    if (e.target.id === "lightbox-backdrop" || e.target.id === "lightbox-stage") closeLightbox();
   });
-  document.getElementById("modal-prev").addEventListener("click", () => {
-    if (state.modalIndex != null && state.modalIndex > 0) openModal(state.modalIndex - 1, state.modalMode);
+  document.getElementById("lightbox-prev").addEventListener("click", () => {
+    stepLightbox(state.lang === "ar" ? 1 : -1);
   });
-  document.getElementById("modal-next").addEventListener("click", () => {
-    if (state.modalIndex != null && state.modalIndex < CHAPTER_DATA.monuments.length - 1) openModal(state.modalIndex + 1, state.modalMode);
+  document.getElementById("lightbox-next").addEventListener("click", () => {
+    stepLightbox(state.lang === "ar" ? -1 : 1);
   });
 
   document.addEventListener("keydown", e => {
-    if (state.modalIndex == null) return;
-    const isRtl = state.lang === "ar";
-    if (e.key === "Escape") closeModal();
-    else if (e.key === "ArrowLeft") {
-      const nextIdx = isRtl ? state.modalIndex + 1 : state.modalIndex - 1;
-      if (nextIdx >= 0 && nextIdx < CHAPTER_DATA.monuments.length) openModal(nextIdx, state.modalMode);
-    } else if (e.key === "ArrowRight") {
-      const nextIdx = isRtl ? state.modalIndex - 1 : state.modalIndex + 1;
-      if (nextIdx >= 0 && nextIdx < CHAPTER_DATA.monuments.length) openModal(nextIdx, state.modalMode);
-    }
+    if (!state.lightbox) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(state.lang === "ar" ? 1 : -1);
+    else if (e.key === "ArrowRight") stepLightbox(state.lang === "ar" ? -1 : 1);
   });
 
   const topBtn = document.getElementById("top-btn");

@@ -1512,14 +1512,8 @@ a.chapter-tab:hover {
   box-shadow: var(--shadow-md), var(--glass-highlight);
 }
 
-.monument-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  align-items: stretch;
-}
-
 .monument-header {
-  padding: 20px 24px 18px;
+  padding: 24px 28px 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1566,7 +1560,7 @@ a.chapter-tab:hover {
 .monument-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.38rem;
+  font-size: 1.42rem;
   font-weight: 700;
   line-height: 1.28;
   letter-spacing: -0.015em;
@@ -1575,44 +1569,17 @@ a.chapter-tab:hover {
 
 .monument-subtitle {
   margin: -4px 0 0;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
 .monument-summary {
   margin: 0;
-  font-size: 0.89rem;
-  line-height: 1.66;
+  font-size: 0.9rem;
+  line-height: 1.68;
   color: var(--ink-soft);
-}
-
-.monument-media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-subtle);
-  overflow: hidden;
-  border-inline-start: 1px solid var(--glass-border);
-  cursor: pointer;
-  padding: 0;
-  border-top: none;
-  border-bottom: none;
-  border-inline-end: none;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.monument-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform var(--t-slow) var(--ease);
-}
-
-.monument-media:hover img {
-  transform: scale(1.03);
+  max-width: 78ch;
 }
 
 /* Spec Grid */
@@ -1620,11 +1587,12 @@ a.chapter-tab:hover {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--rule);
-  background: rgba(247, 247, 249, 0.56);
+  border-bottom: 1px solid var(--rule);
+  background: rgba(248, 249, 251, 0.65);
 }
 
 .spec-cell {
-  padding: 11px 16px;
+  padding: 11px 18px;
   border-inline-end: 1px solid var(--rule);
   min-width: 0;
 }
@@ -1649,10 +1617,177 @@ a.chapter-tab:hover {
   color: var(--ink);
 }
 
+/* Multi-Photo Gallery Band */
+.monument-gallery {
+  padding: 20px 28px 24px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gallery-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.gallery-tile:hover {
+  border-color: var(--era-color, var(--ink));
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.04);
+}
+
+/* Spacious White Architectural Drawing Stage */
+.monument-drawing-stage {
+  border-top: 1px solid var(--rule);
+  background: #FFFFFF;
+  padding: 34px 36px 26px;
+}
+
+.drawing-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 24px 28px;
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  cursor: zoom-in;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.drawing-canvas:hover {
+  border-color: var(--era-color, var(--ink));
+  box-shadow: var(--shadow-sm);
+}
+
+.drawing-canvas img {
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.drawing-meta {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawing-meta-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.drawing-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.drawing-eyebrow {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--era-color, var(--ink-muted));
+}
+
+.drawing-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.drawing-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 20px;
+}
+
+.drawing-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.legend-num {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #181B20;
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-num.is-accent {
+  background: var(--era-color, var(--ink));
+}
+
+.drawing-credit {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  width: fit-content;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.drawing-credit:hover {
+  color: var(--ink);
+}
+
 /* Architectural Features Grid */
 .monument-features {
   border-top: 1px solid var(--rule);
-  padding: 16px 24px 18px;
+  padding: 20px 28px 24px;
+  background: rgba(250, 251, 253, 0.45);
 }
 
 .monument-features-heading {
@@ -1667,7 +1802,7 @@ a.chapter-tab:hover {
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 24px;
+  gap: 14px 26px;
 }
 
 .feature-item {
@@ -1690,239 +1825,160 @@ a.chapter-tab:hover {
   color: var(--ink-soft);
 }
 
-/* Monument Card Footer */
-.monument-foot {
-  border-top: 1px solid var(--rule);
-  padding: 10px 24px;
-  background: rgba(247, 247, 249, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 0.74rem;
-}
-
-.monument-credit {
-  color: var(--ink-muted);
-  text-decoration: none;
-  transition: color var(--t-fast) var(--ease);
-}
-
-.monument-credit:hover {
-  color: var(--ink);
-}
-
-.monument-inspect-btn {
-  border: 1px solid var(--glass-border-hover);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 4px 11px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
-}
-
-.monument-inspect-btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #FFFFFF;
-}
-
-/* Architectural Vector Drawing Band */
-.monument-drawing {
-  border-top: 1px solid var(--rule);
-  padding: 18px 24px;
-  background: rgba(250, 251, 253, 0.72);
-  display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
-  gap: 22px;
-  align-items: center;
-}
-
-.drawing-frame {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: 10px;
-  background: #FFFFFF;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
-}
-
-.drawing-frame:hover {
-  border-color: var(--era-color, var(--ink));
-  box-shadow: var(--shadow-sm);
-}
-
-.drawing-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.drawing-info {
-  display: flex;
+/* Pure Full-Viewport Enlarge Lightbox (no card chrome) */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  background: rgba(12, 14, 18, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
   flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.drawing-eyebrow {
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--era-color, var(--ink-muted));
-}
-
-.drawing-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.04rem;
-  font-weight: 700;
-  line-height: 1.32;
-  color: var(--ink);
-}
-
-.drawing-caption {
-  margin: 0;
-  font-size: 0.81rem;
-  line-height: 1.58;
-  color: var(--ink-soft);
-}
-
-.drawing-legend {
-  list-style: none;
-  margin: 4px 0 2px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 14px;
-}
-
-.drawing-legend li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.77rem;
-  line-height: 1.38;
-  color: var(--ink);
-  min-width: 0;
-}
-
-.legend-num {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #181B20;
-  color: #FFFFFF;
-  font-size: 0.66rem;
-  font-weight: 700;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
+  padding: 20px 24px 18px;
+  gap: 12px;
+  cursor: zoom-out;
 }
 
-.legend-num.is-accent {
-  background: var(--era-color, var(--ink));
-}
-
-.drawing-credit {
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-  text-decoration: none;
-  width: fit-content;
-  margin-top: 2px;
-  transition: color var(--t-fast) var(--ease);
-}
-
-.drawing-credit:hover {
-  color: var(--ink);
-}
-
-/* Monument Foot Actions */
-.monument-foot-actions {
+.lightbox-backdrop.open {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
 }
 
-.monument-inspect-btn.is-secondary {
-  background: transparent;
-  border-color: var(--glass-border);
-  color: var(--ink-soft);
-}
-
-.monument-inspect-btn.is-secondary:hover {
-  background: var(--bg);
-  border-color: var(--era-color, var(--ink));
-  color: var(--era-color, var(--ink));
-}
-
-/* Modal Drawing Display & Switcher */
-.modal-media.is-drawing {
-  background: #FFFFFF;
-  aspect-ratio: auto;
-  max-height: 70vh;
-  padding: 14px;
+.lightbox-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 56px;
 }
 
-.modal-media.is-drawing img {
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: calc(100vh - 108px);
   width: auto;
   height: auto;
-  max-width: 100%;
-  max-height: calc(70vh - 28px);
   object-fit: contain;
+  display: block;
+  border-radius: 2px;
+  cursor: default;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
-.modal-mode-switch {
+.lightbox-stage.is-drawing img {
+  background: #FFFFFF;
+  padding: 20px 28px;
+  max-height: 84vh;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  inset-inline-end: 20px;
+  z-index: 270;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(17, 19, 21, 0.55);
+  color: #FFFFFF;
+  font-size: 1.55rem;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
-  background: rgba(239, 241, 244, 0.9);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  padding: 2px;
-  gap: 2px;
-}
-
-.modal-mode-btn {
-  border: none;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 9px;
-  border-radius: var(--radius-sm);
+  justify-content: center;
   cursor: pointer;
-  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
 
-.modal-mode-btn.active {
-  background: var(--bg);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.08);
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Modal Caption Line for Monument Lightbox */
-.modal-caption {
-  font-size: 0.82rem;
-  line-height: 1.6;
-  color: var(--ink-muted);
-  margin: 0 0 14px;
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 270;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(17, 19, 21, 0.55);
+  color: #FFFFFF;
+  font-size: 1.8rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.lightbox-prev {
+  inset-inline-start: 18px;
+}
+
+.lightbox-next {
+  inset-inline-end: 18px;
+}
+
+[dir="rtl"] .lightbox-prev,
+[dir="rtl"] .lightbox-next {
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.lightbox-bar {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 2px 6px 0;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: default;
+}
+
+.lightbox-caption {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.lightbox-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+.lightbox-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lightbox-credit {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.lightbox-credit:hover {
+  color: #FFFFFF;
 }
 
 /* Chapter Bottom Prev / Next Bar */
@@ -2030,19 +2086,6 @@ a.chapter-tab:hover {
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 820px) {
-  .monument-top {
-    grid-template-columns: 1fr;
-  }
-  .monument-media {
-    border-inline-start: none;
-    border-top: 1px solid var(--glass-border);
-    aspect-ratio: 16 / 10;
-    height: auto;
-  }
-  .monument-drawing {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
   .monument-specs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2111,14 +2154,26 @@ a.chapter-tab:hover {
     margin-bottom: 18px;
   }
   .monument-header,
-  .monument-drawing,
-  .monument-features,
-  .monument-foot {
+  .monument-gallery,
+  .monument-features {
     padding-inline: 16px;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .monument-drawing-stage {
+    padding: 20px 16px 18px;
+  }
+  .drawing-canvas {
+    padding: 14px;
+  }
+  .drawing-canvas img {
+    max-height: 360px;
   }
   .drawing-legend {
     grid-template-columns: 1fr;
-    gap: 5px;
+    gap: 6px;
   }
   .monument-title {
     font-size: 1.2rem;
@@ -2126,6 +2181,26 @@ a.chapter-tab:hover {
   .feature-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+  .lightbox-backdrop {
+    padding: 16px 12px 14px;
+  }
+  .lightbox-stage {
+    padding: 0 6px;
+  }
+  .lightbox-stage.is-drawing img {
+    padding: 12px;
+  }
+  .lightbox-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 1.4rem;
+  }
+  .lightbox-prev {
+    inset-inline-start: 8px;
+  }
+  .lightbox-next {
+    inset-inline-end: 8px;
   }
   .modal-body {
     padding: 18px 18px 16px;

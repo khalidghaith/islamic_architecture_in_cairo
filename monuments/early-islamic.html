@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=6" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -82,29 +82,18 @@
     <nav id="chapter-pager" class="chapter-pager" aria-label="Chapter pagination"></nav>
   </main>
 
-  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal" id="modal">
-      <button id="modal-close" class="modal-close" type="button" aria-label="Close detail view">&times;</button>
-      <div class="modal-media">
-        <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" />
-      </div>
-      <div class="modal-plate-bar">
-        <span id="modal-plate-label"></span>
-        <span id="modal-era-label"></span>
-      </div>
-      <div class="modal-body">
-        <div class="modal-meta">
-          <div id="modal-date" class="modal-date"></div>
-        </div>
-        <h2 id="modal-title" class="modal-title"></h2>
-        <p id="modal-caption" class="modal-caption"></p>
-        <p id="modal-text" class="modal-text"></p>
-        <div id="modal-source" class="modal-source-line"></div>
-      </div>
-      <div class="modal-nav">
-        <button id="modal-prev" class="nav-btn" type="button">&larr; Previous</button>
-        <span id="modal-pos" class="modal-pos"></span>
-        <button id="modal-next" class="nav-btn" type="button">Next &rarr;</button>
+  <div id="lightbox-backdrop" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Enlarged view">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">&lsaquo;</button>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&rsaquo;</button>
+    <div class="lightbox-bar">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-meta">
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+        <a id="lightbox-credit" class="lightbox-credit" href="#" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
   </div>
@@ -150,18 +139,56 @@
           pageRef: { en: "pp. 47–50", ar: "ص 47–50" },
           eraColor: "#B4532A",
           typeId: "mosque",
-          photo: {
-            src: "https://upload.wikimedia.org/wikipedia/commons/a/a3/%D8%AC%D8%A7%D9%85%D8%B9_%D8%B9%D9%85%D8%B1%D9%88_%D8%A8%D9%86_%D8%A7%D9%84%D8%B9%D8%A7%D8%B5.jpg",
-            caption: {
-              en: "Courtyard and colonnaded sanctuary arcades of the Mosque of ʿAmr Ibn al-ʿĀṣ in Old Cairo, reflecting centuries of rebuilding on its original 641–642 site.",
-              ar: "صحن جامع عمرو بن العاص وأروقة بيت الصلاة ذات الأعمدة بمصر القديمة، وتُظهر طبقات الترميم وإعادة البناء المتعاقبة فوق موضعه الأصلي منذ عام 641–642."
+          photos: [
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/a/a3/%D8%AC%D8%A7%D9%85%D8%B9_%D8%B9%D9%85%D8%B1%D9%88_%D8%A8%D9%86_%D8%A7%D9%84%D8%B9%D8%A7%D8%B5.jpg",
+              caption: {
+                en: "Courtyard and colonnaded sanctuary arcades of the Mosque of ʿAmr Ibn al-ʿĀṣ in Old Cairo, reflecting centuries of rebuilding on its original 641–642 site.",
+                ar: "صحن جامع عمرو بن العاص وأروقة بيت الصلاة ذات الأعمدة بمصر القديمة، وتُظهر طبقات الترميم وإعادة البناء المتعاقبة فوق موضعه الأصلي منذ عام 641–642."
+              },
+              credit: {
+                en: "Wikimedia Commons (Amr ibn al-As Mosque)",
+                ar: "ويكيميديا كومنز (جامع عمرو بن العاص)"
+              },
+              creditUrl: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"
             },
-            credit: {
-              en: "Wikimedia Commons (Amr ibn al-As Mosque)",
-              ar: "ويكيميديا كومنز (جامع عمرو بن العاص)"
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/6/6a/Courtyard_of_the_Mosque_of_Amr_ibn_al-As%2C_Cairo%2C_2020.jpg",
+              caption: {
+                en: "Open courtyard and central domed ablution pavilion framed by the hypostyle arcades.",
+                ar: "الصحن المكشوف وقبة الفسقية المركزية تحيط بها أروقة الجامع المعقودة."
+              },
+              credit: {
+                en: "Wikimedia Commons (Courtyard, 2020)",
+                ar: "ويكيميديا كومنز (الصحن، 2020)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Mosque_of_Amr_ibn_al-As,_Cairo,_2020.jpg"
             },
-            creditUrl: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"
-          },
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Prayer_hall_columns_in_the_Mosque_of_Amr_ibn_al-As%2C_Cairo%2C_2020.jpg",
+              caption: {
+                en: "Hypostyle prayer hall supported by reused Greco-Roman marble columns beneath timber tie-beams.",
+                ar: "بيت الصلاة متعدد الأساكيب محمولًا على أعمدة رخامية يونانية-رومانية معاد استخدامها تعلوها روابط خشبية."
+              },
+              credit: {
+                en: "Wikimedia Commons (Prayer Hall Columns, 2020)",
+                ar: "ويكيميديا كومنز (أعمدة بيت الصلاة، 2020)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Prayer_hall_columns_in_the_Mosque_of_Amr_ibn_al-As,_Cairo,_2020.jpg"
+            },
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/9/94/Gate_of_the_Mosque_of_Amr_ibn_al-As%2C_Cairo%2C_2020.jpg",
+              caption: {
+                en: "Entrance portal and exterior wall masonry of the Mosque of ʿAmr.",
+                ar: "مدخل جامع عمرو بن العاص وتكوين واجهته الخارجية."
+              },
+              credit: {
+                en: "Wikimedia Commons (Entrance Gate, 2020)",
+                ar: "ويكيميديا كومنز (بوابة المدخل، 2020)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Gate_of_the_Mosque_of_Amr_ibn_al-As,_Cairo,_2020.jpg"
+            }
+          ],
           drawing: {
             src: "./drawings/amr-plan.svg?v=3",
             type: { en: "Measured Floor Plan (Vector Trace)", ar: "مسقط أفقي بمقياس رسم (تتبّع متجه)" },
@@ -251,18 +278,56 @@
           pageRef: { en: "pp. 50–51", ar: "ص 50–51" },
           eraColor: "#B4532A",
           typeId: "hydraulic",
-          photo: {
-            src: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Cairo_Nilometer_2.jpg",
-            caption: {
-              en: "Interior masonry shaft and central graduated octagonal marble column of the Abbasid Nilometer on the southern tip of Rawḍa Island (built 861).",
-              ar: "البئر الحجري الداخلي والعمود الرخامي المثمّن المدرّج في مقياس النيل العباسي بالطرف الجنوبي لجزيرة الروضة (بُني عام 861)."
+          photos: [
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Cairo_Nilometer_2.jpg",
+              caption: {
+                en: "Interior masonry shaft and central graduated octagonal marble column of the Abbasid Nilometer on the southern tip of Rawḍa Island (built 861).",
+                ar: "البئر الحجري الداخلي والعمود الرخامي المثمّن المدرّج في مقياس النيل العباسي بالطرف الجنوبي لجزيرة الروضة (بُني عام 861)."
+              },
+              credit: {
+                en: "Wikimedia Commons (Nilometer, Roda Island)",
+                ar: "ويكيميديا كومنز (مقياس النيل بالروضة)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Cairo_Nilometer_2.jpg"
             },
-            credit: {
-              en: "Wikimedia Commons (Nilometer, Roda Island)",
-              ar: "ويكيميديا كومنز (مقياس النيل بالروضة)"
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/8/81/Nilometer_at_Rawda_Island%2C_World_Heritage_Day%2C_Cairo_01.jpg",
+              caption: {
+                en: "Exterior view of the Nilometer pavilion overlooking the Nile at Rawḍa Island.",
+                ar: "واجهة خارجية لجناح مقياس النيل المطل على النيل في جزيرة الروضة."
+              },
+              credit: {
+                en: "Wikimedia Commons (Nilometer, Rawda Island 01)",
+                ar: "ويكيميديا كومنز (مقياس النيل بالروضة 01)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Nilometer_at_Rawda_Island,_World_Heritage_Day,_Cairo_01.jpg"
             },
-            creditUrl: "https://commons.wikimedia.org/wiki/File:Cairo_Nilometer_2.jpg"
-          },
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Nilometer_at_Rawda_Island%2C_World_Heritage_Day%2C_Cairo_02.jpg",
+              caption: {
+                en: "Interior stone well, recessed pointed-arch niches, and painted timber conical ceiling.",
+                ar: "البئر الحجري الداخلي والتجاويف ذات العقود المدببة والسقف الخشبي المخروطي المزخرف."
+              },
+              credit: {
+                en: "Wikimedia Commons (Nilometer, Rawda Island 02)",
+                ar: "ويكيميديا كومنز (مقياس النيل بالروضة 02)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Nilometer_at_Rawda_Island,_World_Heritage_Day,_Cairo_02.jpg"
+            },
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Nilometer_Rhoda_Island_Cairo_June_1966.jpg",
+              caption: {
+                en: "Historic 1966 photograph of the conical-roofed Nilometer pavilion on the tip of Rawḍa Island.",
+                ar: "صورة تاريخية عام 1966 لجناح مقياس النيل ذي القبة المخروطية بطرف جزيرة الروضة."
+              },
+              credit: {
+                en: "Wikimedia Commons (Nilometer, 1966)",
+                ar: "ويكيميديا كومنز (مقياس النيل، 1966)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Nilometer_Rhoda_Island_Cairo_June_1966.jpg"
+            }
+          ],
           drawing: {
             src: "./drawings/nilometer-section.png?v=3",
             type: { en: "Measured Section & Plan (Archival B&W)", ar: "قطاع ومسقط بمقياس رسم (ترميم أبيض وأسود)" },
@@ -347,18 +412,56 @@
           pageRef: { en: "pp. 51–57", ar: "ص 51–57" },
           eraColor: "#B5892A",
           typeId: "mosque",
-          photo: {
-            src: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Kairo_Ibn_Tulun_Moschee_BW_4.jpg",
-            caption: {
-              en: "Expansive courtyard of the Mosque of Ibn Ṭūlūn (876–879), showing its brick arcades, central ablution pavilion rebuilt in 1296, and limestone spiral minaret.",
-              ar: "الصحن الواسع لجامع أحمد بن طولون (876–879)، وتظهر فيه الأروقة الآجرية، وقبة الفسقية المركزية المعاد بناؤها عام 1296، والمئذنة الحجرية ذات السلّم الخارجي."
+          photos: [
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Kairo_Ibn_Tulun_Moschee_BW_4.jpg",
+              caption: {
+                en: "Expansive courtyard of the Mosque of Ibn Ṭūlūn (876–879), showing its brick arcades, central ablution pavilion rebuilt in 1296, and limestone spiral minaret.",
+                ar: "الصحن الواسع لجامع أحمد بن طولون (876–879)، وتظهر فيه الأروقة الآجرية، وقبة الفسقية المركزية المعاد بناؤها عام 1296، والمئذنة الحجرية ذات السلّم الخارجي."
+              },
+              credit: {
+                en: "Wikimedia Commons (Mosque of Ibn Tulun)",
+                ar: "ويكيميديا كومنز (جامع ابن طولون)"
+              },
+              creditUrl: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
             },
-            credit: {
-              en: "Wikimedia Commons (Mosque of Ibn Tulun)",
-              ar: "ويكيميديا كومنز (جامع ابن طولون)"
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Arches_of_the_Ibn_Tulun_Mosque_in_Cairo.jpg",
+              caption: {
+                en: "Pointed brick arcades resting on rectangular piers with engaged colonnettes and relieving openings.",
+                ar: "العقود المدببة الآجرية المرتكزة على دعائم مستطيلة ذات أعمدة ركنية مدمجة وفتحات تخفيفية."
+              },
+              credit: {
+                en: "Wikimedia Commons (Ibn Tulun Arches)",
+                ar: "ويكيميديا كومنز (عقود جامع ابن طولون)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Arches_of_the_Ibn_Tulun_Mosque_in_Cairo.jpg"
             },
-            creditUrl: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
-          },
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Cairo%2C_moschea_di_ibn_tulun%2C_cortile_07.JPG",
+              caption: {
+                en: "Courtyard porticoes crowned by delicate open-work stucco crenellations.",
+                ar: "أروقة الصحن المتوّجة بالشرفات الجصية المفرّغة ذات الإيقاع الهندسي المميز."
+              },
+              credit: {
+                en: "Wikimedia Commons (Ibn Tulun Courtyard)",
+                ar: "ويكيميديا كومنز (صحن جامع ابن طولون)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Cairo,_moschea_di_ibn_tulun,_cortile_07.JPG"
+            },
+            {
+              src: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Dikka_and_Mihrab_of_the_Ibn_Tulun_Mosque_in_Cairo.jpg",
+              caption: {
+                en: "Marble dikka platform and main qibla mihrab within the five-aisle sanctuary.",
+                ar: "الدكة الرخامية والمحراب الرئيسي في بيت الصلاة ذي الأساكيب الخمسة."
+              },
+              credit: {
+                en: "Wikimedia Commons (Dikka & Mihrab)",
+                ar: "ويكيميديا كومنز (الدكة والمحراب)"
+              },
+              creditUrl: "https://commons.wikimedia.org/wiki/File:Dikka_and_Mihrab_of_the_Ibn_Tulun_Mosque_in_Cairo.jpg"
+            }
+          ],
           drawing: {
             src: "./drawings/ibn-tulun-plan.svg?v=3",
             type: { en: "Measured Plan & Bay Elevation (Vector Trace)", ar: "مسقط أفقي وواجهة رواق بمقياس رسم (تتبّع متجه)" },
@@ -438,6 +541,6 @@
       ]
     };
   </script>
-  <script src="./monument-page.js?v=3"></script>
+  <script src="./monument-page.js?v=4"></script>
 </body>
 </html>
