@@ -14,43 +14,31 @@
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top" aria-label="Cairo 632–1805 top">
-        <span class="brand-name">Cairo</span>
-        <span class="brand-span">632–1805</span>
-      </a>
+  <div class="sticky-header">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="Cairo 632–1805 top">
+          <span class="brand-name">Cairo</span>
+          <span class="brand-span">632–1805</span>
+        </a>
 
-      <div class="segmented" role="tablist" aria-label="View mode">
-        <button id="view-timeline" class="seg-btn active" type="button" role="tab" aria-selected="true">Timeline</button>
-        <button id="view-gallery" class="seg-btn" type="button" role="tab" aria-selected="false">Plates</button>
+        <div class="segmented" role="tablist" aria-label="View mode">
+          <button id="view-timeline" class="seg-btn active" type="button" role="tab" aria-selected="true">Timeline</button>
+          <button id="view-gallery" class="seg-btn" type="button" role="tab" aria-selected="false">Plates</button>
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="search-input" class="search-input" type="text" placeholder="Search year, monument, ruler…" aria-label="Search timeline events" />
+          <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
       </div>
+    </header>
 
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input id="search-input" class="search-input" type="text" placeholder="Search year, monument, ruler…" aria-label="Search timeline events" />
-        <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
-      </div>
-    </div>
-  </header>
-
-  <section id="top" class="hero">
-    <p class="hero-eyebrow">Illustrated Chronology &bull; 632–1805</p>
-    <h1>Important Events in the History of Cairo</h1>
-    <p class="hero-subtitle">
-      An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.
-    </p>
-  </section>
-
-  <section class="ruler-wrap" aria-label="Dynastic timeline overview">
-    <div class="ruler-card">
-      <div class="ruler-head">
-        <span class="ruler-title">Overlapping &amp; Sequential Dynasties</span>
-        <span class="ruler-hint">Select any span to filter</span>
-      </div>
+    <nav class="sticky-ruler" aria-label="Dynastic timeline navigation">
       <div class="ruler-scroll">
         <div class="ruler-lanes" id="ruler-lanes"></div>
         <div class="ruler-ticks">
@@ -63,37 +51,42 @@
           <span>1805</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <div class="filter-bar" role="region" aria-label="Timeline filters">
-    <div class="era-chips" id="era-chips" aria-label="Filter by era"></div>
-
-    <div class="filter-controls">
-      <div class="select-wrap">
-        <select id="cat-select" class="cat-select" aria-label="Filter by entry type">
-          <option value="all">All Types</option>
-          <option value="event">Events Only</option>
-          <option value="period">Dynasty Spans</option>
-          <option value="arch">Architecture &amp; Urbanism</option>
-          <option value="mil">Military &amp; Politics</option>
-          <option value="illustrated">Illustrated Plates (12)</option>
-        </select>
-      </div>
-
-      <button id="saved-toggle" class="saved-toggle" type="button" aria-pressed="false">
-        <span class="star-glyph" aria-hidden="true">★</span>
-        <span>Saved (<span id="saved-count">0</span>)</span>
-      </button>
-
-      <button id="reset-btn" class="reset-btn hidden" type="button">Reset</button>
-    </div>
+    </nav>
   </div>
 
+  <section id="top" class="hero">
+    <p class="hero-eyebrow">Illustrated Chronology &bull; 632–1805</p>
+    <h1>Important Events in the History of Cairo</h1>
+    <p class="hero-subtitle">
+      An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.
+    </p>
+  </section>
+
   <main class="main">
-    <div class="results-meta">
-      <span id="results-count">Showing <strong>45</strong> of 45 entries</span>
-      <span id="active-filter-note">All eras &amp; entries displayed</span>
+    <div id="utility-bar" class="utility-bar" role="region" aria-label="Timeline filters">
+      <div class="utility-status">
+        <span id="results-count">Showing <strong>45</strong> of 45</span><span id="active-filter-note" class="utility-note"></span>
+      </div>
+
+      <div class="utility-controls">
+        <div class="select-wrap">
+          <select id="cat-select" class="cat-select" aria-label="Filter by entry type">
+            <option value="all">All Types</option>
+            <option value="event">Events Only</option>
+            <option value="period">Dynasty Spans</option>
+            <option value="arch">Architecture &amp; Urbanism</option>
+            <option value="mil">Military &amp; Politics</option>
+            <option value="illustrated">Illustrated Plates (12)</option>
+          </select>
+        </div>
+
+        <button id="saved-toggle" class="saved-toggle" type="button" aria-pressed="false" aria-label="Show saved entries">
+          <span class="star-glyph" aria-hidden="true">★</span>
+          <span id="saved-count">0</span>
+        </button>
+
+        <button id="reset-btn" class="reset-btn hidden" type="button">Reset</button>
+      </div>
     </div>
 
     <section id="timeline-container" class="timeline" aria-label="Chronological timeline"></section>
@@ -254,29 +247,29 @@
     };
 
     const ERAS = [
-      { id: "early", label: "Early Islamic", color: "#8C5A3C", range: [632, 868] },
-      { id: "tulunid", label: "Tulunid & Ikhshidid", color: "#94743B", range: [868, 969] },
-      { id: "fatimid", label: "Fatimid", color: "#2F4F6B", range: [969, 1169] },
-      { id: "ayyubid", label: "Ayyubid", color: "#456353", range: [1169, 1250] },
-      { id: "bahri", label: "Bahri Mamluk", color: "#7D3F36", range: [1250, 1382] },
-      { id: "circassian", label: "Circassian Mamluk", color: "#5E4759", range: [1382, 1517] },
-      { id: "ottoman", label: "Ottoman & 1798–1805", color: "#3F5563", range: [1517, 1805] }
+      { id: "early", label: "Early Islamic", color: "#B4532A", range: [632, 868] },
+      { id: "tulunid", label: "Tulunid & Ikhshidid", color: "#B5892A", range: [868, 969] },
+      { id: "fatimid", label: "Fatimid", color: "#245A85", range: [969, 1169] },
+      { id: "ayyubid", label: "Ayyubid", color: "#2F7A57", range: [1169, 1250] },
+      { id: "bahri", label: "Bahri Mamluk", color: "#9E2F2F", range: [1250, 1382] },
+      { id: "circassian", label: "Circassian Mamluk", color: "#734270", range: [1382, 1517] },
+      { id: "ottoman", label: "Ottoman & 1798–1805", color: "#365F73", range: [1517, 1805] }
     ];
 
     // Proportional ruler spans (capped visually at 1805 for clarity while showing full text)
     const RULER_LANES = [
       [
-        { eraId: "early", label: "Umayyad", tip: "Umayyad Dynasty, Damascus (661–750)", start: 661, end: 750, color: "#8C5A3C" },
-        { eraId: "tulunid", label: "Abbasid Caliphate — Baghdad/Samarra (750–1258)", tip: "Abbasid Dynasty, Baghdad/Samarra (750–1258)", start: 750, end: 1258, color: "#6F685F" }
+        { eraId: "early", label: "Umayyad", tip: "Umayyad Dynasty, Damascus (661–750)", start: 661, end: 750, color: "#B4532A" },
+        { eraId: "tulunid", label: "Abbasid Caliphate — Baghdad/Samarra (750–1258)", tip: "Abbasid Dynasty, Baghdad/Samarra (750–1258)", start: 750, end: 1258, color: "#6E675E" }
       ],
       [
-        { eraId: "tulunid", label: "Tul.", tip: "Tulunid Period (868–905)", start: 868, end: 905, color: "#9E7E46" },
-        { eraId: "tulunid", label: "Ikh.", tip: "Ikhshidid Period (934–969)", start: 934, end: 969, color: "#857343" },
-        { eraId: "fatimid", label: "Fatimid (969–1169)", tip: "Fatimid Period (969–1169)", start: 969, end: 1169, color: "#2F4F6B" },
-        { eraId: "ayyubid", label: "Ayyubid", tip: "Ayyubid Period (1171–1250)", start: 1171, end: 1250, color: "#456353" },
-        { eraId: "bahri", label: "Bahri Mamluk", tip: "Bahri Mamluk Period (1250–1382)", start: 1250, end: 1382, color: "#7D3F36" },
-        { eraId: "circassian", label: "Circassian Mamluk", tip: "Circassian Mamluk Period (1382–1517)", start: 1382, end: 1517, color: "#5E4759" },
-        { eraId: "ottoman", label: "Ottoman (1517–1914)", tip: "Ottoman Period (1517–1914)", start: 1517, end: 1805, color: "#3F5563" }
+        { eraId: "tulunid", label: "Tul.", tip: "Tulunid Period (868–905)", start: 868, end: 905, color: "#B5892A" },
+        { eraId: "tulunid", label: "Ikh.", tip: "Ikhshidid Period (934–969)", start: 934, end: 969, color: "#9A7424" },
+        { eraId: "fatimid", label: "Fatimid (969–1169)", tip: "Fatimid Period (969–1169)", start: 969, end: 1169, color: "#245A85" },
+        { eraId: "ayyubid", label: "Ayyubid", tip: "Ayyubid Period (1171–1250)", start: 1171, end: 1250, color: "#2F7A57" },
+        { eraId: "bahri", label: "Bahri Mamluk", tip: "Bahri Mamluk Period (1250–1382)", start: 1250, end: 1382, color: "#9E2F2F" },
+        { eraId: "circassian", label: "Circassian Mamluk", tip: "Circassian Mamluk Period (1382–1517)", start: 1382, end: 1517, color: "#734270" },
+        { eraId: "ottoman", label: "Ottoman (1517–1914)", tip: "Ottoman Period (1517–1914)", start: 1517, end: 1805, color: "#365F73" }
       ]
     ];
 
@@ -421,23 +414,7 @@
       });
     }
 
-    function renderChips() {
-      const eraRow = document.getElementById("era-chips");
-      eraRow.innerHTML =
-        `<button type="button" class="chip ${state.era === "all" ? "active" : ""}" data-era="all">All Eras</button>` +
-        ERAS.map(e =>
-          `<button type="button" class="chip ${state.era === e.id ? "active" : ""}" data-era="${e.id}">
-            <span class="chip-dot" style="background:${e.color};"></span>${escapeHtml(e.label)}
-          </button>`
-        ).join("");
-
-      eraRow.querySelectorAll(".chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.era = btn.getAttribute("data-era");
-          render();
-        });
-      });
-
+    function syncFilterControls() {
       const catSelect = document.getElementById("cat-select");
       catSelect.value = state.cat === "saved" ? state.lastDropdownCat : state.cat;
 
@@ -529,9 +506,10 @@
       const cards = Object.entries(PLATES).map(([key, plate], idx) => {
         const linked = EVENTS.filter(ev => ev.plate === key && allowedIds.has(ev.id));
         if (linked.length === 0) return "";
+        const eraColor = ERA_MAP[linked[0].era].color;
         const delay = Math.min(idx * 24, 240);
         return `
-          <article class="plate-card" style="animation-delay:${delay}ms;">
+          <article class="plate-card" style="--era-color:${eraColor};animation-delay:${delay}ms;">
             <div class="plate-img-wrap">
               <img src="${plate.src}" alt="${escapeHtml(plate.title)}" loading="lazy" referrerpolicy="no-referrer" />
             </div>
@@ -599,6 +577,7 @@
       const dateEl = document.getElementById("modal-date");
       dateEl.textContent = ev.date;
       dateEl.style.color = era.color;
+      document.getElementById("modal").style.setProperty("--era-color", era.color);
 
       document.getElementById("modal-title").textContent = ev.title;
       document.getElementById("modal-text").textContent = ev.desc;
@@ -635,22 +614,23 @@
 
     function render() {
       renderRuler();
-      renderChips();
+      syncFilterControls();
 
       const list = getFiltered();
       const tlEl = document.getElementById("timeline-container");
       const glEl = document.getElementById("gallery-container");
       const emptyEl = document.getElementById("empty-state");
 
+      document.getElementById("utility-bar").classList.toggle("is-gallery", state.view === "gallery");
       document.getElementById("results-count").innerHTML =
-        `Showing <strong>${list.length}</strong> of ${EVENTS.length} entries`;
+        `Showing <strong>${list.length}</strong> of ${EVENTS.length}`;
 
       const notes = [];
       if (state.era !== "all") notes.push(ERA_MAP[state.era].label);
       if (state.cat !== "all") notes.push(CAT_LABELS[state.cat]);
       if (state.query.trim()) notes.push(`“${state.query.trim()}”`);
       document.getElementById("active-filter-note").textContent =
-        notes.length ? `Filtered by ${notes.join(" · ")}` : "All eras & entries displayed";
+        notes.length ? ` · ${notes.join(" · ")}` : "";
 
       document.getElementById("reset-btn").classList.toggle("hidden", !hasActiveFilters());
       document.getElementById("search-clear").classList.toggle("visible", state.query.length > 0);
