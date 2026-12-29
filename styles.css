@@ -1628,6 +1628,18 @@ a.chapter-tab:hover {
   gap: 10px;
 }
 
+.gallery-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery-grid.cols-1 {
+  grid-template-columns: minmax(0, 560px);
+}
+
 .gallery-tile {
   position: relative;
   display: block;
@@ -2158,9 +2170,13 @@ a.chapter-tab:hover {
   .monument-features {
     padding-inline: 16px;
   }
-  .gallery-grid {
+  .gallery-grid,
+  .gallery-grid.cols-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+  .gallery-grid.cols-1 {
+    grid-template-columns: 1fr;
   }
   .monument-drawing-stage {
     padding: 20px 16px 18px;

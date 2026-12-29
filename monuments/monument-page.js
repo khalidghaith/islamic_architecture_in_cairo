@@ -22,7 +22,7 @@
       href: "fatimid.html",
       color: "#245A85",
       count: 8,
-      available: false,
+      available: true,
       en: { num: "Ch. V", title: "Fatimid" },
       ar: { num: "الفصل 5", title: "الفاطميون" }
     },
@@ -31,7 +31,7 @@
       href: "ayyubid.html",
       color: "#2F7A57",
       count: 5,
-      available: false,
+      available: true,
       en: { num: "Ch. VI", title: "Ayyubid" },
       ar: { num: "الفصل 6", title: "الأيوبيون" }
     },
@@ -40,7 +40,7 @@
       href: "bahri-mamluk.html",
       color: "#9E2F2F",
       count: 17,
-      available: false,
+      available: true,
       en: { num: "Ch. VII", title: "Bahri Mamluk" },
       ar: { num: "الفصل 7", title: "المماليك البحرية" }
     },
@@ -49,7 +49,7 @@
       href: "circassian-mamluk.html",
       color: "#734270",
       count: 15,
-      available: false,
+      available: true,
       en: { num: "Ch. VIII", title: "Circassian Mamluk" },
       ar: { num: "الفصل 8", title: "المماليك الجراكسة" }
     },
@@ -58,7 +58,7 @@
       href: "ottoman.html",
       color: "#365F73",
       count: 12,
-      available: false,
+      available: true,
       en: { num: "Ch. IX", title: "Ottoman" },
       ar: { num: "الفصل 9", title: "العثمانيون" }
     }
@@ -107,7 +107,7 @@
       indexPrefix: "Index",
       footerHtml:
         '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Survey numbers in <code>[ ]</code> refer to the Index of Islamic Monuments in Cairo.<br />' +
-        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; real-scale vector traces and monochrome-restored architectural plates from public-domain historical surveys (Britannica 1883, Pococke 1743, Banister Fletcher).'
+        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; real-scale vector traces and monochrome-restored architectural plates from public-domain historical surveys (Britannica 1883, Pococke 1743, Banister Fletcher, Baedeker 1914).'
     },
     ar: {
       brandName: "القاهرة",
@@ -151,7 +151,7 @@
       indexPrefix: "رقم المسح",
       footerHtml:
         '<strong>المصدر الأساسي:</strong> بهرنس-أبو سيف، دوريس. <em>العمارة الإسلامية في القاهرة: مقدمة</em> (<em>Islamic Architecture in Cairo: An Introduction</em>). دراسات في الفن والعمارة الإسلامية، ملاحق مجلة <em>مقرنصات</em>، المجلد 3. لايدن ونيويورك: بريل، 1989 (ISBN 90-04-08677-3)؛ القاهرة: دار نشر الجامعة الأمريكية بالقاهرة، 1989 (ISBN 977-424-203-3). الأرقام داخل <code>[ ]</code> تشير إلى فهرس الآثار الإسلامية في القاهرة (هيئة المساحة).<br />' +
-        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ وتتبّعات متجهة حقيقية بمقياس الرسم ولوحات معمارية مرمّمة بالأبيض والأسود عن المسوح التاريخية العامة (بريتانيكا 1883، بوكوك 1743، وبانيستر فليتشر).'
+        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ وتتبّعات متجهة حقيقية بمقياس الرسم ولوحات معمارية مرمّمة بالأبيض والأسود عن المسوح التاريخية العامة (بريتانيكا 1883، بوكوك 1743، بانيستر فليتشر، وبيديكر 1914).'
     }
   };
 
@@ -356,7 +356,7 @@
 
       const galleryHtml = photos.length ? `
           <div class="monument-gallery">
-            <div class="gallery-grid">
+            <div class="gallery-grid cols-${Math.min(photos.length, 4)}">
               ${photos.map((p, pIdx) => `
                 <button type="button" class="gallery-tile" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="photo" data-lb-index="${pIdx}" aria-label="${escapeHtml(ui.enlargePhotoAria)} — ${escapeHtml(loc(p.caption) || d.title)}">
                   <img src="${p.src}" alt="${escapeHtml(loc(p.caption) || d.title)}" loading="lazy" referrerpolicy="no-referrer" />

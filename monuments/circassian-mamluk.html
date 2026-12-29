@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter VIII: Architecture of the Circassian Mamluks — Monuments</title>
+  <meta name="description" content="Bilingual architectural guide to Chapter VIII (Architecture of the Circassian Mamluks) of Doris Behrens-Abouseif's Islamic Architecture in Cairo (1989): 15 monuments from Barquq to Qaytbay and Khayrbak." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111315'/%3E%3Cpath d='M16 7a7 7 0 0 0-7 7v11h14V14a7 7 0 0 0-7-7zm0 3a4 4 0 0 1 4 4v8h-8v-8a4 4 0 0 1 4-4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=8" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <div class="sticky-header">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html" aria-label="Cairo 632–1805 timeline">
+          <span id="brand-name" class="brand-name">Cairo</span>
+          <span id="brand-span" class="brand-span">632–1805</span>
+        </a>
+
+        <nav class="segmented" aria-label="Primary navigation">
+          <a id="nav-timeline" class="seg-btn" href="../index.html">Timeline</a>
+          <a id="nav-plates" class="seg-btn" href="../index.html">Plates</a>
+          <a id="nav-monuments" class="seg-btn active" href="circassian-mamluk.html" aria-current="page">Monuments</a>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search-input" class="search-input" type="text" placeholder="Search monument, index, feature…" aria-label="Search monuments in this chapter" />
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+          </div>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language to Arabic">العربية</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sticky-chapters" aria-label="Book chapters navigation">
+      <div class="chapter-scroll">
+        <div id="chapter-strip" class="chapter-strip"></div>
+      </div>
+    </nav>
+  </div>
+
+  <section id="top" class="hero">
+    <p id="hero-eyebrow" class="hero-eyebrow">Part II • Chapter VIII • pp. 133–157</p>
+    <h1 id="hero-title">Architecture of the Circassian Mamluks</h1>
+    <p id="hero-subtitle" class="hero-subtitle">
+      Fifteen masterworks (1382–1517/21) surveyed in Behrens-Abouseif’s <em>Islamic Architecture in Cairo</em>, celebrating the golden age of carved stone domes, gilded lantern-lit madrasas, Northern Cemetery complexes, and Sultan Qāytbāy’s perfection of proportion.
+    </p>
+  </section>
+
+  <main class="main">
+    <div id="utility-bar" class="utility-bar" role="region" aria-label="Monument filters">
+      <div class="utility-status">
+        <span id="results-count">Showing <strong>15</strong> of 15 monuments</span><span id="active-filter-note" class="utility-note"></span>
+      </div>
+
+      <div class="utility-controls">
+        <div class="select-wrap">
+          <select id="type-select" class="cat-select" aria-label="Filter by building type"></select>
+        </div>
+        <button id="reset-btn" class="reset-btn hidden" type="button">Reset</button>
+      </div>
+    </div>
+
+    <section id="monument-list" class="monument-list" aria-label="Circassian Mamluk monuments"></section>
+
+    <div id="empty-state" class="empty-state hidden">
+      <h3 id="empty-title">No matching monuments</h3>
+      <p id="empty-desc">Try clearing your search or selecting All Types.</p>
+      <button id="empty-reset" class="nav-btn" type="button">Show all monuments</button>
+    </div>
+
+    <nav id="chapter-pager" class="chapter-pager" aria-label="Chapter pagination"></nav>
+  </main>
+
+  <div id="lightbox-backdrop" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Enlarged view">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">&lsaquo;</button>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&rsaquo;</button>
+    <div class="lightbox-bar">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-meta">
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+        <a id="lightbox-credit" class="lightbox-credit" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </div>
+
+  <button id="top-btn" type="button" aria-label="Back to top">&uarr;</button>
+
+  <footer id="footer-content"></footer>
+
+  <script>
+    window.MONUMENT_CHAPTER = {
+  "id": "circassian-mamluk",
+  "pageTitle": {
+    "en": "Chapter VIII: Architecture of the Circassian Mamluks — Monuments",
+    "ar": "الفصل الثامن: العمارة في عصر المماليك الجراكسة — الآثار"
+  },
+  "eyebrow": {
+    "en": "Part II • Chapter VIII • pp. 133–157",
+    "ar": "الجزء الثاني • الفصل الثامن • ص 133–157"
+  },
+  "title": {
+    "en": "Architecture of the Circassian Mamluks",
+    "ar": "العمارة في عصر المماليك الجراكسة"
+  },
+  "subtitleHtml": {
+    "en": "Fifteen masterworks (1382–1517/21) surveyed in Behrens-Abouseif’s <em>Islamic Architecture in Cairo</em>, celebrating the golden age of carved stone domes, gilded lantern-lit madrasas, Northern Cemetery complexes, and Sultan Qāytbāy’s perfection of proportion.",
+    "ar": "خمسة عشر معلمًا بديعًا (1382–1521) يتناولها الفصل الثامن من كتاب بهرنس-أبو سيف <em>العمارة الإسلامية في القاهرة</em>، وتحتفي بعصر القباب الحجرية المنحوتة والمدارس المسقّفة المذهّبة ومجمّعات قرافة المماليك وكمال نسب عصر قايتباي."
+  },
+  "types": [
+    {
+      "id": "complex",
+      "label": {
+        "en": "Funerary Complexes",
+        "ar": "مجمّعات ضريحية"
+      }
+    },
+    {
+      "id": "mosque",
+      "label": {
+        "en": "Mosques & Madrasas",
+        "ar": "مساجد ومدارس"
+      }
+    },
+    {
+      "id": "civic",
+      "label": {
+        "en": "Sabils & Domes",
+        "ar": "أسبلة وقباب"
+      }
+    }
+  ],
+  "monuments": [
+    {
+      "id": "barquq",
+      "index": "187",
+      "date": "1384–86",
+      "pageRef": {
+        "en": "pp. 133–135",
+        "ar": "ص 133–135"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/48/Cairo%2C_madrasa_del_sultano_barquq%2C_interno%2C_volta.JPG",
+          "caption": {
+            "en": "Madrasa-Khanqah of Sultan al-Ẓāhir Barqūq — Cairo, madrasa del sultano barquq, interno, volta",
+            "ar": "مدرسة وخانقاه السلطان برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, madrasa del sultano barquq, interno, volta)",
+            "ar": "ويكيميديا كومنز (Cairo, madrasa del sultano barquq, interno, volta)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_madrasa_del_sultano_barquq,_interno,_volta.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Cairo%2C_madrasa_del_sultano_barquq%2C_interno_02.JPG",
+          "caption": {
+            "en": "Madrasa-Khanqah of Sultan al-Ẓāhir Barqūq — Cairo, madrasa del sultano barquq, interno 02",
+            "ar": "مدرسة وخانقاه السلطان برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, madrasa del sultano barquq, interno 02)",
+            "ar": "ويكيميديا كومنز (Cairo, madrasa del sultano barquq, interno 02)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_madrasa_del_sultano_barquq,_interno_02.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Ceiling_of_the_Madrassa_of_Sultan_al-Zahir_Barquq_%2814616495310%29.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah of Sultan al-Ẓāhir Barqūq — Ceiling of the Madrassa of Sultan al-Zahir Barquq (14616495310)",
+            "ar": "مدرسة وخانقاه السلطان برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Ceiling of the Madrassa of Sultan al-Zahir Barquq (14616495310))",
+            "ar": "ويكيميديا كومنز (Ceiling of the Madrassa of Sultan al-Zahir Barquq (14616495310))"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Ceiling_of_the_Madrassa_of_Sultan_al-Zahir_Barquq_(14616495310).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/83/%D8%A5%D9%8A%D9%88%D8%A7%D9%86_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%A8%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1_%D8%A8%D8%B1%D9%82%D9%88%D9%82013321.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah of Sultan al-Ẓāhir Barqūq — إيوان الصلاة بمسجد الظاهر برقوق013321",
+            "ar": "مدرسة وخانقاه السلطان برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (إيوان الصلاة بمسجد الظاهر برقوق013321)",
+            "ar": "ويكيميديا كومنز (إيوان الصلاة بمسجد الظاهر برقوق013321)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:إيوان_الصلاة_بمسجد_الظاهر_برقوق013321.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Madrasa-Khanqah of Sultan al-Ẓāhir Barqūq",
+        "subtitle": "First Circassian royal monument completing the Bayn al-Qaṣrayn ensemble",
+        "summary": "Built right beside al-Nāṣir Muḥammad’s madrasa by the founder of the Circassian (Burji) Mamluk dynasty, Barqūq’s complex completes the iconic triple skyline of Bayn al-Qaṣrayn. Designed by the master architect Shihāb al-Dīn Aḥmad ibn Ṭūlūn, it exemplifies refined harmony of brass-plated doors, gilded ceilings, and soaring stone geometry.",
+        "patron": "Sultan al-Ẓāhir Barqūq",
+        "district": "Bayn al-Qaṣrayn, al-Muʿizz Street",
+        "typology": "Royal Madrasa, Khanqah & Mausoleum",
+        "materials": "Dressed limestone, ablaq marble, silver-inlaid bronze doors, carved wood",
+        "features": [
+          {
+            "title": "Tripartite Bayn al-Qaṣrayn Skyline",
+            "text": "Together with Qalāwūn and al-Nāṣir Muḥammad, Barqūq’s minaret and dome form Cairo’s most celebrated uninterrupted Mamluk urban panorama."
+          },
+          {
+            "title": "Silver-Inlaid Bronze Doors",
+            "text": "Its colossal entrance doors display delicate star-geometric bronze plaques inlaid with silver wire—among the crowning achievements of Mamluk metalwork."
+          },
+          {
+            "title": "Hypostyle Qibla Sanctuary",
+            "text": "Departs from Sultan Ḥasan’s vaulted īwān by framing the main qibla hall with four monumental ancient porphyry columns supporting painted gilded timber ceilings."
+          },
+          {
+            "title": "Gilded Mausoleum Dome Chamber",
+            "text": "A lofty chamber lined in marble and capped by richly painted wooden muqarnas pendentives carrying a tall dome rebuilt in stone in 1893."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مدرسة وخانقاه السلطان الظاهر برقوق",
+        "subtitle": "أول صرح للمماليك الجراكسة ومكمّل مشهد بين القصرين",
+        "summary": "شيّدها مؤسّس دولة المماليك الجراكسة ملاصقةً لمدرسة الناصر محمد لتكتمل بها الواجهة الثلاثية الشهيرة لشارع بين القصرين. وقد أشرف على بنائها كبير المهندسين شهاب الدين أحمد بن طولون، فجاءت نموذجًا للتوازن بين الرخام والنحاس والخشب المذهّب.",
+        "patron": "السلطان الظاهر برقوق",
+        "district": "بين القصرين، شارع المعز",
+        "typology": "مدرسة وخانقاه وضريح ملكي",
+        "materials": "حجر جيري، رخام أبلق، أبواب برونز مطعّمة بالفضة، خشب مذهّب",
+        "features": [
+          {
+            "title": "ثلاثية بين القصرين الخالدة",
+            "text": "تشكّل مع مجموعتَي قلاوون والناصر محمد أروع بانوراما مملوكية متصلة في القاهرة التاريخية."
+          },
+          {
+            "title": "البوابة البرونزية المطعّمة بالفضة",
+            "text": "تزدان مصاريع المدخل بأطباق نجمية برونزية مطعّمة بالفضة تُعد من قمم صناعة المعادن المملوكية."
+          },
+          {
+            "title": "إيوان القبلة ذو الأعمدة السماقية",
+            "text": "يستبدل بأسلوب جديد القبو الحجري الضخم بأربعة أعمدة سماقية ضخمة تحمل سقفًا خشبيًا مذهّبًا فخمًا."
+          },
+          {
+            "title": "قاعة الضريح والمقرنصات الخشبية",
+            "text": "ترتفع قاعة الضريح ذات الكسوة الرخامية ومقرنصاتها الخشبية الملوّنة نحو قبة عالية أُعيد بناؤها حجرًا عام 1893."
+          }
+        ]
+      }
+    },
+    {
+      "id": "faraj-barquq",
+      "index": "149",
+      "date": "1400–11",
+      "pageRef": {
+        "en": "pp. 135–138",
+        "ar": "ص 135–138"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Faraj_ibn_Barquq_mosque_courtyard.jpg",
+          "caption": {
+            "en": "Khanqah of Sultan Faraj Ibn Barqūq — Faraj ibn Barquq mosque courtyard",
+            "ar": "خانقاه السلطان فرج بن برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Faraj ibn Barquq mosque courtyard)",
+            "ar": "ويكيميديا كومنز (Faraj ibn Barquq mosque courtyard)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Faraj_ibn_Barquq_mosque_courtyard.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Khanqah_of_Farag_ibn_Barquq%2C_photo_by_Hatem_Moushir_3.jpg",
+          "caption": {
+            "en": "Khanqah of Sultan Faraj Ibn Barqūq — Khanqah of Farag ibn Barquq, photo by Hatem Moushir 3",
+            "ar": "خانقاه السلطان فرج بن برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Khanqah of Farag ibn Barquq, photo by Hatem Moushir 3)",
+            "ar": "ويكيميديا كومنز (Khanqah of Farag ibn Barquq, photo by Hatem Moushir 3)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Khanqah_of_Farag_ibn_Barquq,_photo_by_Hatem_Moushir_3.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Khanqah_of_Farag_ibn_Barquq%2C_photo_by_Hatem_Moushir_4.jpg",
+          "caption": {
+            "en": "Khanqah of Sultan Faraj Ibn Barqūq — Khanqah of Farag ibn Barquq, photo by Hatem Moushir 4",
+            "ar": "خانقاه السلطان فرج بن برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Khanqah of Farag ibn Barquq, photo by Hatem Moushir 4)",
+            "ar": "ويكيميديا كومنز (Khanqah of Farag ibn Barquq, photo by Hatem Moushir 4)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Khanqah_of_Farag_ibn_Barquq,_photo_by_Hatem_Moushir_4.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Khanqah_of_Faraj_ibn_Barquq_DSCF2594.jpg",
+          "caption": {
+            "en": "Khanqah of Sultan Faraj Ibn Barqūq — Khanqah of Faraj ibn Barquq DSCF2594",
+            "ar": "خانقاه السلطان فرج بن برقوق — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Khanqah of Faraj ibn Barquq DSCF2594)",
+            "ar": "ويكيميديا كومنز (Khanqah of Faraj ibn Barquq DSCF2594)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Khanqah_of_Faraj_ibn_Barquq_DSCF2594.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Khanqah of Sultan Faraj Ibn Barqūq",
+        "subtitle": "Symmetrical twin-domed masterpiece anchoring the Northern Cemetery",
+        "summary": "Erected in the open desert plain of the Northern Cemetery (City of the Dead) fulfilling Sultan Barqūq’s wish to be buried outside the crowded walls, this monumental freestanding complex achieves rare axial symmetry—anchored by twin chevron-carved stone domes, twin minarets, and a grand colonnaded prayer courtyard.",
+        "patron": "Sultan al-Nāṣir Faraj Ibn Barqūq",
+        "district": "Northern Cemetery (Qarāfat al-Mamālīk)",
+        "typology": "Freestanding Twin-Domed Khanqah & Mausoleum",
+        "materials": "Dressed limestone ashlar, carved stone chevron domes, marble mihrab",
+        "features": [
+          {
+            "title": "Earliest Monumental Carved Stone Domes",
+            "text": "Its towering twin domes bear bold crisp chevron carving straight into solid limestone—launching Cairo’s unmatched fifteenth-century carved stone dome tradition."
+          },
+          {
+            "title": "Rare Freestanding Symmetry",
+            "text": "Unconstrained by tight city plots, the entire square plan unfolds with calm symmetry, pairing twin domes, twin minarets, and two corner sabīl-kuttābs."
+          },
+          {
+            "title": "Three-Aisle Vaulted Sanctuary",
+            "text": "Heavy stone piers support brick shallow domes over the spacious prayer sanctuary flanked by two grand royal mausoleum chambers."
+          },
+          {
+            "title": "Multi-Story Sufi Residences",
+            "text": "Long rows of cellular student and Sufi lodgings enclose the courtyard opposite the sanctuary, turning the desert necropolis into a thriving religious suburb."
+          }
+        ]
+      },
+      "ar": {
+        "title": "خانقاه السلطان فرج بن برقوق",
+        "subtitle": "تحفة متناظرة ذات قبتين ومئذنتين في صحراء قرافة المماليك",
+        "summary": "أُنشئت في الفضاء المفتوح للجبانة الشمالية تنفيذًا لوصية السلطان برقوق، فتخلّت عن قيود الشوارع الضيقة لتحقق تناظرًا هندسيًا نادرًا تبرز فيه قبتان حجريتان مزخرفتان ومئذنتان وصحن فسيح.",
+        "patron": "السلطان الناصر فرج بن برقوق",
+        "district": "القرافة الشمالية (قرافة المماليك)",
+        "typology": "خانقاه وضريح ملكي مزدوج القباب",
+        "materials": "حجر جيري منحوت، قبتان حجريتان بزخارف متعرّجة، رخام",
+        "features": [
+          {
+            "title": "أقدم القباب الحجرية الضخمة المنحوتة",
+            "text": "تحمل قبتاها التوأمان نحتًا حجريًا متعرّجًا (شيفرون) جريئًا دشّن تقليد القباب الحجرية المنحوتة الفريد بالقاهرة."
+          },
+          {
+            "title": "التناظر الكامل في الفضاء المفتوح",
+            "text": "أتاحت الأرض الصحراوية تصميمًا متناظرًا نادرًا يضم قبتين ومئذنتين وسبيلين وكُتّابين متقابلين."
+          },
+          {
+            "title": "رواق القبلة المقبّب",
+            "text": "تحمل دعائم حجرية ضخمة قبابًا آجُرّية ضحلة تظلّل بيت الصلاة الفسيح بين غرفتي الضريح الملكي."
+          },
+          {
+            "title": "خلايا سكن المتصوفة",
+            "text": "تحيط بالصحن صفوف متعددة الطوابق من الخلايا السكنية حولت الصحراء إلى ضاحية علمية ودينية عامرة."
+          }
+        ]
+      }
+    },
+    {
+      "id": "al-muayyad",
+      "index": "190, 257",
+      "date": "1416–21",
+      "pageRef": {
+        "en": "pp. 138–140",
+        "ar": "ص 138–140"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/69/Al-Muayyad_Mosque_prayer_hall.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah & Maristan of Sultan al-Muʾayyad — Al-Muayyad Mosque prayer hall",
+            "ar": "جامع ومجمع السلطان المؤيد شيخ — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Al-Muayyad Mosque prayer hall)",
+            "ar": "ويكيميديا كومنز (Al-Muayyad Mosque prayer hall)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Muayyad_Mosque_prayer_hall.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f0/%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D8%A4%D9%8A%D8%AF_%D8%B4%D9%8A%D8%AE.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah & Maristan of Sultan al-Muʾayyad — مسجد المؤيد شيخ",
+            "ar": "جامع ومجمع السلطان المؤيد شيخ — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (مسجد المؤيد شيخ)",
+            "ar": "ويكيميديا كومنز (مسجد المؤيد شيخ)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:مسجد_المؤيد_شيخ.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/66/Muayyad_Maristan_facade_1.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah & Maristan of Sultan al-Muʾayyad — Muayyad Maristan facade 1",
+            "ar": "جامع ومجمع السلطان المؤيد شيخ — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Muayyad Maristan facade 1)",
+            "ar": "ويكيميديا كومنز (Muayyad Maristan facade 1)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Muayyad_Maristan_facade_1.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/Muayyad_Maristan_before_restoration_2.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah & Maristan of Sultan al-Muʾayyad — Muayyad Maristan before restoration 2",
+            "ar": "جامع ومجمع السلطان المؤيد شيخ — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Muayyad Maristan before restoration 2)",
+            "ar": "ويكيميديا كومنز (Muayyad Maristan before restoration 2)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Muayyad_Maristan_before_restoration_2.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Madrasa-Khanqah and Maristan of Sultan al-Muʾayyad",
+        "subtitle": "Twin minarets crowning Bāb Zuwayla and Cairo’s finest late Mamluk sanctuary",
+        "summary": "Constructed upon the site of the infamous prison where Sultan al-Muʾayyad Shaykh had once been jailed, this exuberant complex dramatically placed its twin stone minarets directly atop the Fatimid towers of Bāb Zuwayla. Nearby stands the monumental stone façade of his hospital (maristan, 1418–20).",
+        "patron": "Sultan al-Muʾayyad Shaykh",
+        "district": "Immediately inside Bāb Zuwayla",
+        "typology": "Congregational Mosque-Khanqah & Hospital",
+        "materials": "Dressed limestone, polychrome marble, chevron stone domes, bronze door",
+        "features": [
+          {
+            "title": "Twin Minarets Atop Bāb Zuwayla",
+            "text": "In a brilliant stroke of urban theater, al-Muʾayyad crowned the eleventh-century southern city gate with two soaring, intricately carved stone minarets."
+          },
+          {
+            "title": "Sumptuous Marble-Clad Sanctuary",
+            "text": "Tall ancient columns divide the tranquil prayer hall framed by rich polychrome marble dadoes, towering gilt ceilings, and stained-glass oculi."
+          },
+          {
+            "title": "Monumental Sultan Ḥasan Bronze Door",
+            "text": "Al-Muʾayyad famously purchased and transferred the colossal inlaid bronze main portal door from Sultan Ḥasan’s mosque to grace his own entrance."
+          },
+          {
+            "title": "The Maristan Portal (1418–20)",
+            "text": "Positioned up the hillside near the Citadel, his hospital’s tall stone façade preserves delicate carved medallions and bold recessed ablaq framing."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مدرسة وخانقاه وبيمارستان السلطان المؤيد شيخ",
+        "subtitle": "المئذنتان المتوّجتان لباب زويلة وأحد أفخم مساجد القرن الخامس عشر",
+        "summary": "شيّده السلطان المؤيد شيخ مكان السجن الذي أُودع فيه قديمًا، وخلّد صورته في أفق القاهرة بوضع مئذنتيه الرشيقتين مباشرةً فوق برجي باب زويلة الفاطمي. وإلى جواره يقف بيمارستانه المؤرخ بعام 1418–1420.",
+        "patron": "السلطان المؤيد شيخ المحمودي",
+        "district": "ملاصق لباب زويلة من الداخل",
+        "typology": "مسجد جامع وخانقاه وبيمارستان",
+        "materials": "حجر جيري، رخام ملوّن، قبة حجرية مضلّعة، بوابة برونزية",
+        "features": [
+          {
+            "title": "المئذنتان فوق برجي باب زويلة",
+            "text": "لفتة عمرانية عبقرية توّجت البوابة الفاطمية الجنوبية بمئذنتين حجريتين متناظرتين غايتين في الرشاقة والزخرفة."
+          },
+          {
+            "title": "بيت الصلاة الرخامي الفاخر",
+            "text": "يتألق الداخل بالأعمدة الرخامية العالية والوزرات الرخامية الملوّنة والأسقف المذهّبة ونوافذ الجص المعشّق بالزجاج الملوّن."
+          },
+          {
+            "title": "بوابة السلطان حسن البرونزية",
+            "text": "نُقلت مصاريع الباب البرونزي العظيم من جامع السلطان حسن لتزيّن المدخل الرئيسي لجامع المؤيد."
+          },
+          {
+            "title": "واجهة البيمارستان (1418–1420)",
+            "text": "تحتفظ بقايا البيمارستان بواجهة حجرية شاهقة ذات ميداليات منحوتة ومدخل أبلق غائر."
+          }
+        ]
+      }
+    },
+    {
+      "id": "barsbay",
+      "index": "121",
+      "date": "1425",
+      "pageRef": {
+        "en": "pp. 140–143",
+        "ar": "ص 140–143"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Barsbay_gold_ashrafi_1422_1438.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah of Sultan al-Ashraf Barsbāy — Barsbay gold ashrafi 1422 1438",
+            "ar": "مدرسة وخانقاه السلطان الأشرف برسباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Barsbay gold ashrafi 1422 1438)",
+            "ar": "ويكيميديا كومنز (Barsbay gold ashrafi 1422 1438)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Barsbay_gold_ashrafi_1422_1438.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Cairo_-_Sultan_Ashref_Barsbey_Mosque_Exterior.jpg",
+          "caption": {
+            "en": "Madrasa-Khanqah of Sultan al-Ashraf Barsbāy — Cairo - Sultan Ashref Barsbey Mosque Exterior",
+            "ar": "مدرسة وخانقاه السلطان الأشرف برسباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo - Sultan Ashref Barsbey Mosque Exterior)",
+            "ar": "ويكيميديا كومنز (Cairo - Sultan Ashref Barsbey Mosque Exterior)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo_-_Sultan_Ashref_Barsbey_Mosque_Exterior.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Madrasa-Khanqah of Sultan al-Ashraf Barsbāy",
+        "subtitle": "Pioneering geometric star-carved stone dome and jewel-box urban madrasa",
+        "summary": "Occupying a prime commercial corner of al-Muʿizz Street, Barsbāy’s urban madrasa (later complemented by his 1432 desert complex) marks the shift to intimate, jewel-like Circassian proportions—crowned by an exquisite carved stone dome patterned with interlacing geometric stars.",
+        "patron": "Sultan al-Ashraf Barsbāy",
+        "district": "al-Muʿizz Street (al-Ashrafiyya)",
+        "typology": "Compact Urban Madrasa & Mausoleum",
+        "materials": "Dressed limestone, carved star dome, polychrome marble floor, wood ceiling",
+        "features": [
+          {
+            "title": "Shift to Compact Covered Courts",
+            "text": "Unlike sprawling open-air Bahri plans, urban plots now favored compact covered central courts (qāʿa-style) lit by raised clerestory wooden lanterns."
+          },
+          {
+            "title": "Polychrome Marble Inlay Floor",
+            "text": "Its qibla hall preserves one of Cairo’s most dazzling original geometric marble pavement carpets paired with inlaid ivory and ebony minbar panels."
+          },
+          {
+            "title": "Star-Carved Stone Dome (1432 complex)",
+            "text": "Barsbāy’s funerary patronage pioneered the transition from chevron ribbing to intricate interlacing geometric star networks carved in solid limestone."
+          },
+          {
+            "title": "Street-Front Elevation & Ablaq",
+            "text": "Crisp bands of alternating cream and ochre ashlar, carved inscription friezes, and corner sabīl-kuttāb animate a tight medieval commercial intersection."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مدرسة وخانقاه السلطان الأشرف برسباي",
+        "subtitle": "أيقونة التناسب الجركسي الدقيق بشارع المعز",
+        "summary": "تشغل زاوية تجارية حيوية على شارع المعز لدين الله (الأشرفية)، وتمثّل انتقال العمارة المملوكية إلى المقياس الحضري المكثّف الذي يركز على دقة النسب والزخرف كجوهرة معمارية.",
+        "patron": "السلطان الأشرف برسباي",
+        "district": "شارع المعز (الأشرفية)",
+        "typology": "مدرسة حضرية مدمجة وضريح",
+        "materials": "حجر جيري، قبة حجرية منحوتة، أرضيات رخامية ملوّنة، سقف خشبي مذهّب",
+        "features": [
+          {
+            "title": "الصحن المغطّى بشخشيخة",
+            "text": "اعتمدت المساجد الحضرية في العصر الجركسي الصحن المصغّر المغطّى بسقف خشبي تعلوه شخشيخة للتهوية والإضاءة."
+          },
+          {
+            "title": "الأرضية الرخامية المطعّمة",
+            "text": "تحتفظ أرضية إيوان القبلة بواحدة من أبدع سجادات الرخام الهندسي الملوّن في القاهرة مع منبر مطعّم بالعاج والأبنوس."
+          },
+          {
+            "title": "تطور زخارف القباب الحجرية",
+            "text": "مهّد عصر برسباي للانتقال من التضليع المتعرّج إلى النجوم الهندسية المتشابكة المحفورة في الحجر."
+          },
+          {
+            "title": "واجهة الأبلق والسبيل والكُتّاب",
+            "text": "تضفي مداميك الأبلق والشريط الكتابي والسبيل والكُتّاب حيويةً بالغة على ناصية الشارع التجاري."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inal",
+      "index": "158",
+      "date": "1451–56",
+      "pageRef": {
+        "en": "pp. 143–144",
+        "ar": "ص 143–144"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Inal_and_Qurqumas_complexes_DSCF0342.jpg",
+          "caption": {
+            "en": "Funerary Complex of Sultan al-Ashraf Īnāl — Inal and Qurqumas complexes DSCF0342",
+            "ar": "مجموعة السلطان الأشرف إينال — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Inal and Qurqumas complexes DSCF0342)",
+            "ar": "ويكيميديا كومنز (Inal and Qurqumas complexes DSCF0342)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Inal_and_Qurqumas_complexes_DSCF0342.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Sultan_Inal_complex%2C_photo_by_Hatem_Moushir_5.jpg",
+          "caption": {
+            "en": "Funerary Complex of Sultan al-Ashraf Īnāl — Sultan Inal complex, photo by Hatem Moushir 5",
+            "ar": "مجموعة السلطان الأشرف إينال — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Sultan Inal complex, photo by Hatem Moushir 5)",
+            "ar": "ويكيميديا كومنز (Sultan Inal complex, photo by Hatem Moushir 5)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Inal_complex,_photo_by_Hatem_Moushir_5.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Religious-Funerary Complex of Sultan al-Ashraf Īnāl",
+        "subtitle": "Picturesque multi-stage ensemble in the Northern Cemetery",
+        "summary": "Constructed in three sequential campaigns between 1451 and 1456 in the Northern Cemetery, Sultan Īnāl’s asymmetrical ensemble groups a mausoleum, mosque-madrasa, khanqah, and sabīl-kuttāb into a lively skyline of chevron stone dome and finely proportioned octagonal minaret.",
+        "patron": "Sultan al-Ashraf Īnāl",
+        "district": "Northern Cemetery (Qarāfat al-Mamālīk)",
+        "typology": "Multi-Part Funerary Complex",
+        "materials": "Dressed limestone, carved chevron dome, marble fragments",
+        "features": [
+          {
+            "title": "Three-Phase Additive Planning",
+            "text": "Started as a modest mausoleum when Īnāl was still an amir (1451), then expanded with a mosque (1454) and Sufi khanqah (1456) upon ascending the throne."
+          },
+          {
+            "title": "Bold Chevron-Carved Stone Dome",
+            "text": "Its sharply pointed stone cupola continues the crisp zig-zag masonry tradition pioneered at Faraj ibn Barqūq."
+          },
+          {
+            "title": "Refined Three-Tier Stone Minaret",
+            "text": "Displays classic mid-fifteenth-century elegance: square base, ornate octagonal drum, open columned pavilion, and bulbous pear finial."
+          },
+          {
+            "title": "Corner Sabīl-Kuttāb Entrance",
+            "text": "Frames the cemetery approach street with iron-grilled drinking window below an airy open wooden loggia above."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مجموعة السلطان الأشرف إينال",
+        "subtitle": "تكوين معماري متتابع البناء في القرافة الشمالية",
+        "summary": "أُنشئت على ثلاث مراحل بين 1451 و1456 في القرافة الشمالية، وتضم ضريحًا ومسجدًا-مدرسةً وخانقاه وسبيلًا وكُتّابًا تشكّل معًا أفقًا متنوعًا من القبة الحجرية المتعرجة والمئذنة المثمّنة الرشيقة.",
+        "patron": "السلطان الأشرف إينال",
+        "district": "القرافة الشمالية (قرافة المماليك)",
+        "typology": "مجموعة ضريحية ودينية متعددة المراحل",
+        "materials": "حجر جيري مشذّب، قبة حجرية بزخارف متعرجة، بقايا رخام",
+        "features": [
+          {
+            "title": "البناء على ثلاث مراحل",
+            "text": "بدأها إينال أميرًا بضريح صغير (1451)، ثم أضاف الجامع (1454) والخانقاه (1456) بعد تولّيه السلطنة."
+          },
+          {
+            "title": "القبة الحجرية المتعرّجة",
+            "text": "تواصل تقليد النحت المتعرّج الجريء في الحجر الجيري كما ظهر في قبتَي فرج بن برقوق."
+          },
+          {
+            "title": "المئذنة ثلاثية الطوابق",
+            "text": "تجسّد رقيّ منتصف القرن الخامس عشر من القاعدة المربعة إلى البدن المثمّن فالجوسق المفتوح والقمة الكمثرية."
+          },
+          {
+            "title": "السبيل والكُتّاب الركني",
+            "text": "يُؤطّر مدخل الشارع بشبّاك سبيل سُفلي تعلوه لوجيا خشبية مفتوحة للكتّاب."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qaytbay",
+      "index": "99, 223",
+      "date": "1472–74",
+      "pageRef": {
+        "en": "pp. 144–147",
+        "ar": "ص 144–147"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/80/Pascale_Coste_Qaitbay_complex_Cairo_158284_sv.jpg",
+          "caption": {
+            "en": "Funerary Complex of Sultan al-Ashraf Qāytbāy — Pascale Coste Qaitbay complex Cairo 158284 sv",
+            "ar": "مجموعة السلطان الأشرف قايتباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Pascale Coste Qaitbay complex Cairo 158284 sv)",
+            "ar": "ويكيميديا كومنز (Pascale Coste Qaitbay complex Cairo 158284 sv)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Pascale_Coste_Qaitbay_complex_Cairo_158284_sv.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/49/Pascal_Coste_Qaitbay_complex_interior_158285_sv.jpg",
+          "caption": {
+            "en": "Funerary Complex of Sultan al-Ashraf Qāytbāy — Pascal Coste Qaitbay complex interior 158285 sv",
+            "ar": "مجموعة السلطان الأشرف قايتباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Pascal Coste Qaitbay complex interior 158285 sv)",
+            "ar": "ويكيميديا كومنز (Pascal Coste Qaitbay complex interior 158285 sv)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Pascal_Coste_Qaitbay_complex_interior_158285_sv.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Cairo_View_from_Qaitbay_Mosque_Jan_2006.jpg",
+          "caption": {
+            "en": "Funerary Complex of Sultan al-Ashraf Qāytbāy — Cairo View from Qaitbay Mosque Jan 2006",
+            "ar": "مجموعة السلطان الأشرف قايتباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo View from Qaitbay Mosque Jan 2006)",
+            "ar": "ويكيميديا كومنز (Cairo View from Qaitbay Mosque Jan 2006)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo_View_from_Qaitbay_Mosque_Jan_2006.jpg"
+        }
+      ],
+      "drawing": {
+        "src": "./drawings/qaytbay-plan.png?v=1",
+        "type": {
+          "en": "Measured Plan & First Floor (Archival B&W)",
+          "ar": "مسقط أفقي وطابق علوي بمقياس رسم (ترميم أبيض وأسود)"
+        },
+        "title": {
+          "en": "Tomb Mosque of Sultan Qāytbāy — Ground & First Floor Plan",
+          "ar": "جامع وضريح السلطان قايتباي — مسقطا الدور الأرضي والأول"
+        },
+        "caption": {
+          "en": "Monochrome restoration of Karl Baedeker’s 1914 measured plan (Egypt and the Sûdân), showing the main ground layout (1–12), first-floor kuttāb (13), minaret tiers (M¹–M³), and dual imperial/metric scale bars.",
+          "ar": "ترميم بالأبيض والأسود لمسقط كارل بيديكر المقاس لعام 1914، ويُظهر تخطيط الدور الأرضي (1–12)، والكتّاب في الدور الأول (13)، ومقاطع المئذنة (M¹–M³)، وأشرطة المقياس بالقدم والمتر."
+        },
+        "legend": [
+          {
+            "n": "1",
+            "en": "Principal entrance",
+            "ar": "المدخل الرئيسي"
+          },
+          {
+            "n": "3",
+            "en": "Ground-floor sabīl",
+            "ar": "السبيل"
+          },
+          {
+            "n": "4",
+            "accent": true,
+            "en": "Covered central court (ṣaḥn)",
+            "ar": "الصحن الأوسط المغطّى"
+          },
+          {
+            "n": "5",
+            "en": "Sanctuary, mihrab & minbar",
+            "ar": "إيوان القبلة والمحراب والمنبر"
+          },
+          {
+            "n": "8",
+            "accent": true,
+            "en": "Domed mausoleum of Qāytbāy",
+            "ar": "القبة الضريحية لقايتباي"
+          },
+          {
+            "n": "9",
+            "en": "Family tomb hall",
+            "ar": "قاعة مدافن العائلة"
+          },
+          {
+            "n": "13",
+            "en": "First-floor kuttāb school",
+            "ar": "الكتّاب (الدور الأول)"
+          },
+          {
+            "n": "M",
+            "accent": true,
+            "en": "Minaret tiers (M¹, M², M³)",
+            "ar": "طوابق المئذنة الثلاثة"
+          }
+        ],
+        "credit": {
+          "en": "Wikimedia Commons (Baedeker, Egypt and the Sûdân, 1914)",
+          "ar": "ويكيميديا كومنز (بيديكر، مصر والسودان، 1914)"
+        },
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Egypt_and_the_S%C3%BBd%C3%A2n;_handbook_for_travellers_(1914)_(14783611382).jpg"
+      },
+      "en": {
+        "title": "The Funerary Complex of Sultan al-Ashraf Qāytbāy",
+        "subtitle": "Zenith of Mamluk stone-dome perfection — immortalized on the Egyptian £1 note",
+        "summary": "Universally celebrated as the crowning jewel of Circassian Mamluk architecture, Sultan Qāytbāy’s compact complex in the Northern Cemetery (paired in the book with his 1475 madrasa at Qalʿat al-Kabsh) achieves miraculous equilibrium between sculpted stone mass, slender vertical minaret, and glowing polychrome interior craft.",
+        "patron": "Sultan al-Ashraf Qāytbāy",
+        "district": "Northern Cemetery (Qarāfat al-Mamālīk)",
+        "typology": "Royal Funerary Mosque, Madrasa & Sabīl-Kuttāb",
+        "materials": "Cream limestone, carved star-and-arabesque dome, polychrome marble, stucco glass",
+        "features": [
+          {
+            "title": "Peerless Star-and-Arabesque Stone Dome",
+            "text": "Solid limestone blocks are carved in two intersecting planes—crisp raised geometric star strapwork floating gracefully over delicate sunken arabesque foliage."
+          },
+          {
+            "title": "Exquisite Three-Tier Minaret",
+            "text": "Rises from an angled chamfered base into a faceted octagonal shaft, openwork lantern gallery, and slender carved bulb—the undisputed masterpiece of Cairo minarets."
+          },
+          {
+            "title": "Integrated Qāʿa-Plan Sanctuary",
+            "text": "Compact vaulted īwāns and a lantern-lit covered central court shine with polychrome marble dadoes, gilded carved ceilings, and stained-glass gypsum windows."
+          },
+          {
+            "title": "Sculpted Corner Sabīl-Kuttāb",
+            "text": "Frames the main façade with crisp joggled ablaq lintels, grilled water-dispensing openings, and an airy upper elementary school arcade."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مجموعة السلطان الأشرف قايتباي (الضريح والمدرسة)",
+        "subtitle": "ذروة الكمال النحتي للقباب الحجرية المملوكية بالقاهرة",
+        "summary": "تُعد بالإجماع جوهرة العمارة المملوكية الجركسية وأروع توازن نُحت في الحجر بالقاهرة؛ إذ تجمع بين قبتها الفريدة ومئذنتها الرشيقة وزخارفها الداخلية المتألقة (ويتناولها الكتاب مع مدرسته بقلعة الكبش عام 1475).",
+        "patron": "السلطان الأشرف قايتباي",
+        "district": "القرافة الشمالية (قرافة المماليك)",
+        "typology": "مسجد وضريح ملكي ومدرسة وسبيل وكُتّاب",
+        "materials": "حجر جيري، قبة منحوتة بالنجوم والأرابيسك، رخام ملوّن، زجاج معشّق",
+        "features": [
+          {
+            "title": "القبة الحجرية ذات الطبقتين الزخرفيتين",
+            "text": "تحمل كتلها الحجرية شبكة نجمية هندسية نافرة تتقاطع بدقة مع تفريعات نباتية غائرة، في إنجاز نحتي لم يُضاهَ."
+          },
+          {
+            "title": "المئذنة ثلاثية الطوابق الفريدة",
+            "text": "تُعد أرشق مآذن القاهرة على الإطلاق بتوازنها المدهش بين البدن المثمّن والشرفات المخرّمة والجوسق الرشيق."
+          },
+          {
+            "title": "الصحن المغطّى على طراز القاعة",
+            "text": "تتألق الإيوانات والصحن المسقّف بالشخشيخة بالوزرات الرخامية الملوّنة والأسقف المذهّبة والقمريات المعشّقة."
+          },
+          {
+            "title": "السبيل والكُتّاب الركني",
+            "text": "يزيّن الواجهة الرئيسية بشبابيك نحاسية للسبيل تعلوها لوجيا خشبية مفتوحة للكتّاب وصنجات أبلق متعشّقة."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qaytbay-sabil",
+      "index": "324, 303",
+      "date": "1479, 1495/6",
+      "pageRef": {
+        "en": "pp. 147–148",
+        "ar": "ص 147–148"
+      },
+      "eraColor": "#734270",
+      "typeId": "civic",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Qaytbay_sabil-kuttab.jpg",
+          "caption": {
+            "en": "Sabil-Kuttāb of Sultan Qāytbāy & Cistern of Yaʿqūb Shāh — Qaytbay sabil-kuttab",
+            "ar": "سبيل وكتّاب السلطان قايتباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qaytbay sabil-kuttab)",
+            "ar": "ويكيميديا كومنز (Qaytbay sabil-kuttab)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qaytbay_sabil-kuttab.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Qaytbay_sabil_interior.jpg",
+          "caption": {
+            "en": "Sabil-Kuttāb of Sultan Qāytbāy & Cistern of Yaʿqūb Shāh — Qaytbay sabil interior",
+            "ar": "سبيل وكتّاب السلطان قايتباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qaytbay sabil interior)",
+            "ar": "ويكيميديا كومنز (Qaytbay sabil interior)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qaytbay_sabil_interior.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/0/09/Qaytbay_sabil_interior_salsabil.jpg",
+          "caption": {
+            "en": "Sabil-Kuttāb of Sultan Qāytbāy & Cistern of Yaʿqūb Shāh — Qaytbay sabil interior salsabil",
+            "ar": "سبيل وكتّاب السلطان قايتباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qaytbay sabil interior salsabil)",
+            "ar": "ويكيميديا كومنز (Qaytbay sabil interior salsabil)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qaytbay_sabil_interior_salsabil.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Qaytbay_sabil_exterior_decoration.jpg",
+          "caption": {
+            "en": "Sabil-Kuttāb of Sultan Qāytbāy & Cistern of Yaʿqūb Shāh — Qaytbay sabil exterior decoration",
+            "ar": "سبيل وكتّاب السلطان قايتباي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qaytbay sabil exterior decoration)",
+            "ar": "ويكيميديا كومنز (Qaytbay sabil exterior decoration)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qaytbay_sabil_exterior_decoration.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Sabil of Sultan Qāytbāy & Cistern of Yaʿqūb Shāh",
+        "subtitle": "Birth of the freestanding urban sabīl-kuttāb masterpiece",
+        "summary": "Standing proudly on Ṣalība Street, Qāytbāy’s 1479 pavilion is Cairo’s earliest surviving freestanding sabīl-kuttāb—liberated from mosque attachments to showcase exquisite sculpted façade ornament. Grouped with it is the finely carved 1495/6 domed cistern of Yaʿqūb Shāh al-Mihmandār.",
+        "patron": "Sultan Qāytbāy / Amir Yaʿqūb Shāh al-Mihmandār",
+        "district": "al-Ṣalība Street / Citadel approach",
+        "typology": "Freestanding Sabīl-Kuttāb & Domed Cistern",
+        "materials": "Dressed limestone, carved ablaq stone, inlaid bronze grilles, painted timber",
+        "features": [
+          {
+            "title": "First Freestanding Sabīl-Kuttāb in Cairo",
+            "text": "Establishes the autonomous two-story charitable pavilion: ground-floor drinking fountain capped by a sunlit open-arcaded Qurʾān school."
+          },
+          {
+            "title": "Carved Stone Polychrome Ornament",
+            "text": "Joggled ablaq voussoirs, sunken star medallions, and finely sculpted floral spandrels wrap every exposed façade like tailored stonework."
+          },
+          {
+            "title": "Cistern of Yaʿqūb Shāh (1495/6)",
+            "text": "A jewel-like domed kiosk commemorating Qāytbāy’s victory over the Ottomans in Cilicia, bearing a rare crisp historical inscription band."
+          },
+          {
+            "title": "Civic Water Infrastructure",
+            "text": "Underground stone cisterns filled yearly by the Nile flood kept clean cool drinking water accessible to densely populated neighborhoods."
+          }
+        ]
+      },
+      "ar": {
+        "title": "سبيل وكتّاب السلطان قايتباي وقبة يعقوب شاه",
+        "subtitle": "أول سبيل وكتّاب مستقل في عمارة القاهرة",
+        "summary": "يُعد سبيل قايتباي بشارع الصليبة (1479) أول سبيل وكتّاب مستقل بذاته عن المساجد في القاهرة، ويقترن في الفصل بصهريج وقبة يعقوب شاه المهمندار (1495–1496) ذات النقش التذكاري النادر.",
+        "patron": "السلطان قايتباي / الأمير يعقوب شاه المهمندار",
+        "district": "شارع الصليبة / محيط القلعة",
+        "typology": "سبيل وكتّاب مستقل وصهريج مقبّب",
+        "materials": "حجر جيري منحوت، أبلق، شبابيك برونز، أخشاب مزخرفة",
+        "features": [
+          {
+            "title": "استقلال طراز السبيل والكُتّاب",
+            "text": "فصل السبيل عن المسجد ليصبح معلمًا مدنيًا مستقلًا من طابقين: سقاية مياه في الأسفل وكتّاب مفتوح في الأعلى."
+          },
+          {
+            "title": "إتقان النحت الحجري الأبلق",
+            "text": "تغطي واجهتيه الصنجات المتعشّقة والميداليات النجمية الغائرة بدقة تشبه الحياكة في الحجر."
+          },
+          {
+            "title": "قبة وصهريج يعقوب شاه (1495/6)",
+            "text": "بُنيت تخليدًا لانتصار قايتباي في حملات الشام وتحمل نقشًا تاريخيًا فريدًا."
+          },
+          {
+            "title": "بنية مائية حضرية لخدمة الأحياء",
+            "text": "زُوّدت بصهاريج سفلية تُملأ موسميًا بمياه النيل لتأمين ماء شرب نقي ومبرّد للمارة."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ibn-muzhir",
+      "index": "49",
+      "date": "1479/80",
+      "pageRef": {
+        "en": "pp. 148–149",
+        "ar": "ص 148–149"
+      },
+      "eraColor": "#734270",
+      "typeId": "mosque",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir%2C_1479-80%3B_reign_of_Sultan_Qaytbay%3B_National_Museum_of_Egyptian_Civilization%2C_Cairo_%282%29_%2852086041577%29.jpg",
+          "caption": {
+            "en": "Mosque of Qāḍī Abū Bakr Ibn Muzhir — Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, 1479-80; reign…",
+            "ar": "مسجد القاضي أبو بكر بن مزهر — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, 1479-80; reign…)",
+            "ar": "ويكيميديا كومنز (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, 1479-80; reign…)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir,_1479-80;_reign_of_Sultan_Qaytbay;_National_Museum_of_Egyptian_Civilization,_Cairo_(2)_(52086041577).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir%2C_detail%2C_1479-80%3B_reign_of_Sultan_Qaytbay%3B_National_Museum_of_Egyptian_Civilization%2C_Cairo_%282%29_%2852086040607%29.jpg",
+          "caption": {
+            "en": "Mosque of Qāḍī Abū Bakr Ibn Muzhir — Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, detail, 1479-80;…",
+            "ar": "مسجد القاضي أبو بكر بن مزهر — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, detail, 1479-80;…)",
+            "ar": "ويكيميديا كومنز (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, detail, 1479-80;…)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir,_detail,_1479-80;_reign_of_Sultan_Qaytbay;_National_Museum_of_Egyptian_Civilization,_Cairo_(2)_(52086040607).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/0/08/Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir%2C_detail%2C_1479-80%3B_reign_of_Sultan_Qaytbay%3B_National_Museum_of_Egyptian_Civilization%2C_Cairo_%284%29_%2852087098138%29.jpg",
+          "caption": {
+            "en": "Mosque of Qāḍī Abū Bakr Ibn Muzhir — Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, detail, 1479-80;…",
+            "ar": "مسجد القاضي أبو بكر بن مزهر — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, detail, 1479-80;…)",
+            "ar": "ويكيميديا كومنز (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, detail, 1479-80;…)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir,_detail,_1479-80;_reign_of_Sultan_Qaytbay;_National_Museum_of_Egyptian_Civilization,_Cairo_(4)_(52087098138).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir%2C_1479-80%3B_reign_of_Sultan_Qaytbay%3B_National_Museum_of_Egyptian_Civilization%2C_Cairo_%281%29_%2852087321074%29.jpg",
+          "caption": {
+            "en": "Mosque of Qāḍī Abū Bakr Ibn Muzhir — Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, 1479-80; reign…",
+            "ar": "مسجد القاضي أبو بكر بن مزهر — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, 1479-80; reign…)",
+            "ar": "ويكيميديا كومنز (Wooden minbar of the Mosque of Abu Bakr ibn Muzhir, 1479-80; reign…)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Wooden_minbar_of_the_Mosque_of_Abu_Bakr_ibn_Muzhir,_1479-80;_reign_of_Sultan_Qaytbay;_National_Museum_of_Egyptian_Civilization,_Cairo_(1)_(52087321074).jpg"
+        }
+      ],
+      "en": {
+        "title": "The Mosque of Qāḍī Abū Bakr Ibn Muzhir",
+        "subtitle": "Jewel-box Qāytbāy-era mosque famous for its delicate wood & marble inlay",
+        "summary": "Commissioned by Qāytbāy’s chief chancery scribe (kātib al-sirr) Abū Bakr Ibn Muzhir inside a quiet lane off al-Muʿizz Street, this intimate madrasa-mosque exemplifies the exquisite craftsmanship of late-fifteenth-century private Mamluk patronage.",
+        "patron": "Qāḍī Abū Bakr Ibn Muzhir",
+        "district": "Ḥārat Birjawān, al-Jamāliyya",
+        "typology": "Compact Urban Mosque-Madrasa",
+        "materials": "Dressed limestone, carved marble, inlaid wood, painted plaster & stained glass",
+        "features": [
+          {
+            "title": "Jewel-Box Qāʿa Interior",
+            "text": "A tiny sunken central court illuminated by an ornate painted wooden lantern ceiling creates hushed intimacy and balanced daylight."
+          },
+          {
+            "title": "Carved Marble & Mother-of-Pearl Inlay",
+            "text": "Its delicate minbar and mihrab preserve fine geometric star-work inlaid with ivory, mother-of-pearl, and contrasting colored marbles."
+          },
+          {
+            "title": "Sculpted Corner Entrance & Minaret",
+            "text": "A refined recessed muqarnas doorway shares the narrow street facade with a slender Qāytbāy-style octagonal stone minaret."
+          },
+          {
+            "title": "Finely Articulated Ablaq Arches",
+            "text": "Crisp bi-color stone arches with carved spandrel arabesques echo the exact workshop standards of Sultan Qāytbāy’s royal complex."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مسجد القاضي أبو بكر بن مزهر",
+        "subtitle": "جوهرة عصر قايتباي في الزخارف الخشبية والرخامية الدقيقة",
+        "summary": "أنشأه كاتب السر القاضي أبو بكر بن مزهر في حارة برجوان المتفرعة عن شارع المعز، ويُجسّد ذروة الرقة والحرفية في المساجد الصغيرة التي شيّدها كبار رجال الدولة في عصر قايتباي.",
+        "patron": "القاضي أبو بكر بن مزهر",
+        "district": "حارة برجوان، الجمالية",
+        "typology": "مسجد ومدرسة حضرية صغيرة",
+        "materials": "حجر جيري، رخام، خشب مطعّم بالعاج والصدف، زجاج معشّق",
+        "features": [
+          {
+            "title": "صحن القاعة الحميمي",
+            "text": "صحن مربع غائر تعلوه شخشيخة خشبية مزخرفة ومذهّبة تمنح الداخل إضاءةً هادئة وتناسبًا بديعًا."
+          },
+          {
+            "title": "تطعيم الرخام والصدف",
+            "text": "يتميز المحراب والمنبر بدقة التطعيمات الهندسية بالرخام الملوّن والعاج والصدف."
+          },
+          {
+            "title": "المدخل المقرنص والمئذنة الرشيقة",
+            "text": "تتألف الواجهة الضيقة من مدخل مقرنص أنيق ومئذنة مثمّنة على طراز عصر قايتباي."
+          },
+          {
+            "title": "عقود الأبلق المنحوتة",
+            "text": "تحمل بواكك الداخل زخارف حجرية متقنة تضاهي ورش السلطان قايتباي الملكية."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fadawiyya",
+      "index": "5",
+      "date": "1479–81",
+      "pageRef": {
+        "en": "pp. 149–150",
+        "ar": "ص 149–150"
+      },
+      "eraColor": "#734270",
+      "typeId": "civic",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/63/Qubba_Fadawiya_DSCF4260.jpg",
+          "caption": {
+            "en": "The Fadāwiyya Dome — Qubba Fadawiya DSCF4260",
+            "ar": "قبة الفداوية (يشبك من مهدي) — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qubba Fadawiya DSCF4260)",
+            "ar": "ويكيميديا كومنز (Qubba Fadawiya DSCF4260)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qubba_Fadawiya_DSCF4260.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/65/Qubba_Fadawiya_DSCF4267.jpg",
+          "caption": {
+            "en": "The Fadāwiyya Dome — Qubba Fadawiya DSCF4267",
+            "ar": "قبة الفداوية (يشبك من مهدي) — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qubba Fadawiya DSCF4267)",
+            "ar": "ويكيميديا كومنز (Qubba Fadawiya DSCF4267)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qubba_Fadawiya_DSCF4267.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Fadāwiyya Dome",
+        "subtitle": "Unique monumental freestanding domed pavilion in al-ʿAbbāsiyya",
+        "summary": "Built by the grand amir Yashbak min Mahdī north of the city walls in what is now al-ʿAbbāsiyya, the Fadāwiyya Dome is a striking architectural anomaly—an immense solitary brick-and-stone domed hall rising dramatically without attached courtyard or minaret.",
+        "patron": "Amir Yashbak min Mahdī",
+        "district": "al-ʿAbbāsiyya (formerly al-Raydāniyya)",
+        "typology": "Freestanding Domed Pavilion / Oratory",
+        "materials": "Thick limestone ashlar cube, massive brick dome, carved stucco & paint",
+        "features": [
+          {
+            "title": "Monumental Solitary Cube-and-Dome",
+            "text": "Composed solely of a soaring square stone hall (roughly 14 m wide) crowned by an imposing smooth ovoid brick dome—unique in Cairo’s surviving Mamluk repertoire."
+          },
+          {
+            "title": "Rich Painted Interior Drum",
+            "text": "Inside, bold painted inscriptions, floral panels, and cascading stucco muqarnas pendentives bridge the vast square room upward to the dome."
+          },
+          {
+            "title": "Ceremonial Royal Outpost",
+            "text": "Positioned beside the caravan plain of al-Raydāniyya, it functioned as a prestigious royal reception pavilion and Sufi oratory outside the city gates."
+          },
+          {
+            "title": "Three-Door Open Axis",
+            "text": "Pierced by massive iron-grilled doors and upper triple-arched windows giving balanced monumental presence from every compass direction."
+          }
+        ]
+      },
+      "ar": {
+        "title": "قبة الفداوية (قبة الأمير يشبك من مهدي)",
+        "subtitle": "جناح مقبّب ضخم منفرد في العباسية",
+        "summary": "شيّدها الأمير الكبير يشبك من مهدي شمال أسوار القاهرة (الريدانية، العباسية حاليًا)، وتُعد حالة معمارية فريدة: مكعب حجري ضخم منفرد تعلوه قبة آجُرّية شاهقة دون صحن أو مئذنة.",
+        "patron": "الأمير يشبك من مهدي",
+        "district": "العباسية (الريدانية قديمًا)",
+        "typology": "قبة ومصلى منفرد",
+        "materials": "حجر جيري سميك، قبة آجُرّية ضخمة، جص مرسوم",
+        "features": [
+          {
+            "title": "تكوين المكعب والقبة المنفرد",
+            "text": "تتألف من قاعة حجرية مربعة ضخمة (نحو 14 م) تتوّجها قبة بيضاوية ملساء دون ملاحق، في تكوين نادر بالعمارة المملوكية."
+          },
+          {
+            "title": "الزخارف المرسومة والمقرنصات",
+            "text": "يزدان الداخل بمقرنصات جصية متدرجة وأشرطة كتابية وزخارف نباتية ملوّنة."
+          },
+          {
+            "title": "مقصد استقبال ومصلى خارجي",
+            "text": "أُنشئت وسط ساحة الريدانية لتخدم كمصلى ومقر استقبال احتفالي خارج بوابات المدينة."
+          },
+          {
+            "title": "واجهات متوازنة الأبعاد",
+            "text": "تخترق جدرانها أبواب ضخمة وشبابيك ثلاثية علوية تمنحها حضورًا صرحيًا من جميع الجهات."
+          }
+        ]
+      }
+    },
+    {
+      "id": "azbak-yusufi",
+      "index": "211",
+      "date": "1494/5",
+      "pageRef": {
+        "en": "pp. 150–151",
+        "ar": "ص 150–151"
+      },
+      "eraColor": "#734270",
+      "typeId": "mosque",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/b/bc/%D8%AC%D8%A7%D9%85%D8%B9_%D8%A7%D9%84%D8%A3%D8%B2%D8%A8%D9%83.jpg",
+          "caption": {
+            "en": "Mosque of Amir Azbak al-Yūsufī — جامع الأزبك",
+            "ar": "جامع الأمير أزبك اليوسفي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (جامع الأزبك)",
+            "ar": "ويكيميديا كومنز (جامع الأزبك)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:جامع_الأزبك.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Mosque of Amir Azbak al-Yūsufī",
+        "subtitle": "Refined late-Qāytbāy neighborhood mosque near Ibn Ṭūlūn",
+        "summary": "Constructed toward the close of Qāytbāy’s long reign by the prominent amir Azbak al-Yūsufī, this graceful neighborhood mosque exemplifies the mature standardization of late Mamluk urban craftsmanship: crisp ablaq stone masonry, delicate minaret proportions, and a quiet lantern-lit sanctuary.",
+        "patron": "Amir Azbak al-Yūsufī",
+        "district": "Shāriʿ al-Ḥadīra / near al-Ṣalība",
+        "typology": "Compact Urban Mosque-Madrasa",
+        "materials": "Dressed limestone, polychrome marble, carved wood & brass",
+        "features": [
+          {
+            "title": "Compact Qāʿa-Style Layout",
+            "text": "Organizes prayer īwāns tightly around a covered central court illuminated by an elevated wooden lantern (shukhshīkha)."
+          },
+          {
+            "title": "Finely Carved Street Elevation",
+            "text": "Combines recessed ablaq window bays, joggled voussoir lintels, and crisp foundation inscriptions honoring Qāytbāy’s reign."
+          },
+          {
+            "title": "Classic Octagonal Stone Minaret",
+            "text": "Features delicately paneled octagonal masonry and a graceful carved finial reflecting late-fifteenth-century Cairo taste."
+          },
+          {
+            "title": "Inlaid Wooden Minbar",
+            "text": "Retains intricate late Mamluk geometric joinery and gilded ceiling coffering inside the qibla hall."
+          }
+        ]
+      },
+      "ar": {
+        "title": "جامع الأمير أزبك اليوسفي",
+        "subtitle": "نموذج ناضج لمساجد أواخر عصر قايتباي",
+        "summary": "شيّده الأمير أزبك اليوسفي في أواخر عهد قايتباي قرب شارع الصليبة، ويمثّل النضج القياسي لجماليات العمارة المملوكية الحضرية الدقيقة بمداميك الأبلق والصحن المغطّى والمئذنة الرشيقة.",
+        "patron": "الأمير أزبك اليوسفي",
+        "district": "قرب شارع الصليبة / السيدة زينب",
+        "typology": "مسجد ومدرسة حضرية صغيرة",
+        "materials": "حجر جيري، رخام ملوّن، خشب منحوت ونحاس",
+        "features": [
+          {
+            "title": "تخطيط القاعة المغطّاة",
+            "text": "تلتف الإيوانات حول صحن مركزي صغير تعلوه شخشيخة خشبية للإضاءة والتهوية."
+          },
+          {
+            "title": "واجهة الأبلق المتقنة",
+            "text": "تضم دخلات شبابيك غائرة وصنجات متعشّقة وشريطًا كتابيًا مؤرّخًا."
+          },
+          {
+            "title": "المئذنة المثمّنة الرشيقة",
+            "text": "تحمل زخارف حجرية دقيقة على البدن المثمّن وقمة متناسقة تعكس ذوق أواخر القرن الخامس عشر."
+          },
+          {
+            "title": "المنبر والأسقف المذهّبة",
+            "text": "يحتفظ بيت الصلاة بمنبر خشبي مجمّع بأطباق نجمية وسقف مزخرف."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qijmas",
+      "index": "114",
+      "date": "1479–81",
+      "pageRef": {
+        "en": "pp. 151–152",
+        "ar": "ص 151–152"
+      },
+      "eraColor": "#734270",
+      "typeId": "mosque",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/15/Cairo%2C_moschea_di_Akjmas_Ishaqi%2C_interno_01.JPG",
+          "caption": {
+            "en": "Mosque of Amir Qijmās al-Isḥāqī — Cairo, moschea di Akjmas Ishaqi, interno 01",
+            "ar": "مسجد الأمير قجماس الإسحاقي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, moschea di Akjmas Ishaqi, interno 01)",
+            "ar": "ويكيميديا كومنز (Cairo, moschea di Akjmas Ishaqi, interno 01)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_moschea_di_Akjmas_Ishaqi,_interno_01.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Cairo%2C_moschea_di_Akjmas_Ishaqi%2C_interno_02.JPG",
+          "caption": {
+            "en": "Mosque of Amir Qijmās al-Isḥāqī — Cairo, moschea di Akjmas Ishaqi, interno 02",
+            "ar": "مسجد الأمير قجماس الإسحاقي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, moschea di Akjmas Ishaqi, interno 02)",
+            "ar": "ويكيميديا كومنز (Cairo, moschea di Akjmas Ishaqi, interno 02)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_moschea_di_Akjmas_Ishaqi,_interno_02.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/3/30/Cairo%2C_moschea_di_Akjmas_Ishaqi%2C_interno_03.JPG",
+          "caption": {
+            "en": "Mosque of Amir Qijmās al-Isḥāqī — Cairo, moschea di Akjmas Ishaqi, interno 03",
+            "ar": "مسجد الأمير قجماس الإسحاقي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, moschea di Akjmas Ishaqi, interno 03)",
+            "ar": "ويكيميديا كومنز (Cairo, moschea di Akjmas Ishaqi, interno 03)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_moschea_di_Akjmas_Ishaqi,_interno_03.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Mosque_of_Qijmas_al-Ishaqi_02.jpg",
+          "caption": {
+            "en": "Mosque of Amir Qijmās al-Isḥāqī — Mosque of Qijmas al-Ishaqi 02",
+            "ar": "مسجد الأمير قجماس الإسحاقي — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Mosque of Qijmas al-Ishaqi 02)",
+            "ar": "ويكيميديا كومنز (Mosque of Qijmas al-Ishaqi 02)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_Qijmas_al-Ishaqi_02.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Mosque of Amir Qijmās al-Isḥāqī",
+        "subtitle": "Architectural gem perched gracefully over street-level shops at al-Darb al-Aḥmar",
+        "summary": "Built by Sultan Qāytbāy’s Master of the Horse (amīr ākhūr), Qijmās al-Isḥāqī’s triangular-corner mosque at al-Darb al-Aḥmar is one of Cairo’s most beloved monuments—so admired it appears on the Egyptian 50-pound note. It displays virtuoso urban design floating cleanly above shops and a vaulted passage.",
+        "patron": "Amir Qijmās al-Isḥāqī",
+        "district": "al-Darb al-Aḥmar",
+        "typology": "Elevated Urban Mosque-Madrasa (Suspended)",
+        "materials": "Dressed ablaq limestone, carved stone dome, polychrome marble, stained glass",
+        "features": [
+          {
+            "title": "Elevated Over Shops & Street Passage",
+            "text": "Positioned atop a busy forked intersection with ground-floor commercial shops and an adjoining ablution wing linked across the lane by a stone bridge."
+          },
+          {
+            "title": "Featured on Egypt’s £50 Note",
+            "text": "Its balanced silhouette of star-carved dome, scalloped stone minaret, and sculpted sabīl-kuttāb ranks among the most photographed views in Islamic Cairo."
+          },
+          {
+            "title": "Dazzling Ablaq Polychrome Interior",
+            "text": "Red, black, and cream stone voussoirs interlock across every arch surrounding a sunlit lantern-lit central marble floor."
+          },
+          {
+            "title": "Carved Stone Mausoleum Dome",
+            "text": "Though intended for Qijmās (who died in Damascus), the domed tomb stands exquisitely finished with geometric interlaced stonework."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مسجد الأمير قجماس الإسحاقي",
+        "subtitle": "أيقونة الدرب الأحمر المحلّقة فوق الحوانيت (ورقة الـ50 جنيهًا)",
+        "summary": "شيّده أمير آخور السلطان قايتباي فوق ناصية مثلثة مزدحمة بالدرب الأحمر، ويُعد أحد أجمل مساجد القاهرة المعلّقة وأكثرها شهرةً، إذ تتصدّر صورته الورقة النقدية المصرية من فئة 50 جنيهًا.",
+        "patron": "الأمير قجماس الإسحاقي",
+        "district": "شارع الدرب الأحمر",
+        "typology": "مسجد ومدرسة معلّقة فوق حوانيت",
+        "materials": "حجر جيري أبلق، قبة حجرية منحوتة، رخام ملوّن، زجاج معشّق",
+        "features": [
+          {
+            "title": "الرفع فوق حوانيت وممر عام",
+            "text": "يرتكز فوق دكاكين تجارية عند تفرّع شارعين، وتتصل به دورة المياه عبر عقد حجري يعبر الزقاق."
+          },
+          {
+            "title": "أيقونة الدرب الأحمر",
+            "text": "يشكّل تآلف قبته المنحوتة ومئذنته الرشيقة وسبيله وكتّابه أحد أشهر المشاهد البصرية في القاهرة التاريخية."
+          },
+          {
+            "title": "تألق الأبلق في الداخل",
+            "text": "تتعشّق الصنجات الحمراء والسوداء والعاجية فوق العقود المحيطة بالصحن الرخامي المضاء بالشخشيخة."
+          },
+          {
+            "title": "القبة الضريحية المزخرفة",
+            "text": "تحتفظ بنحت هندسي حجري بالغ الإتقان رغم وفاة الأمير ودفنه بدمشق."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qanibay",
+      "index": "136",
+      "date": "1503",
+      "pageRef": {
+        "en": "pp. 152–153",
+        "ar": "ص 152–153"
+      },
+      "eraColor": "#734270",
+      "typeId": "mosque",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Flickr_-_HuTect_ShOts_-_Masjid_Qanibay_Al_Ramah_%D9%85%D8%B3%D8%AC%D8%AF_%D9%82%D8%A7%D9%86%D9%8A_%D8%A8%D8%A7%D9%8A_%D8%A7%D9%84%D8%B1%D9%85%D8%A7%D8%AD_-_Cairo_-_Egypt_-_17_04_2010.jpg",
+          "caption": {
+            "en": "Mosque of Amir Qānibāy al-Rammāḥ — Flickr - HuTect ShOts - Masjid Qanibay Al Ramah مسجد قاني باي الرماح…",
+            "ar": "مسجد الأمير قانيباي الرماح — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Flickr - HuTect ShOts - Masjid Qanibay Al Ramah مسجد قاني باي الرماح…)",
+            "ar": "ويكيميديا كومنز (Flickr - HuTect ShOts - Masjid Qanibay Al Ramah مسجد قاني باي الرماح…)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_HuTect_ShOts_-_Masjid_Qanibay_Al_Ramah_مسجد_قاني_باي_الرماح_-_Cairo_-_Egypt_-_17_04_2010.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Qanibay_Al_Ramah_Mosque_01.jpg",
+          "caption": {
+            "en": "Mosque of Amir Qānibāy al-Rammāḥ — Qanibay Al Ramah Mosque 01",
+            "ar": "مسجد الأمير قانيباي الرماح — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qanibay Al Ramah Mosque 01)",
+            "ar": "ويكيميديا كومنز (Qanibay Al Ramah Mosque 01)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qanibay_Al_Ramah_Mosque_01.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Qanibay_Al_Ramah_Mosque_03.jpg",
+          "caption": {
+            "en": "Mosque of Amir Qānibāy al-Rammāḥ — Qanibay Al Ramah Mosque 03",
+            "ar": "مسجد الأمير قانيباي الرماح — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qanibay Al Ramah Mosque 03)",
+            "ar": "ويكيميديا كومنز (Qanibay Al Ramah Mosque 03)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qanibay_Al_Ramah_Mosque_03.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/88/Qanibay_Al_Ramah_Mosque_02.jpg",
+          "caption": {
+            "en": "Mosque of Amir Qānibāy al-Rammāḥ — Qanibay Al Ramah Mosque 02",
+            "ar": "مسجد الأمير قانيباي الرماح — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Qanibay Al Ramah Mosque 02)",
+            "ar": "ويكيميديا كومنز (Qanibay Al Ramah Mosque 02)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Qanibay_Al_Ramah_Mosque_02.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Mosque of Amir Qānibāy al-Rammāḥ",
+        "subtitle": "Twin-finial minaret & arabesque stone dome facing the Citadel",
+        "summary": "Built opposite the Citadel square by Qānibāy ‘the Lancer’ (al-Rammāḥ), grand amir under Sultan al-Ghūrī, this late-Mamluk jewel proudly showcases the bold double-headed rectangular minaret silhouette and richly carved dome of early sixteenth-century Cairo.",
+        "patron": "Amir Qānibāy Sayf al-Dīn al-Rammāḥ",
+        "district": "Midan Ṣalāḥ al-Dīn (facing the Citadel)",
+        "typology": "Urban Madrasa-Mosque & Mausoleum",
+        "materials": "Dressed limestone, carved stone dome, marble & polychrome inlay",
+        "features": [
+          {
+            "title": "Double-Finial Rectangular Minaret",
+            "text": "Its towering rectangular upper shaft crowned by twin bulb finials epitomizes the monumental late-Circassian minaret evolution also seen at al-Ghūrī."
+          },
+          {
+            "title": "Dynamic Carved Stone Dome",
+            "text": "Features deeply sculpted intersecting geometric and floral bands crowning a corner mausoleum silhouetted directly against the Citadel cliff."
+          },
+          {
+            "title": "Featured on Egypt’s £200 Note",
+            "text": "Its poised facade and theatrical minaret overlooking the Citadel square made it the architectural emblem chosen for the modern Egyptian 200-pound banknote."
+          },
+          {
+            "title": "Vaulted Cruciform Sanctuary",
+            "text": "Combines a serene stone-vaulted qibla īwān with recessed striped ablaq framing and carved timber ceilings."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مسجد الأمير قانيباي الرماح",
+        "subtitle": "المئذنة ذات الرأسين أمام القلعة (ورقة الـ200 جنيه)",
+        "summary": "أنشأه الأمير قانيباي الرماح في عهد السلطان الغوري بمواجهة ميدان القلعة، ويتميّز بمئذنته ذات الرأسين المزدوجين وقبته الحجرية الغائرة النحت، وقد اختيرت واجهته شعارًا للورقة النقدية المصرية من فئة 200 جنيه.",
+        "patron": "الأمير قانيباي سيف الدين الرماح",
+        "district": "ميدان صلاح الدين (مقابل القلعة)",
+        "typology": "مسجد ومدرسة وضريح",
+        "materials": "حجر جيري، قبة حجرية منحوتة، رخام وتطعيمات ملوّنة",
+        "features": [
+          {
+            "title": "المئذنة المستطيلة ذات الرأسين",
+            "text": "تجسّد طراز المآذن الجركسية المتأخرة ذي القمتين المزدوجتين الذي بلغ ذروته في مجمع الغوري."
+          },
+          {
+            "title": "القبة الحجرية المنحوتة",
+            "text": "تزدان بتشابكات هندسية ونباتية بارزة في مواجهة صرح القلعة الشامخ."
+          },
+          {
+            "title": "رمز الورقة النقدية فئة 200 جنيه",
+            "text": "أضفى تناسب واجهته ومئذنته شهرةً بصرية واسعة بوصفه أحد أبرز معالم القاهرة المملوكية المتأخرة."
+          },
+          {
+            "title": "الإيوانات والزخارف الأبلق",
+            "text": "يجمع بين إيوان قبلة رصين وأطر أبلق متناغمة وأسقف خشبية مزخرفة."
+          }
+        ]
+      }
+    },
+    {
+      "id": "al-ghuri",
+      "index": "67, 148",
+      "date": "1503/4",
+      "pageRef": {
+        "en": "pp. 153–154",
+        "ar": "ص 153–154"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/13/Al-Ghouri_Complex_-_Mosque.jpg",
+          "caption": {
+            "en": "Madrasa & Khanqah of Sultan al-Ghūrī — Al-Ghouri Complex - Mosque",
+            "ar": "مجموعة السلطان قانصوه الغوري — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Al-Ghouri Complex - Mosque)",
+            "ar": "ويكيميديا كومنز (Al-Ghouri Complex - Mosque)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Ghouri_Complex_-_Mosque.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/65/Al-Ghuri_2019-11-02e.jpg",
+          "caption": {
+            "en": "Madrasa & Khanqah of Sultan al-Ghūrī — Al-Ghuri 2019-11-02e",
+            "ar": "مجموعة السلطان قانصوه الغوري — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Al-Ghuri 2019-11-02e)",
+            "ar": "ويكيميديا كومنز (Al-Ghuri 2019-11-02e)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Ghuri_2019-11-02e.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Al-Ghuri_Khanqah_DSCF0950.jpg",
+          "caption": {
+            "en": "Madrasa & Khanqah of Sultan al-Ghūrī — Al-Ghuri Khanqah DSCF0950",
+            "ar": "مجموعة السلطان قانصوه الغوري — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Al-Ghuri Khanqah DSCF0950)",
+            "ar": "ويكيميديا كومنز (Al-Ghuri Khanqah DSCF0950)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Ghuri_Khanqah_DSCF0950.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/0/06/Al-Ghuri_Khanqah_courtyard_DSCF8982.jpg",
+          "caption": {
+            "en": "Madrasa & Khanqah of Sultan al-Ghūrī — Al-Ghuri Khanqah courtyard DSCF8982",
+            "ar": "مجموعة السلطان قانصوه الغوري — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Al-Ghuri Khanqah courtyard DSCF8982)",
+            "ar": "ويكيميديا كومنز (Al-Ghuri Khanqah courtyard DSCF8982)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Ghuri_Khanqah_courtyard_DSCF8982.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Madrasa and Khanqah of Sultan al-Ghūrī",
+        "subtitle": "Grand theatrical street-flanking swansong of the Mamluk Empire",
+        "summary": "Constructed on opposite sides of al-Muʿizz Street by the penultimate Mamluk sultan Qānṣūh al-Ghūrī, this twin-façade complex closes two and a half centuries of royal Mamluk patronage with dramatic verticality, a four-headed tiled minaret, and bold black-and-white ablaq rhythm.",
+        "patron": "Sultan Qānṣūh al-Ghūrī",
+        "district": "al-Ghūriyya, al-Muʿizz Street",
+        "typology": "Paired Madrasa, Khanqah, Mausoleum & Sabīl-Kuttāb",
+        "materials": "Striped ablaq limestone, glazed ceramic accents, polychrome marble",
+        "features": [
+          {
+            "title": "Twin Street-Corridor Composition",
+            "text": "Western madrasa-mosque and eastern khanqah-mausoleum-sabīl face each other across a covered bazaar corridor creating an unforgettable urban stage."
+          },
+          {
+            "title": "Unique Four-Finial Minaret",
+            "text": "Its towering rectangular stone minaret terminates in a dramatic square crown with four bulbous finials (originally five), accented with green ceramic tiles."
+          },
+          {
+            "title": "Dramatic Red-and-White Ablaq Façades",
+            "text": "Soaring walls banded in alternating red and cream limestone lead the eye upward to elaborate stalactite portals and carved trefoil parapets."
+          },
+          {
+            "title": "Final Royal Mamluk Complex",
+            "text": "Completed barely a dozen years before the Ottoman conquest of 1517, al-Ghūrī’s mausoleum stands empty after the sultan fell at the Battle of Marj Dābiq."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مدرسة وخانقاه وضريح السلطان قانصوه الغوري",
+        "subtitle": "خاتمة العمارة السلطانية المملوكية على جانبَي شارع المعز",
+        "summary": "أقام السلطان قنصوه الغوري مجموعته المزدوجة على جانبَي شارع المعز بالغورية لتُتوّج قرنين ونصف من الرعاية السلطانية المملوكية، بأبنيتها الشاهقة ومئذنتها الفريدة ذات الرؤوس الأربعة.",
+        "patron": "السلطان قانصوه الغوري",
+        "district": "الغورية، شارع المعز",
+        "typology": "مجموعة مزدوجة (مدرسة وخانقاه وضريح وسبيل)",
+        "materials": "حجر جيري أبلق، لمسات قاشاني أخضر، رخام ملوّن",
+        "features": [
+          {
+            "title": "المشهد المزدوج عبر الشارع",
+            "text": "تتقابل المدرسة غربًا مع الخانقاه والضريح والسبيل شرقًا مكونةً ممرًا حضريًا مسرحيًا مهيبًا."
+          },
+          {
+            "title": "المئذنة الفريدة ذات الرؤوس الأربعة",
+            "text": "تنتهي مئذنتها المربعة العالية بتتويج فريد يحمل أربعة رؤوس بصلية (كانت خمسة في الأصل) مع تطعيمات خزفية خضراء."
+          },
+          {
+            "title": "واجهات الأبلق الحمراء والعاجية",
+            "text": "ترتفع المداميك المتبادلة نحو المداخل المقرنصة والشرفات الورقية المتقنة."
+          },
+          {
+            "title": "آخر المجمّعات السلطانية المملوكية",
+            "text": "اكتملت قبل الفتح العثماني (1517) بنحو ثلاثة عشر عامًا، وبقي ضريح الغوري خاليًا عقب استشهاده في مرج دابق."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qurqumas",
+      "index": "162",
+      "date": "1506/7",
+      "pageRef": {
+        "en": "pp. 154–155",
+        "ar": "ص 154–155"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Emir_Qurqumas_minaret_Northern_Cemetery_DSCF0378.jpg",
+          "caption": {
+            "en": "Funerary Complex of Amir Qurqumās — Emir Qurqumas minaret Northern Cemetery DSCF0378",
+            "ar": "مجموعة الأمير قرقماس — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Emir Qurqumas minaret Northern Cemetery DSCF0378)",
+            "ar": "ويكيميديا كومنز (Emir Qurqumas minaret Northern Cemetery DSCF0378)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Emir_Qurqumas_minaret_Northern_Cemetery_DSCF0378.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Inal_and_Qurqumas_complexes_DSCF0342.jpg",
+          "caption": {
+            "en": "Funerary Complex of Amir Qurqumās — Inal and Qurqumas complexes DSCF0342",
+            "ar": "مجموعة الأمير قرقماس — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Inal and Qurqumas complexes DSCF0342)",
+            "ar": "ويكيميديا كومنز (Inal and Qurqumas complexes DSCF0342)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Inal_and_Qurqumas_complexes_DSCF0342.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/97/Egypt%2C_Tomb_of_Caliphs.jpg",
+          "caption": {
+            "en": "Funerary Complex of Amir Qurqumās — Egypt, Tomb of Caliphs",
+            "ar": "مجموعة الأمير قرقماس — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Egypt, Tomb of Caliphs)",
+            "ar": "ويكيميديا كومنز (Egypt, Tomb of Caliphs)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Egypt,_Tomb_of_Caliphs.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Emir_Qurqumas_minaret_Northern_Cemetery_%28cropped%29_DSCF0378.jpg",
+          "caption": {
+            "en": "Funerary Complex of Amir Qurqumās — Emir Qurqumas minaret Northern Cemetery (cropped) DSCF0378",
+            "ar": "مجموعة الأمير قرقماس — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Emir Qurqumas minaret Northern Cemetery (cropped) DSCF0378)",
+            "ar": "ويكيميديا كومنز (Emir Qurqumas minaret Northern Cemetery (cropped) DSCF0378)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Emir_Qurqumas_minaret_Northern_Cemetery_(cropped)_DSCF0378.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Religious-Funerary Complex of Amir Qurqumās",
+        "subtitle": "Grand late-Mamluk desert estate in the Northern Cemetery",
+        "summary": "Constructed by the commander-in-chief (atābik) Amir Qurqumās right beside Sultan Īnāl’s complex, this expansive late-Mamluk complex includes not only a mosque, mausoleum, and sabīl-kuttāb, but also rare surviving domestic residential wings (rabʿ and maqʿad).",
+        "patron": "Amir Kabir Qurqumās",
+        "district": "Northern Cemetery (Qarāfat al-Mamālīk)",
+        "typology": "Multi-Function Funerary & Residential Complex",
+        "materials": "Dressed limestone, carved chevron-and-floral stone dome, marble & wood",
+        "features": [
+          {
+            "title": "Rare Preserved Residential Wings",
+            "text": "Unusually retains the amir’s elevated arched reception loggia (maqʿad) and multi-story tenement cells alongside the religious complex."
+          },
+          {
+            "title": "Richly Carved Stone Dome",
+            "text": "Its soaring dome marries geometric chevron ribbing with delicate inset arabesque panels characteristic of early sixteenth-century stone carving."
+          },
+          {
+            "title": "Cohesive Desert Street Elevation",
+            "text": "Links portal, sabīl-kuttāb, mausoleum, and slender octagonal minaret along a serene limestone street front opposite Sultan Faraj."
+          },
+          {
+            "title": "Polish-Egyptian Conservation Restoration",
+            "text": "Extensively conserved in recent decades, revealing crisp masonry joints and original residential spatial organization."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مجموعة الأمير قرقماس الدينية والجنائزية",
+        "subtitle": "مجمّع مملوكي متكامل يضم المسجد والضريح والمساكن بالقرافة الشمالية",
+        "summary": "شيّدها الأتابك الأمير قرقماس ملاصقةً لمجموعة السلطان إينال، وتنفرد باحتفاظها بأجنحة سكنية نادرة (ربع ومقعد) إلى جانب المسجد والضريح والسبيل والكُتّاب.",
+        "patron": "الأمير الكبير قرقماس",
+        "district": "القرافة الشمالية (قرافة المماليك)",
+        "typology": "مجموعة دينية وضريحية وسكنية",
+        "materials": "حجر جيري، قبة حجرية مزخرفة، رخام وأخشاب",
+        "features": [
+          {
+            "title": "الأجنحة السكنية النادرة الباقية",
+            "text": "تحتفظ بمقعد الأمير المفتوح ذي العقود وبمساكن الربع متعددة الطوابق ملاصقةً للمسجد."
+          },
+          {
+            "title": "القبة الحجرية الدقيقة",
+            "text": "تجمع قبتها الشاهقة بين التضليع الهندسي والنقوش النباتية الغائرة في الحجر."
+          },
+          {
+            "title": "واجهة متماسكة على طريق القرافة",
+            "text": "تنسّق المدخل والسبيل والكُتّاب والقبة والمئذنة المثمّنة على خط معماري واحد رصين."
+          },
+          {
+            "title": "مشروع ترميم دقيق",
+            "text": "أبرزت أعمال الترميم الحديثة دقة الفواصل الحجرية وتخطيط الفراغات السكنية الأصلية."
+          }
+        ]
+      }
+    },
+    {
+      "id": "khayrbak",
+      "index": "248",
+      "date": "1520–21",
+      "pageRef": {
+        "en": "pp. 155–157",
+        "ar": "ص 155–157"
+      },
+      "eraColor": "#734270",
+      "typeId": "complex",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/5/58/AmirKhayrbakMosque.jpg",
+          "caption": {
+            "en": "Madrasa & Complex of Amir Khayrbak — AmirKhayrbakMosque",
+            "ar": "مسجد ومدرسة خاير بك — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (AmirKhayrbakMosque)",
+            "ar": "ويكيميديا كومنز (AmirKhayrbakMosque)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:AmirKhayrbakMosque.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/8f/CAIRO._-_The_mosque_Khairbek_%28blue_mosque%29_%28n.d.%29_-_front_-_TIMEA.jpg",
+          "caption": {
+            "en": "Madrasa & Complex of Amir Khayrbak — CAIRO. - The mosque Khairbek (blue mosque) (n.d.) - front - TIMEA",
+            "ar": "مسجد ومدرسة خاير بك — صورة موثّقة من ويكيميديا كومنز"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (CAIRO. - The mosque Khairbek (blue mosque) (n.d.) - front - TIMEA)",
+            "ar": "ويكيميديا كومنز (CAIRO. - The mosque Khairbek (blue mosque) (n.d.) - front - TIMEA)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:CAIRO._-_The_mosque_Khairbek_(blue_mosque)_(n.d.)_-_front_-_TIMEA.jpg"
+        }
+      ],
+      "en": {
+        "title": "The Madrasa of Amir Khayrbak",
+        "subtitle": "Last Mamluk-style monument built under early Ottoman rule",
+        "summary": "Though completed four years after the Ottoman conquest of 1517 by Khayrbak—the Mamluk governor who switched allegiance and became Cairo’s first Ottoman viceroy—this atmospheric complex on Bāb al-Wazīr remains wholly Mamluk in style, gracefully closing the era.",
+        "patron": "Amir Khayrbak (first Ottoman governor)",
+        "district": "Bāb al-Wazīr, al-Darb al-Aḥmar",
+        "typology": "Mamluk-Style Mosque, Mausoleum & Palace Complex",
+        "materials": "Dressed limestone, carved floral stone dome, ablaq marble, reused palace",
+        "features": [
+          {
+            "title": "Last Classic Mamluk Stone Dome",
+            "text": "Its delicate low-relief floral arabesque stone dome is considered the final masterwork of Cairo’s celebrated Mamluk dome-carving lineage."
+          },
+          {
+            "title": "Seamless Integration with Older Palace",
+            "text": "Ingeniously incorporates the adjacent fourteenth-century Palace of Amir Alin Āq and a charming street-spanning arched entrance sequence."
+          },
+          {
+            "title": "Post-Conquest Stylistic Continuity",
+            "text": "Proves that Cairo’s native Mamluk masons continued building in classic local stone idioms even under the earliest Ottoman administration."
+          },
+          {
+            "title": "Atmospheric Bāb al-Wazīr Framing",
+            "text": "Its recessed portal, crisp dome, and slender minaret (restored in 2003) anchor the famed architectural walk between Āqsunqur and the Citadel."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مسجد ومدرسة وضريح الأمير خاير بك",
+        "subtitle": "آخر تحفة بالطراز المملوكي الخالص شُيّدت في مطلع العهد العثماني",
+        "summary": "رغم اكتماله بعد الفتح العثماني عام 1517 بأربع سنوات بأمر أول والٍ عثماني على مصر (الأمير خاير بك)، فإن هذا المجمّع بشارع باب الوزير ظلّ مملوكيًا خالصًا في روحه وتفاصيله ليختتم حقبةً فنية كاملة.",
+        "patron": "الأمير خاير بك (أول والٍ عثماني لمصر)",
+        "district": "باب الوزير، الدرب الأحمر",
+        "typology": "مسجد وضريح مملوكي ملحق بقصر",
+        "materials": "حجر جيري، قبة حجرية بنقوش نباتية، رخام أبلق",
+        "features": [
+          {
+            "title": "آخر القباب الحجرية المملوكية الكبرى",
+            "text": "تُعد قبتها ذات النقوش النباتية الغائرة الخاتمة الرفيعة لسلسلة القباب الحجرية المملوكية في القاهرة."
+          },
+          {
+            "title": "الدمج مع قصر آلين آق",
+            "text": "يتصل المجمّع بسلاسة مع قصر الأمير آلين آق المملوكي المجاور من القرن الرابع عشر عبر تتابع بديع من العقود."
+          },
+          {
+            "title": "استمرارية الحرفية المحلية",
+            "text": "يُبرهن على استمرار البنّائين القاهريين في تطبيق لغتهم المملوكية الأصيلة في السنوات الأولى للحكم العثماني."
+          },
+          {
+            "title": "جماليات شارع باب الوزير",
+            "text": "يربط موقعه المميز بين جامع أقسنقر والقلعة، وقد أُعيد ترميم مئذنته الرشيقة عام 2003."
+          }
+        ]
+      }
+    }
+  ]
+};
+  </script>
+  <script src="./monument-page.js?v=5"></script>
+</body>
+</html>
