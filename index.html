@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111315'/%3E%3Cpath d='M16 7a7 7 0 0 0-7 7v11h14V14a7 7 0 0 0-7-7zm0 3a4 4 0 0 1 4 4v8h-8v-8a4 4 0 0 1 4-4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -18,8 +18,8 @@
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="#top" aria-label="Cairo 632–1805 top">
-          <span class="brand-name">Cairo</span>
-          <span class="brand-span">632–1805</span>
+          <span id="brand-name" class="brand-name">Cairo</span>
+          <span id="brand-span" class="brand-span">632–1805</span>
         </a>
 
         <div class="segmented" role="tablist" aria-label="View mode">
@@ -27,13 +27,16 @@
           <button id="view-gallery" class="seg-btn" type="button" role="tab" aria-selected="false">Plates</button>
         </div>
 
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input id="search-input" class="search-input" type="text" placeholder="Search year, monument, ruler…" aria-label="Search timeline events" />
-          <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search-input" class="search-input" type="text" placeholder="Search year, monument, ruler…" aria-label="Search timeline events" />
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+          </div>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language to Arabic">العربية</button>
         </div>
       </div>
     </header>
@@ -55,9 +58,9 @@
   </div>
 
   <section id="top" class="hero">
-    <p class="hero-eyebrow">Illustrated Chronology &bull; 632–1805</p>
-    <h1>Important Events in the History of Cairo</h1>
-    <p class="hero-subtitle">
+    <p id="hero-eyebrow" class="hero-eyebrow">Illustrated Chronology &bull; 632–1805</p>
+    <h1 id="hero-title">Important Events in the History of Cairo</h1>
+    <p id="hero-subtitle" class="hero-subtitle">
       An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.
     </p>
   </section>
@@ -93,8 +96,8 @@
     <section id="gallery-container" class="gallery-grid hidden" aria-label="Architectural plates gallery"></section>
 
     <div id="empty-state" class="empty-state hidden">
-      <h3>No matching milestones</h3>
-      <p>Try clearing your search or broadening your era or type filter.</p>
+      <h3 id="empty-title">No matching milestones</h3>
+      <p id="empty-desc">Try clearing your search or broadening your era or type filter.</p>
       <button id="empty-reset" class="nav-btn" type="button">Show all 45 entries</button>
     </div>
   </main>
@@ -129,11 +132,12 @@
 
   <button id="top-btn" type="button" aria-label="Back to top">&uarr;</button>
 
-  <footer>
+  <footer id="footer-content">
     <strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Chronology transcribed from pp. xvii–xviii.<br />
     <strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.
   </footer>
 
+  <script src="./ar-data.js?v=1"></script>
   <script>
     const PLATES = {
       babylon: {
@@ -322,17 +326,72 @@
     ];
 
     const ERA_MAP = Object.fromEntries(ERAS.map(e => [e.id, e]));
-    const CAT_LABELS = {
-      all: "All Types",
-      event: "Events Only",
-      period: "Dynasty Spans",
-      arch: "Architecture & Urbanism",
-      mil: "Military & Politics",
-      illustrated: "Illustrated Plates (12)",
-      saved: "Saved"
+    const EN_UI = {
+      pageTitle: "Important Events in the History of Cairo (632–1805)",
+      brandName: "Cairo",
+      brandSpan: "632–1805",
+      viewTimeline: "Timeline",
+      viewPlates: "Plates",
+      searchPlaceholder: "Search year, monument, ruler…",
+      searchAria: "Search timeline events",
+      clearSearchAria: "Clear search",
+      langSwitchLabel: "العربية",
+      langSwitchAria: "Switch language to Arabic",
+      heroEyebrow: "Illustrated Chronology • 632–1805",
+      heroTitle: "Important Events in the History of Cairo",
+      heroSubtitleHtml:
+        'An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.',
+      showing: (count, total) => `Showing <strong>${count}</strong> of ${total}`,
+      catSelectAria: "Filter by entry type",
+      catOptions: {
+        all: "All Types",
+        event: "Events Only",
+        period: "Dynasty Spans",
+        arch: "Architecture & Urbanism",
+        mil: "Military & Politics",
+        illustrated: "Illustrated Plates (12)",
+        saved: "Saved"
+      },
+      savedAria: "Show saved entries",
+      reset: "Reset",
+      emptyTitle: "No matching milestones",
+      emptyDesc: "Try clearing your search or broadening your era or type filter.",
+      emptyReset: "Show all 45 entries",
+      dynasticSpan: "Dynastic Span",
+      tagArch: "Architecture",
+      tagMil: "Politics & War",
+      tagNote: "Source Note",
+      inspectPlate: "Inspect plate →",
+      details: "Details →",
+      refPrefix: "Ref:",
+      bookmarkAdd: "Bookmark this milestone",
+      bookmarkRemove: "Remove bookmark",
+      modalPrev: "← Previous",
+      modalNext: "Next →",
+      modalCloseAria: "Close detail view",
+      modalPos: (i, n) => `${i} of ${n}`,
+      sourcePrefix: "Source: Behrens-Abouseif, <em>Islamic Architecture in Cairo</em> (1989),",
+      imageRefPrefix: "Image reference:",
+      topBtnAria: "Back to top",
+      footerHtml:
+        '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Chronology transcribed from pp. xvii–xviii.<br />' +
+        '<strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.'
     };
 
+    const AR_DATA = window.CAIRO_AR || null;
+
+    function detectInitialLang() {
+      try {
+        const q = new URLSearchParams(window.location.search).get("lang");
+        if (q === "ar" || q === "en") return q;
+        const saved = localStorage.getItem("cairo_lang_v1");
+        if (saved === "ar" || saved === "en") return saved;
+      } catch (e) {}
+      return "en";
+    }
+
     const state = {
+      lang: detectInitialLang(),
       era: "all",
       cat: "all",
       lastDropdownCat: "all",
@@ -341,6 +400,8 @@
       saved: new Set(),
       modalId: null
     };
+
+    if (state.lang === "ar" && !AR_DATA) state.lang = "en";
 
     try {
       const raw = localStorage.getItem("cairo_timeline_saved_v1");
@@ -351,6 +412,31 @@
       try {
         localStorage.setItem("cairo_timeline_saved_v1", JSON.stringify([...state.saved]));
       } catch (e) {}
+    }
+
+    function ui() {
+      return state.lang === "ar" && AR_DATA ? AR_DATA.ui : EN_UI;
+    }
+
+    function getEraLabel(eraId) {
+      if (state.lang === "ar" && AR_DATA && AR_DATA.eras[eraId]) return AR_DATA.eras[eraId];
+      return ERA_MAP[eraId].label;
+    }
+
+    function getPlateText(key) {
+      const base = PLATES[key];
+      if (!base) return null;
+      if (state.lang === "ar" && AR_DATA && AR_DATA.plates[key]) {
+        return { ...base, ...AR_DATA.plates[key] };
+      }
+      return base;
+    }
+
+    function getEventText(ev) {
+      if (state.lang === "ar" && AR_DATA && AR_DATA.events[ev.id]) {
+        return { ...ev, ...AR_DATA.events[ev.id] };
+      }
+      return ev;
     }
 
     function escapeHtml(s) {
@@ -364,7 +450,10 @@
     function normalizeText(s) {
       return String(s)
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
         .replace(/[ʿʾ’‘`]/g, "'")
         .toLowerCase();
     }
@@ -380,9 +469,15 @@
         if (state.cat === "illustrated" && !ev.plate) return false;
         if (state.cat === "saved" && !state.saved.has(ev.id)) return false;
         if (q) {
-          const eraLabel = ERA_MAP[ev.era].label;
-          const plateTitle = ev.plate ? PLATES[ev.plate].title : "";
-          const hay = normalizeText(`${ev.date} ${ev.title} ${ev.desc} ${ev.note || ""} ${eraLabel} ${plateTitle}`).replace(/'/g, "");
+          const eraEn = ERA_MAP[ev.era].label;
+          const plateEn = ev.plate ? PLATES[ev.plate].title : "";
+          const evAr = AR_DATA && AR_DATA.events[ev.id] ? AR_DATA.events[ev.id] : null;
+          const eraAr = AR_DATA && AR_DATA.eras[ev.era] ? AR_DATA.eras[ev.era] : "";
+          const plateAr = ev.plate && AR_DATA && AR_DATA.plates[ev.plate] ? AR_DATA.plates[ev.plate].title : "";
+          const hay = normalizeText(
+            `${ev.date} ${ev.title} ${ev.desc} ${ev.note || ""} ${eraEn} ${plateEn} ` +
+            `${evAr ? `${evAr.date} ${evAr.title} ${evAr.desc} ${evAr.note || ""}` : ""} ${eraAr} ${plateAr}`
+          ).replace(/'/g, "");
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -392,15 +487,19 @@
     function renderRuler() {
       const lanesEl = document.getElementById("ruler-lanes");
       const MIN = 632, MAX = 1805, TOTAL = MAX - MIN;
-      lanesEl.innerHTML = RULER_LANES.map(lane => {
-        const buttons = lane.map(span => {
+      const isAr = state.lang === "ar" && AR_DATA;
+      lanesEl.innerHTML = RULER_LANES.map((lane, laneIdx) => {
+        const buttons = lane.map((span, spanIdx) => {
           const left = ((span.start - MIN) / TOTAL) * 100;
           const width = ((span.end - span.start) / TOTAL) * 100;
           const isActive = state.era === span.eraId;
           const isDim = state.era !== "all" && !isActive;
+          const loc = isAr && AR_DATA.rulerLanes[laneIdx] && AR_DATA.rulerLanes[laneIdx][spanIdx];
+          const label = loc ? loc.label : span.label;
+          const tip = loc ? loc.tip : (span.tip || span.label);
           return `<button type="button" class="era-span-btn ${isActive ? "active" : ""} ${isDim ? "dimmed" : ""}"
-            style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${span.color};"
-            data-era="${span.eraId}" title="${escapeHtml(span.tip || span.label)}">${escapeHtml(span.label)}</button>`;
+            style="inset-inline-start:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${span.color};"
+            data-era="${span.eraId}" title="${escapeHtml(tip)}">${escapeHtml(label)}</button>`;
         }).join("");
         return `<div class="ruler-lane">${buttons}</div>`;
       }).join("");
@@ -425,12 +524,71 @@
       document.getElementById("saved-count").textContent = String(state.saved.size);
     }
 
+    function applyLanguage() {
+      const t = ui();
+      const isAr = state.lang === "ar";
+      document.documentElement.lang = isAr ? "ar" : "en";
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.title = t.pageTitle;
+
+      document.getElementById("brand-name").textContent = t.brandName;
+      document.getElementById("brand-span").textContent = t.brandSpan;
+      document.getElementById("view-timeline").textContent = t.viewTimeline;
+      document.getElementById("view-gallery").textContent = t.viewPlates;
+
+      const searchEl = document.getElementById("search-input");
+      searchEl.placeholder = t.searchPlaceholder;
+      searchEl.setAttribute("aria-label", t.searchAria);
+      document.getElementById("search-clear").setAttribute("aria-label", t.clearSearchAria);
+
+      const langBtn = document.getElementById("lang-toggle");
+      langBtn.textContent = t.langSwitchLabel;
+      langBtn.setAttribute("aria-label", t.langSwitchAria);
+
+      document.getElementById("hero-eyebrow").textContent = t.heroEyebrow;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-subtitle").innerHTML = t.heroSubtitleHtml;
+
+      const catSelect = document.getElementById("cat-select");
+      catSelect.setAttribute("aria-label", t.catSelectAria);
+      [...catSelect.options].forEach(opt => {
+        if (t.catOptions[opt.value]) opt.textContent = t.catOptions[opt.value];
+      });
+
+      document.getElementById("saved-toggle").setAttribute("aria-label", t.savedAria);
+      document.getElementById("reset-btn").textContent = t.reset;
+      document.getElementById("empty-title").textContent = t.emptyTitle;
+      document.getElementById("empty-desc").textContent = t.emptyDesc;
+      document.getElementById("empty-reset").textContent = t.emptyReset;
+
+      document.getElementById("modal-close").setAttribute("aria-label", t.modalCloseAria);
+      document.getElementById("modal-prev").textContent = t.modalPrev;
+      document.getElementById("modal-next").textContent = t.modalNext;
+      document.getElementById("top-btn").setAttribute("aria-label", t.topBtnAria);
+      document.getElementById("footer-content").innerHTML = t.footerHtml;
+    }
+
+    function setLang(lang) {
+      if (lang !== "en" && lang !== "ar") return;
+      if (lang === "ar" && !AR_DATA) return;
+      state.lang = lang;
+      try {
+        localStorage.setItem("cairo_lang_v1", lang);
+      } catch (e) {}
+      applyLanguage();
+      render();
+      if (state.modalId != null) openModal(state.modalId);
+    }
+
     function renderTimeline(list) {
       const container = document.getElementById("timeline-container");
+      const t = ui();
 
-      container.innerHTML = list.map((ev, idx) => {
+      container.innerHTML = list.map((rawEv, idx) => {
+        const ev = getEventText(rawEv);
         const era = ERA_MAP[ev.era];
-        const plate = ev.plate ? PLATES[ev.plate] : null;
+        const eraLabel = getEraLabel(ev.era);
+        const plate = ev.plate ? getPlateText(ev.plate) : null;
         const isSaved = state.saved.has(ev.id);
         const delay = Math.min(idx * 18, 220);
 
@@ -443,9 +601,9 @@
                   <div class="pb-meta">
                     <span class="pb-span">${escapeHtml(ev.date)}</span>
                     <span class="pb-sep" aria-hidden="true">&bull;</span>
-                    <span class="pb-label">Dynastic Span</span>
+                    <span class="pb-label">${escapeHtml(t.dynasticSpan)}</span>
                   </div>
-                  <button type="button" class="star-btn ${isSaved ? "saved" : ""}" data-star="${ev.id}" aria-label="${isSaved ? "Remove bookmark" : "Bookmark period"}">${isSaved ? "★" : "☆"}</button>
+                  <button type="button" class="star-btn ${isSaved ? "saved" : ""}" data-star="${ev.id}" aria-label="${escapeHtml(isSaved ? t.bookmarkRemove : t.bookmarkAdd)}">${isSaved ? "★" : "☆"}</button>
                 </div>
                 <h2 class="pb-title">${escapeHtml(ev.title)}</h2>
                 <p class="pb-note">${escapeHtml(ev.desc)}</p>
@@ -454,10 +612,10 @@
         }
 
         const tags = [];
-        if (ev.cats.includes("arch")) tags.push("Architecture");
-        if (ev.cats.includes("mil")) tags.push("Politics & War");
-        if (ev.note) tags.push("Source Note");
-        const tagsHtml = tags.map(t => `<span>${t}</span>`).join('<span class="dot" aria-hidden="true">&middot;</span>');
+        if (ev.cats.includes("arch")) tags.push(t.tagArch);
+        if (ev.cats.includes("mil")) tags.push(t.tagMil);
+        if (ev.note) tags.push(t.tagNote);
+        const tagsHtml = tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('<span class="dot" aria-hidden="true">&middot;</span>');
 
         return `
           <article class="tl-item" data-id="${ev.id}" style="--era-color:${era.color};animation-delay:${delay}ms;">
@@ -471,13 +629,13 @@
               <div class="tl-card-body">
                 <div class="tl-card-top">
                   <div class="tl-tags">${tagsHtml}</div>
-                  <button type="button" class="star-btn ${isSaved ? "saved" : ""}" data-star="${ev.id}" aria-label="${isSaved ? "Remove bookmark" : "Bookmark event"}">${isSaved ? "★" : "☆"}</button>
+                  <button type="button" class="star-btn ${isSaved ? "saved" : ""}" data-star="${ev.id}" aria-label="${escapeHtml(isSaved ? t.bookmarkRemove : t.bookmarkAdd)}">${isSaved ? "★" : "☆"}</button>
                 </div>
                 <h3 class="tl-title">${escapeHtml(ev.title)}</h3>
                 <p class="tl-desc">${escapeHtml(ev.desc)}</p>
                 <div class="tl-card-foot">
-                  <span class="tl-era-inline"><i style="background:${era.color};" aria-hidden="true"></i>${plate ? `${escapeHtml(plate.num)} &bull; ` : ""}${escapeHtml(era.label)}</span>
-                  <span class="tl-more">${plate ? "Inspect plate &rarr;" : "Details &rarr;"}</span>
+                  <span class="tl-era-inline"><i style="background:${era.color};" aria-hidden="true"></i>${plate ? `${escapeHtml(plate.num)} &bull; ` : ""}${escapeHtml(eraLabel)}</span>
+                  <span class="tl-more">${escapeHtml(plate ? t.inspectPlate : t.details)}</span>
                 </div>
               </div>
             </div>
@@ -502,10 +660,12 @@
     function renderGallery(list) {
       const container = document.getElementById("gallery-container");
       const allowedIds = new Set(list.map(ev => ev.id));
+      const t = ui();
 
-      const cards = Object.entries(PLATES).map(([key, plate], idx) => {
+      const cards = Object.keys(PLATES).map((key, idx) => {
         const linked = EVENTS.filter(ev => ev.plate === key && allowedIds.has(ev.id));
         if (linked.length === 0) return "";
+        const plate = getPlateText(key);
         const eraColor = ERA_MAP[linked[0].era].color;
         const delay = Math.min(idx * 24, 240);
         return `
@@ -517,13 +677,16 @@
               <div class="plate-num">${escapeHtml(plate.num)} &bull; ${escapeHtml(plate.era)}</div>
               <h3 class="plate-title">${escapeHtml(plate.title)}</h3>
               <p class="plate-caption">${escapeHtml(plate.caption)}</p>
-              <a class="plate-ref" href="${plate.creditUrl}" target="_blank" rel="noopener noreferrer">Ref: ${escapeHtml(plate.credit)} &nearr;</a>
+              <a class="plate-ref" href="${plate.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.refPrefix)} ${escapeHtml(plate.credit)} &nearr;</a>
               <div class="plate-events">
-                ${linked.map(ev => `
+                ${linked.map(rawEv => {
+                  const ev = getEventText(rawEv);
+                  return `
                   <button type="button" class="plate-ev-link" data-open="${ev.id}">
                     <span class="yr">${escapeHtml(ev.date)}</span>
                     <span>${escapeHtml(ev.title)}</span>
-                  </button>`).join("")}
+                  </button>`;
+                }).join("")}
               </div>
             </div>
           </article>`;
@@ -544,20 +707,24 @@
     }
 
     function syncModalStar() {
+      const t = ui();
       const btn = document.getElementById("modal-star");
       const saved = state.saved.has(state.modalId);
       btn.textContent = saved ? "★" : "☆";
       btn.classList.toggle("saved", saved);
-      btn.setAttribute("aria-label", saved ? "Remove bookmark" : "Bookmark this milestone");
+      btn.setAttribute("aria-label", saved ? t.bookmarkRemove : t.bookmarkAdd);
     }
 
     function openModal(id) {
-      const ev = EVENTS.find(e => e.id === id);
-      if (!ev) return;
+      const rawEv = EVENTS.find(e => e.id === id);
+      if (!rawEv) return;
       state.modalId = id;
 
+      const t = ui();
+      const ev = getEventText(rawEv);
       const era = ERA_MAP[ev.era];
-      const plate = ev.plate ? PLATES[ev.plate] : null;
+      const eraLabel = getEraLabel(ev.era);
+      const plate = ev.plate ? getPlateText(ev.plate) : null;
       const idx = EVENTS.findIndex(e => e.id === id);
 
       const mediaEl = document.querySelector(".modal-media");
@@ -568,7 +735,7 @@
         document.getElementById("modal-img").src = plate.src;
         document.getElementById("modal-img").alt = plate.title;
         document.getElementById("modal-plate-label").textContent = `${plate.num}: ${plate.title}`;
-        document.getElementById("modal-era-label").textContent = era.label;
+        document.getElementById("modal-era-label").textContent = eraLabel;
       } else {
         mediaEl.classList.add("hidden");
         barEl.classList.add("hidden");
@@ -582,9 +749,9 @@
       document.getElementById("modal-title").textContent = ev.title;
       document.getElementById("modal-text").textContent = ev.desc;
       document.getElementById("modal-source").innerHTML = plate
-        ? `Source: Behrens-Abouseif, <em>Islamic Architecture in Cairo</em> (1989), ${escapeHtml(ev.page)} — “${escapeHtml(ev.date)} ${escapeHtml(ev.title)}”<br />Image reference: <a href="${plate.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(plate.credit)}</a>`
-        : `Source: Behrens-Abouseif, <em>Islamic Architecture in Cairo</em> (1989), ${escapeHtml(ev.page)} — “${escapeHtml(ev.date)} ${escapeHtml(ev.title)}”`;
-      document.getElementById("modal-pos").textContent = `${idx + 1} of ${EVENTS.length}`;
+        ? `${t.sourcePrefix} ${escapeHtml(ev.page)} — “${escapeHtml(rawEv.date)} ${escapeHtml(rawEv.title)}”<br />${escapeHtml(t.imageRefPrefix)} <a href="${plate.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(plate.credit)}</a>`
+        : `${t.sourcePrefix} ${escapeHtml(ev.page)} — “${escapeHtml(rawEv.date)} ${escapeHtml(rawEv.title)}”`;
+      document.getElementById("modal-pos").textContent = t.modalPos(idx + 1, EVENTS.length);
 
       const noteEl = document.getElementById("modal-note");
       if (ev.note) {
@@ -613,6 +780,7 @@
     }
 
     function render() {
+      const t = ui();
       renderRuler();
       syncFilterControls();
 
@@ -622,12 +790,11 @@
       const emptyEl = document.getElementById("empty-state");
 
       document.getElementById("utility-bar").classList.toggle("is-gallery", state.view === "gallery");
-      document.getElementById("results-count").innerHTML =
-        `Showing <strong>${list.length}</strong> of ${EVENTS.length}`;
+      document.getElementById("results-count").innerHTML = t.showing(list.length, EVENTS.length);
 
       const notes = [];
-      if (state.era !== "all") notes.push(ERA_MAP[state.era].label);
-      if (state.cat !== "all") notes.push(CAT_LABELS[state.cat]);
+      if (state.era !== "all") notes.push(getEraLabel(state.era));
+      if (state.cat !== "all") notes.push(t.catOptions[state.cat]);
       if (state.query.trim()) notes.push(`“${state.query.trim()}”`);
       document.getElementById("active-filter-note").textContent =
         notes.length ? ` · ${notes.join(" · ")}` : "";
@@ -669,6 +836,9 @@
     }
 
     // Wire controls
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      setLang(state.lang === "en" ? "ar" : "en");
+    });
     document.getElementById("search-input").addEventListener("input", (e) => {
       state.query = e.target.value;
       render();
@@ -711,13 +881,16 @@
 
     document.addEventListener("keydown", (e) => {
       if (state.modalId == null) return;
+      const isRtl = state.lang === "ar";
       if (e.key === "Escape") closeModal();
       else if (e.key === "ArrowLeft") {
         const idx = EVENTS.findIndex(ev => ev.id === state.modalId);
-        if (idx > 0) openModal(EVENTS[idx - 1].id);
+        const nextIdx = isRtl ? idx + 1 : idx - 1;
+        if (nextIdx >= 0 && nextIdx < EVENTS.length) openModal(EVENTS[nextIdx].id);
       } else if (e.key === "ArrowRight") {
         const idx = EVENTS.findIndex(ev => ev.id === state.modalId);
-        if (idx >= 0 && idx < EVENTS.length - 1) openModal(EVENTS[idx + 1].id);
+        const nextIdx = isRtl ? idx - 1 : idx + 1;
+        if (nextIdx >= 0 && nextIdx < EVENTS.length) openModal(EVENTS[nextIdx].id);
       }
     });
 
@@ -731,6 +904,7 @@
     }, { passive: true });
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
+    applyLanguage();
     render();
   </script>
 </body>

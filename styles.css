@@ -1,6 +1,6 @@
 /* ==========================================================================
    Islamic Architecture in Cairo — Shared Architectural Design System
-   White canvas, frosted glass, full-width sticky ruler, sharp geometry.
+   Cairo font by Mohamed Gaber, white canvas, frosted glass, RTL-native.
    ========================================================================== */
 
 :root {
@@ -33,9 +33,9 @@
   --note-bg: rgba(243, 246, 249, 0.9);
   --note-ink: #24384A;
 
-  /* Typography */
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Typography — Cairo by Mohamed Gaber */
+  --font-display: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,7 +83,7 @@ body {
     radial-gradient(ellipse 50% 40% at 50% 55%, rgba(181, 137, 42, 0.02), transparent 70%);
   background-attachment: fixed;
   color: var(--ink);
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-x: hidden;
 }
 
@@ -100,8 +100,8 @@ button, input, select {
   outline-offset: 2px;
 }
 
-.font-serif {
-  font-family: var(--font-serif);
+.font-display {
+  font-family: var(--font-display);
 }
 
 .hidden {
@@ -112,7 +112,7 @@ button, input, select {
 #progress-bar {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 2px;
   width: 0%;
   background: var(--ink);
@@ -162,17 +162,17 @@ button, input, select {
 }
 
 .brand-name {
-  font-family: var(--font-serif);
-  font-size: 1.24rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .brand-span {
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -192,8 +192,8 @@ button, input, select {
   border: none;
   background: transparent;
   color: var(--ink-soft);
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.76rem;
+  font-weight: 600;
   letter-spacing: 0.01em;
   padding: 4px 14px;
   border-radius: var(--radius-sm);
@@ -212,17 +212,26 @@ button, input, select {
   box-shadow: 0 1px 2px rgba(17, 19, 21, 0.08), 0 0 0 1px rgba(17, 19, 21, 0.05);
 }
 
+/* Topbar Right: Search + Language Toggle */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  width: 100%;
+  max-width: 316px;
+}
+
 /* Compact Glass Search Input */
 .search-box {
   position: relative;
-  justify-self: end;
-  width: 100%;
-  max-width: 240px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .search-box svg {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 50%;
   transform: translateY(-50%);
   width: 13px;
@@ -234,13 +243,14 @@ button, input, select {
 
 .search-input {
   width: 100%;
-  padding: 5px 26px 5px 30px;
+  padding-block: 5px;
+  padding-inline: 30px 26px;
   border-radius: var(--radius);
   border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.78);
   color: var(--ink);
   font-size: 0.76rem;
-  line-height: 1.4;
+  line-height: 1.45;
   outline: none;
   box-shadow: var(--glass-highlight);
   transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
@@ -267,7 +277,7 @@ button, input, select {
 
 .search-clear {
   position: absolute;
-  right: 5px;
+  inset-inline-end: 5px;
   top: 50%;
   transform: translateY(-50%);
   width: 18px;
@@ -298,6 +308,29 @@ button, input, select {
   color: var(--ink);
 }
 
+/* Language Toggle Button */
+.lang-btn {
+  border: 1px solid var(--glass-border-hover);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--glass-highlight);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.lang-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
 /* Full-Width Sticky Dynastic Ruler */
 .sticky-ruler {
   width: 100%;
@@ -312,7 +345,7 @@ button, input, select {
 
 .ruler-lane {
   position: relative;
-  height: 21px;
+  height: 22px;
   background: var(--track);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -327,21 +360,21 @@ button, input, select {
   cursor: pointer;
   color: rgba(255, 255, 255, 0.96);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.015em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   padding: 0 6px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   display: block;
-  line-height: 21px;
+  line-height: 22px;
   text-align: center;
-  border-right: 1px solid rgba(255, 255, 255, 0.45);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.45);
   transition: filter var(--t-fast) var(--ease), opacity var(--t-med) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
 
 .era-span-btn:last-child {
-  border-right: none;
+  border-inline-end: none;
 }
 
 .era-span-btn:hover {
@@ -364,7 +397,7 @@ button, input, select {
   margin-top: 4px;
   font-size: 10px;
   line-height: 1;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.03em;
@@ -381,37 +414,36 @@ button, input, select {
 }
 
 .hero-eyebrow {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-muted);
   margin: 0 0 10px;
 }
 
 .hero h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 4.3vw, 3.4rem);
-  line-height: 1.05;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.9vw, 2.95rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0;
 }
 
 .hero-subtitle {
-  max-width: 620px;
+  max-width: 660px;
   margin: 12px auto 0;
-  font-size: 0.92rem;
-  line-height: 1.62;
+  font-size: 0.93rem;
+  line-height: 1.7;
   color: var(--ink-soft);
   font-weight: 400;
 }
 
 .hero-subtitle em {
-  font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.08em;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -441,14 +473,14 @@ button, input, select {
 }
 
 .utility-status {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
   letter-spacing: 0.01em;
 }
 
 .utility-status strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .utility-note {
@@ -471,7 +503,7 @@ button, input, select {
 .select-wrap::after {
   content: "";
   position: absolute;
-  right: 9px;
+  inset-inline-end: 9px;
   width: 5px;
   height: 5px;
   border-right: 1.4px solid var(--ink-muted);
@@ -492,8 +524,9 @@ button, input, select {
   background: var(--glass);
   color: var(--ink);
   font-size: 0.74rem;
-  font-weight: 500;
-  padding: 4px 24px 4px 9px;
+  font-weight: 600;
+  padding-block: 4px;
+  padding-inline: 9px 24px;
   border-radius: var(--radius);
   cursor: pointer;
   outline: none;
@@ -511,7 +544,7 @@ button, input, select {
   background: var(--glass);
   color: var(--ink-soft);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 4px 9px;
   border-radius: var(--radius);
   cursor: pointer;
@@ -544,7 +577,7 @@ button, input, select {
   background: transparent;
   color: var(--ink-muted);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 4px 8px;
   border-radius: var(--radius);
   cursor: pointer;
@@ -558,7 +591,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Refined Left-Rail Architectural Timeline
+   Refined Left-Rail (RTL: Right-Rail) Architectural Timeline
    ========================================================================== */
 .timeline {
   position: relative;
@@ -573,7 +606,7 @@ button, input, select {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 11px;
+  inset-inline-start: 11px;
   width: 1px;
   background: linear-gradient(180deg, transparent, var(--rule-strong) 2%, var(--rule-strong) 98%, transparent);
 }
@@ -583,14 +616,14 @@ button, input, select {
   display: grid;
   grid-template-columns: 1fr;
   gap: 6px;
-  padding-left: 34px;
+  padding-inline-start: 34px;
   margin-bottom: 16px;
   animation: fadeUp var(--t-med) var(--ease) both;
 }
 
 .tl-node {
   position: absolute;
-  left: 8px;
+  inset-inline-start: 8px;
   top: 10px;
   width: 7px;
   height: 7px;
@@ -607,10 +640,10 @@ button, input, select {
 }
 
 .tl-date-rail {
-  font-family: var(--font-serif);
-  font-size: 1.18rem;
-  font-weight: 600;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
@@ -619,7 +652,7 @@ button, input, select {
 /* Period Divider — Minimal Architectural Section Break with Colored Bar */
 .tl-item.is-period {
   display: block;
-  padding-left: 34px;
+  padding-inline-start: 34px;
   margin: 38px 0 20px;
 }
 
@@ -630,7 +663,7 @@ button, input, select {
 .tl-item.is-period .tl-node {
   width: 7px;
   height: 7px;
-  left: 8px;
+  inset-inline-start: 8px;
   top: 22px;
   border-radius: 1px;
   transform: rotate(45deg);
@@ -645,11 +678,14 @@ button, input, select {
 
 .period-divider {
   border-top: 1px solid var(--rule-strong);
-  border-left: 4px solid var(--era-color, var(--ink));
-  padding: 12px 6px 10px 14px;
+  border-inline-start: 4px solid var(--era-color, var(--ink));
+  padding-block: 12px 10px;
+  padding-inline: 14px 6px;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.55);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: 0;
+  border-start-end-radius: var(--radius);
+  border-end-end-radius: var(--radius);
   transition: border-top-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
 }
 
@@ -675,8 +711,8 @@ button, input, select {
 
 .pb-span {
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--era-color, var(--ink-muted));
   font-variant-numeric: tabular-nums;
@@ -690,27 +726,26 @@ button, input, select {
 
 .pb-label {
   font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 .pb-title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.56rem;
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   margin: 2px 0 6px;
   color: var(--ink);
 }
 
 .pb-note {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.55;
+  font-size: 0.86rem;
+  line-height: 1.6;
   color: var(--ink-soft);
   max-width: 68ch;
 }
@@ -721,7 +756,7 @@ button, input, select {
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid var(--glass-border);
-  border-left: 4px solid var(--era-color, var(--ink));
+  border-inline-start: 4px solid var(--era-color, var(--ink));
   border-radius: var(--radius);
   box-shadow: var(--shadow-xs), var(--glass-highlight);
   overflow: hidden;
@@ -735,7 +770,7 @@ button, input, select {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.98);
   border-color: var(--glass-border-hover);
-  border-left-color: var(--era-color, var(--ink));
+  border-inline-start-color: var(--era-color, var(--ink));
   box-shadow: var(--shadow-md), var(--glass-highlight);
 }
 
@@ -777,8 +812,8 @@ button, input, select {
 
 .tl-tags {
   font-size: 0.69rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
   display: flex;
@@ -816,18 +851,18 @@ button, input, select {
 
 .tl-title {
   margin: 0 0 6px;
-  font-family: var(--font-sans);
-  font-size: 0.98rem;
-  line-height: 1.4;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.42;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 
 .tl-desc {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.58;
+  font-size: 0.87rem;
+  line-height: 1.64;
   color: var(--ink-soft);
 }
 
@@ -838,7 +873,7 @@ button, input, select {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 0.73rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 
@@ -846,7 +881,7 @@ button, input, select {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-soft);
 }
 
@@ -860,7 +895,7 @@ button, input, select {
 
 .tl-more {
   color: var(--ink-soft);
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
@@ -870,39 +905,43 @@ button, input, select {
   transform: translateX(2px);
 }
 
-/* Desktop Left-Rail Architectural Layout */
+[dir="rtl"] .tl-card:hover .tl-more {
+  transform: translateX(-2px);
+}
+
+/* Desktop Side-Rail Architectural Layout */
 @media (min-width: 768px) {
   .timeline::before {
-    left: 136px;
+    inset-inline-start: 136px;
   }
 
   .tl-item {
     grid-template-columns: 116px 1fr;
     column-gap: 44px;
-    padding-left: 0;
+    padding-inline-start: 0;
     align-items: start;
     margin-bottom: 16px;
   }
 
   .tl-date-rail {
-    text-align: right;
+    text-align: end;
     padding-top: 17px;
-    font-size: 1.3rem;
-    line-height: 1.05;
+    font-size: 1.15rem;
+    line-height: 1.15;
   }
 
   .tl-node {
-    left: 133px;
+    inset-inline-start: 133px;
     top: 23px;
   }
 
   .tl-item.is-period {
-    padding-left: 160px;
+    padding-inline-start: 160px;
     margin: 44px 0 22px;
   }
 
   .tl-item.is-period .tl-node {
-    left: 133px;
+    inset-inline-start: 133px;
     top: 20px;
   }
 
@@ -915,7 +954,7 @@ button, input, select {
   .tl-card.has-media .tl-card-media {
     width: 244px;
     aspect-ratio: 4 / 3;
-    border-left: 1px solid var(--glass-border);
+    border-inline-start: 1px solid var(--glass-border);
   }
 }
 
@@ -933,7 +972,7 @@ button, input, select {
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid var(--glass-border);
-  border-left: 4px solid var(--era-color, var(--ink));
+  border-inline-start: 4px solid var(--era-color, var(--ink));
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-xs), var(--glass-highlight);
@@ -946,7 +985,7 @@ button, input, select {
 .plate-card:hover {
   transform: translateY(-2px);
   border-color: var(--glass-border-hover);
-  border-left-color: var(--era-color, var(--ink));
+  border-inline-start-color: var(--era-color, var(--ink));
   box-shadow: var(--shadow-md), var(--glass-highlight);
 }
 
@@ -977,32 +1016,32 @@ button, input, select {
 }
 
 .plate-num {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--era-color, var(--ink-muted));
 }
 
 .plate-title {
-  font-family: var(--font-serif);
-  font-size: 1.44rem;
-  font-weight: 600;
-  line-height: 1.18;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.28;
   letter-spacing: -0.01em;
   margin: 5px 0 7px;
   color: var(--ink);
 }
 
 .plate-caption {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--ink-soft);
-  line-height: 1.56;
+  line-height: 1.62;
   margin: 0 0 10px;
 }
 
 .plate-ref {
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   color: var(--ink-muted);
   text-decoration: none;
   margin-bottom: 10px;
@@ -1029,11 +1068,11 @@ button, input, select {
 .plate-ev-link {
   border: none;
   background: transparent;
-  text-align: left;
+  text-align: start;
   padding: 5px 7px;
-  margin: 0 -7px;
+  margin-inline: -7px;
   border-radius: var(--radius-sm);
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--ink-soft);
   cursor: pointer;
   display: flex;
@@ -1049,7 +1088,7 @@ button, input, select {
 
 .plate-ev-link .yr {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
   min-width: 52px;
@@ -1071,16 +1110,16 @@ button, input, select {
 }
 
 .empty-state h3 {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
   margin: 0 0 8px;
   color: var(--ink);
 }
 
 .empty-state p {
   color: var(--ink-muted);
-  font-size: 0.87rem;
+  font-size: 0.88rem;
   margin: 0 0 18px;
 }
 
@@ -1134,7 +1173,7 @@ button, input, select {
 .modal-close {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   width: 32px;
   height: 32px;
   border-radius: var(--radius);
@@ -1180,8 +1219,8 @@ button, input, select {
   background: rgba(247, 247, 249, 0.78);
   border-bottom: 1px solid var(--rule);
   font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--ink-muted);
   display: flex;
   justify-content: space-between;
@@ -1203,46 +1242,48 @@ button, input, select {
 }
 
 .modal-date {
-  font-family: var(--font-serif);
-  font-size: 1.95rem;
-  font-weight: 600;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
 
 .modal-title {
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-size: 1.56rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   margin: 8px 0 12px;
   color: var(--ink);
 }
 
 .modal-text {
-  font-size: 0.93rem;
-  line-height: 1.68;
+  font-size: 0.94rem;
+  line-height: 1.72;
   color: var(--ink-soft);
   margin: 0 0 16px;
 }
 
 .modal-note {
   background: var(--note-bg);
-  border-left: 3px solid var(--accent-slate);
+  border-inline-start: 3px solid var(--accent-slate);
   padding: 11px 15px;
-  border-radius: 0 var(--radius) var(--radius) 0;
-  font-size: 0.83rem;
-  line-height: 1.58;
+  border-radius: 0;
+  border-start-end-radius: var(--radius);
+  border-end-end-radius: var(--radius);
+  font-size: 0.85rem;
+  line-height: 1.65;
   color: var(--note-ink);
   margin-bottom: 16px;
 }
 
 .modal-source-line {
-  font-size: 0.75rem;
-  line-height: 1.6;
+  font-size: 0.77rem;
+  line-height: 1.65;
   color: var(--ink-muted);
   padding-top: 12px;
   border-top: 1px solid var(--rule);
@@ -1265,8 +1306,8 @@ button, input, select {
 }
 
 .modal-pos {
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1275,8 +1316,8 @@ button, input, select {
   border: 1px solid var(--glass-border-hover);
   background: var(--bg);
   color: var(--ink);
-  font-size: 0.77rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
   padding: 6px 14px;
   border-radius: var(--radius);
   cursor: pointer;
@@ -1302,21 +1343,21 @@ footer {
   margin: 0 auto;
   padding: 24px 24px 52px;
   text-align: center;
-  font-size: 0.77rem;
-  line-height: 1.7;
+  font-size: 0.79rem;
+  line-height: 1.75;
   color: var(--ink-muted);
   border-top: 1px solid var(--rule);
 }
 
 footer strong {
   color: var(--ink-soft);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 #top-btn {
   position: fixed;
   bottom: 22px;
-  right: 22px;
+  inset-inline-end: 22px;
   width: 36px;
   height: 36px;
   border-radius: var(--radius);
@@ -1345,6 +1386,57 @@ footer strong {
   background: var(--ink);
   color: #FFFFFF;
   border-color: var(--ink);
+}
+
+/* ==========================================================================
+   Arabic (RTL) Typography Refinements
+   Zero letter-spacing and no italics to preserve cursive Arabic shaping.
+   ========================================================================== */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .brand-name,
+[dir="rtl"] .brand-span,
+[dir="rtl"] .hero-eyebrow,
+[dir="rtl"] .seg-btn,
+[dir="rtl"] .era-span-btn,
+[dir="rtl"] .ruler-ticks,
+[dir="rtl"] .utility-status,
+[dir="rtl"] .tl-date-rail,
+[dir="rtl"] .tl-tags,
+[dir="rtl"] .pb-span,
+[dir="rtl"] .pb-label,
+[dir="rtl"] .pb-title,
+[dir="rtl"] .plate-num,
+[dir="rtl"] .plate-title,
+[dir="rtl"] .modal-plate-bar,
+[dir="rtl"] .modal-date,
+[dir="rtl"] .modal-title {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+[dir="rtl"] em,
+[dir="rtl"] .hero-subtitle em,
+[dir="rtl"] .pb-title {
+  font-style: normal;
+}
+
+[dir="rtl"] .hero h1 {
+  line-height: 1.25;
+}
+
+[dir="rtl"] .tl-title,
+[dir="rtl"] .plate-title,
+[dir="rtl"] .modal-title {
+  line-height: 1.4;
+}
+
+[dir="rtl"] .tl-desc,
+[dir="rtl"] .plate-caption,
+[dir="rtl"] .modal-text,
+[dir="rtl"] .modal-note {
+  line-height: 1.78;
 }
 
 /* ==========================================================================
@@ -1386,7 +1478,7 @@ footer strong {
   }
   .brand { grid-area: brand; }
   .segmented { grid-area: view; justify-self: end; }
-  .search-box { grid-area: search; max-width: none; justify-self: stretch; }
+  .topbar-right { grid-area: search; max-width: none; justify-self: stretch; }
   .seg-btn { padding: 4px 10px; font-size: 0.72rem; }
 
   .sticky-ruler {
@@ -1405,11 +1497,11 @@ footer strong {
     min-width: 560px;
   }
   .ruler-lane {
-    height: 19px;
+    height: 20px;
   }
   .era-span-btn {
     font-size: 10px;
-    line-height: 19px;
+    line-height: 20px;
     padding: 0 5px;
   }
 
@@ -1430,10 +1522,9 @@ footer strong {
   }
   .modal-plate-bar,
   .modal-nav {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-inline: 18px;
   }
   .modal-title {
-    font-size: 1.46rem;
+    font-size: 1.32rem;
   }
 }
