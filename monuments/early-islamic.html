@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=5" />
+  <link rel="stylesheet" href="../styles.css?v=6" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -163,23 +163,25 @@
             creditUrl: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"
           },
           drawing: {
-            src: "./drawings/amr-plan.svg?v=2",
-            type: { en: "Architectural Floor Plan", ar: "مسقط أفقي معماري" },
+            src: "./drawings/amr-plan.svg?v=3",
+            type: { en: "Measured Floor Plan (Vector Trace)", ar: "مسقط أفقي بمقياس رسم (تتبّع متجه)" },
             title: {
               en: "Mosque of ʿAmr — Hypostyle Plan",
               ar: "مخطط جامع عمرو بن العاص"
             },
             caption: {
-              en: "Redrawn from the 1883 Encyclopaedia Britannica survey showing the deep sanctuary colonnades, central courtyard, ablution fountain, and corner annexes.",
-              ar: "أُعيد رسمه عن مسح موسوعة بريتانيكا لعام 1883، ويوضّح أروقة بيت الصلاة، والصحن الأوسط، والفسقية المثمّنة، والملحقات الركنية."
+              en: "Real-scale vector trace of the 1883 Encyclopaedia Britannica measured survey, preserving the imperial scale bar (0–150 ft), sanctuary colonnades, courtyard, and original callouts 1–8.",
+              ar: "تتبّع متجه حقيقي بمقياس الرسم لمسح موسوعة بريتانيكا لعام 1883، ويحفظ شريط المقياس (0–150 قدمًا)، وأروقة بيت الصلاة، والصحن، والأرقام التوضيحية الأصلية 1–8."
             },
             legend: [
               { n: "1", accent: true, en: "Main mihrab", ar: "المحراب الرئيسي" },
               { n: "2", en: "Minbar", ar: "المنبر" },
-              { n: "3", en: "Tomb corner chamber", ar: "حجرة الضريح" },
+              { n: "3", en: "Tomb of ʿAbdallāh ibn ʿAmr", ar: "ضريح عبد الله بن عمرو" },
               { n: "4", en: "Dikka platform", ar: "الدكة" },
-              { n: "5", accent: true, en: "Octagonal fountain", ar: "الفسقية المثمّنة" },
-              { n: "6", en: "Main entry & minaret side", ar: "المدخل الرئيسي" }
+              { n: "5", accent: true, en: "Octagonal ablution fountain", ar: "الفسقية المثمّنة" },
+              { n: "6", en: "Corner annexes", ar: "ملحقات ركنية" },
+              { n: "7", en: "Entrance & minaret side", ar: "المدخل وجانب المئذنة" },
+              { n: "8", en: "Ablution court", ar: "فناء الوضوء" }
             ],
             credit: {
               en: "Wikimedia Commons (Britannica, 1883)",
@@ -262,23 +264,20 @@
             creditUrl: "https://commons.wikimedia.org/wiki/File:Cairo_Nilometer_2.jpg"
           },
           drawing: {
-            src: "./drawings/nilometer-section.svg?v=2",
-            type: { en: "Cross-Section & Shaft Plan", ar: "قطاع رأسي ومسقط البئر" },
+            src: "./drawings/nilometer-section.png?v=3",
+            type: { en: "Measured Section & Plan (Archival B&W)", ar: "قطاع ومسقط بمقياس رسم (ترميم أبيض وأسود)" },
             title: {
               en: "Rawḍa Nilometer — Hydraulic Section",
               ar: "قطاع ومسقط مقياس النيل بالروضة"
             },
             caption: {
-              en: "Redrawn from Richard Pococke’s 1743 survey illustrating the central graduated marble column, three stepped Nile inlet conduits, pointed-arch niches, and inset plan.",
-              ar: "أُعيد رسمه عن رفع ريتشارد بوكوك لعام 1743، ويُبرز العمود الرخامي المدرّج، وأنفاق دخول المياه الثلاثة، والتجاويف ذات العقود المدببة، والمسقط الأفقي."
+              en: "High-resolution monochrome restoration of Richard Pococke’s 1743 copperplate engraving, preserving all fine masonry hatching, the 10–50 scale bar, and original callouts A–C.",
+              ar: "ترميم عالي الدقة بالأبيض والأسود للوحة ريتشارد بوكوك المحفورة لعام 1743، ويحفظ التظليل المعماري الدقيق، وشريط المقياس (10–50)، والرموز الأصلية A–C."
             },
             legend: [
-              { n: "1", accent: true, en: "Graduated marble column", ar: "العمود الرخامي المدرّج" },
-              { n: "2", en: "Timber tie-beam", ar: "العارضة الخشبية" },
-              { n: "3", en: "Pointed-arch wall niche", ar: "تجويف ذو عقد مدبب" },
-              { n: "4", en: "Nile inlet conduits", ar: "أنفاق دخول مياه النيل" },
-              { n: "5", en: "Conical pavilion roof", ar: "السقف الخشبي المخروطي" },
-              { n: "6", accent: true, en: "Square shaft plan", ar: "المسقط المربع للبئر" }
+              { n: "A", en: "Stepped Nile water inlet conduits", ar: "أنفاق دخول مياه النيل المتدرجة" },
+              { n: "B", accent: true, en: "Central graduated octagonal column (section & plan)", ar: "العمود الرخامي المثمّن المدرّج (في القطاع والمسقط)" },
+              { n: "C", en: "Horizontal timber tie-beam & capital", ar: "العارضة الخشبية وتاج العمود" }
             ],
             credit: {
               en: "Wikimedia Commons (Richard Pococke, 1743)",
@@ -361,29 +360,25 @@
             creditUrl: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
           },
           drawing: {
-            src: "./drawings/ibn-tulun-plan.svg?v=2",
-            type: { en: "Architectural Floor Plan", ar: "مسقط أفقي معماري" },
+            src: "./drawings/ibn-tulun-plan.svg?v=3",
+            type: { en: "Measured Plan & Bay Elevation (Vector Trace)", ar: "مسقط أفقي وواجهة رواق بمقياس رسم (تتبّع متجه)" },
             title: {
-              en: "Mosque of Ibn Ṭūlūn — Ziyāda Plan",
-              ar: "مخطط جامع ابن طولون والزيادة"
+              en: "Mosque of Ibn Ṭūlūn — Plan & Courtyard Bay",
+              ar: "جامع ابن طولون — المسقط وواجهة الصحن"
             },
             caption: {
-              en: "Redrawn from Wikimedia/Creswell dimensions showing the outer 162 × 162 m ziyāda enclosure, 5-aisle qibla hall, 92 × 92 m courtyard, 1296 pavilion, and spiral minaret.",
-              ar: "أُعيد رسمه وفق أبعاد كريسويل وويكيميديا، ويُظهر فناء الزيادة الخارجي (162 × 162 م)، ورواق القبلة، والصحن المربع (92 × 92 م)، وقبة الفسقية، والمئذنة الحلزونية."
+              en: "Real-scale vector trace of Banister Fletcher’s measured plate combining the floor plan (A) and courtyard arcade bay elevation (B), complete with imperial and metric scale bars.",
+              ar: "تتبّع متجه حقيقي بمقياس الرسم للوحة بانيستر فليتشر المقاسة، ويجمع بين المسقط الأفقي (A) وواجهة بائكة من الصحن (B) مع أشرطة المقياس بالقدم والمتر."
             },
             legend: [
-              { n: "1", accent: true, en: "5-aisle qibla hall & mihrab", ar: "رواق القبلة والمحراب" },
-              { n: "2", en: "Central courtyard (92 × 92 m)", ar: "الصحن الأوسط (92 × 92 م)" },
-              { n: "3", accent: true, en: "Ablution pavilion (1296)", ar: "قبة الفسقية (1296)" },
-              { n: "4", en: "Outer ziyāda (162 × 162 m)", ar: "فناء الزيادة الخارجي" },
-              { n: "5", en: "2-aisle lateral porticoes", ar: "الأروقة الجانبية" },
-              { n: "6", accent: true, en: "Spiral minaret & bridge", ar: "المئذنة الحلزونية والجسر" }
+              { n: "A", accent: true, en: "Measured floor plan — outer ziyāda, 5-aisle qibla hall, 92 × 92 m courtyard, central fountain & spiral minaret", ar: "المسقط الأفقي بمقياس الرسم — فناء الزيادة، ورواق القبلة، والصحن (92 × 92 م)، والفسقية، والمئذنة الحلزونية" },
+              { n: "B", accent: true, en: "Measured courtyard bay elevation — pointed arches, relieving openings, stucco window grilles & crenellations", ar: "واجهة بائكة من الصحن بمقياس الرسم — العقود المدببة، والفتحات التخفيفية، والشبابيك الجصية، والشرفات" }
             ],
             credit: {
-              en: "Wikimedia Commons (Construction Scheme)",
-              ar: "ويكيميديا كومنز (مخطط الأبعاد الهندسية)"
+              en: "Wikimedia Commons (Banister Fletcher, A History of Architecture)",
+              ar: "ويكيميديا كومنز (بانيستر فليتشر، تاريخ العمارة)"
             },
-            creditUrl: "https://commons.wikimedia.org/wiki/File:Construction_scheme_of_the_mosque_of_Ibn_Tulun.svg"
+            creditUrl: "https://commons.wikimedia.org/wiki/File:Mosques_in_Cairo_%26_the_Alhambra_1256.jpg"
           },
           en: {
             title: "The Mosque of Ibn Ṭūlūn",
@@ -443,6 +438,6 @@
       ]
     };
   </script>
-  <script src="./monument-page.js?v=2"></script>
+  <script src="./monument-page.js?v=3"></script>
 </body>
 </html>

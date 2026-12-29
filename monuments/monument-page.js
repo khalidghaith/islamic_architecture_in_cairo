@@ -111,7 +111,7 @@
       indexPrefix: "Index",
       footerHtml:
         '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Survey numbers in <code>[ ]</code> refer to the Index of Islamic Monuments in Cairo.<br />' +
-        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; vector architectural plans and sections redrawn from public-domain historical surveys (Britannica 1883, Pococke 1743, Wikimedia/Creswell).'
+        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; real-scale vector traces and monochrome-restored architectural plates from public-domain historical surveys (Britannica 1883, Pococke 1743, Banister Fletcher).'
     },
     ar: {
       brandName: "القاهرة",
@@ -159,7 +159,7 @@
       indexPrefix: "رقم المسح",
       footerHtml:
         '<strong>المصدر الأساسي:</strong> بهرنس-أبو سيف، دوريس. <em>العمارة الإسلامية في القاهرة: مقدمة</em> (<em>Islamic Architecture in Cairo: An Introduction</em>). دراسات في الفن والعمارة الإسلامية، ملاحق مجلة <em>مقرنصات</em>، المجلد 3. لايدن ونيويورك: بريل، 1989 (ISBN 90-04-08677-3)؛ القاهرة: دار نشر الجامعة الأمريكية بالقاهرة، 1989 (ISBN 977-424-203-3). الأرقام داخل <code>[ ]</code> تشير إلى فهرس الآثار الإسلامية في القاهرة (هيئة المساحة).<br />' +
-        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ ومخططات وقطاعات معمارية متجهة (SVG) أُعيد رسمها عن المراجع التاريخية العامة (بريتانيكا 1883، بوكوك 1743، وكريسويل/ويكيميديا).'
+        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ وتتبّعات متجهة حقيقية بمقياس الرسم ولوحات معمارية مرمّمة بالأبيض والأسود عن المسوح التاريخية العامة (بريتانيكا 1883، بوكوك 1743، وبانيستر فليتشر).'
     }
   };
 
