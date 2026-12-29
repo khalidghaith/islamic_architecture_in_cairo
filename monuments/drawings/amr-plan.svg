@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-labelledby="amr-title amr-desc">
+  <title id="amr-title">Floor Plan — Mosque of Amr ibn al-As, Old Cairo</title>
+  <desc id="amr-desc">Architectural floor plan redrawn from the 1883 Encyclopaedia Britannica survey showing the 6-aisle sanctuary, central courtyard, ablution fountain, lateral porticoes, mihrab, minbar, tomb, dikka, and corner minaret.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #FAFBFD; }
+      .frame { fill: none; stroke: #DDE1E7; stroke-width: 1; }
+      .poche { fill: #181B20; }
+      .wall-line { fill: none; stroke: #181B20; stroke-width: 1.2; }
+      .grid-line { stroke: #C9CFD8; stroke-width: 0.7; stroke-dasharray: 3 3; fill: none; }
+      .paving { stroke: #E6E9EE; stroke-width: 0.6; fill: none; }
+      .court-fill { fill: #FFFFFF; stroke: #8C95A2; stroke-width: 0.9; }
+      .accent { fill: #B4532A; }
+      .accent-line { stroke: #B4532A; stroke-width: 1.1; stroke-dasharray: 4 3; fill: none; }
+      .accent-solid { stroke: #B4532A; stroke-width: 1.2; fill: none; }
+      .col { fill: #181B20; }
+      .lbl { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+      .note { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 9px; font-weight: 600; fill: #4A515B; }
+      .note-accent { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #B4532A; }
+      .scale-txt { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 8.5px; font-weight: 600; fill: #636B76; text-anchor: middle; }
+      .meta-txt { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 8.5px; font-weight: 700; fill: #7C8490; letter-spacing: 0.08em; }
+    </style>
+  </defs>
+
+  <!-- Drafting Sheet Background -->
+  <rect class="bg" x="0" y="0" width="640" height="480" />
+  <rect class="frame" x="14" y="14" width="612" height="452" />
+
+  <!-- Subtle Sheet Header -->
+  <text class="meta-txt" x="28" y="34">[319]  PLAN · MOSQUE OF ʿAMR</text>
+  <text class="meta-txt" x="612" y="34" text-anchor="end">~112 × 120 m</text>
+
+  <!-- Qibla Axis (E/SE at top, matching 1883 Britannica orientation) -->
+  <line class="accent-line" x1="320" y1="42" x2="320" y2="414" />
+
+  <!-- Mosque Outer Footprint (centered around x=320, y=228; width=332, height=344 -> ~112x116m) -->
+  <!-- Outer boundary: x=154..486, y=56..400 -->
+  <g id="structure">
+    <!-- Subtle sanctuary floor tone -->
+    <rect x="163" y="65" width="314" height="326" fill="#F2F4F7" />
+
+    <!-- Perimeter Poché Walls -->
+    <!-- Top (Qibla / SE) wall with 3 mihrab niches -->
+    <path class="poche" d="
+      M 154,56 L 486,56 L 486,66 L 410,66
+      A 7,7 0 0 0 396,66 L 328,66
+      A 9,9 0 0 0 312,66 L 244,66
+      A 7,7 0 0 0 230,66 L 154,66 Z" />
+    <!-- Outer semicircular backs of mihrab niches -->
+    <path class="poche" d="M 309,56 A 11,9 0 0 1 331,56 Z" />
+    <path class="poche" d="M 228,56 A 9,6 0 0 1 246,56 Z" />
+    <path class="poche" d="M 394,56 A 9,6 0 0 1 412,56 Z" />
+
+    <!-- Accent highlight on main mihrab -->
+    <path class="accent" d="M 314,66 A 6,6 0 0 1 326,66 Z" />
+
+    <!-- North (Left) outer wall -->
+    <rect class="poche" x="154" y="66" width="10" height="334" />
+    <!-- South (Right) outer wall -->
+    <rect class="poche" x="476" y="66" width="10" height="334" />
+    <!-- West (Bottom) outer wall with entrance openings -->
+    <path class="poche" d="
+      M 154,390 L 236,390 L 236,400 L 154,400 Z
+      M 254,390 L 312,390 L 312,400 L 254,400 Z
+      M 328,390 L 404,390 L 404,400 L 328,400 Z
+      M 422,390 L 486,390 L 486,400 L 422,400 Z" />
+
+    <!-- Open Central Courtyard (Sahn): x=230..410, y=166..344 -->
+    <rect class="court-fill" x="230" y="166" width="180" height="178" />
+    <!-- Subtle courtyard paving cross -->
+    <line class="paving" x1="230" y1="255" x2="410" y2="255" />
+    <line class="paving" x1="320" y1="166" x2="320" y2="344" />
+
+    <!-- Dotted arcade lines perpendicular to Qibla (authentic Britannica arrangement) -->
+    <!-- Sanctuary (top, y=66..166) vertical arcade lines -->
+    <g class="grid-line">
+      <line x1="186" y1="66" x2="186" y2="390" />
+      <line x1="208" y1="66" x2="208" y2="390" />
+      <line x1="230" y1="66" x2="230" y2="390" />
+      <line x1="252" y1="66" x2="252" y2="166" />
+      <line x1="274" y1="66" x2="274" y2="166" />
+      <line x1="296" y1="66" x2="296" y2="166" />
+      <line x1="308" y1="66" x2="308" y2="166" />
+      <line x1="332" y1="66" x2="332" y2="166" />
+      <line x1="344" y1="66" x2="344" y2="166" />
+      <line x1="366" y1="66" x2="366" y2="166" />
+      <line x1="388" y1="66" x2="388" y2="166" />
+      <line x1="410" y1="66" x2="410" y2="390" />
+      <line x1="432" y1="66" x2="432" y2="390" />
+      <line x1="454" y1="66" x2="454" y2="390" />
+      <!-- Rear (bottom) riwaq arcade lines -->
+      <line x1="252" y1="344" x2="252" y2="390" />
+      <line x1="274" y1="344" x2="274" y2="390" />
+      <line x1="296" y1="344" x2="296" y2="390" />
+      <line x1="344" y1="344" x2="344" y2="390" />
+      <line x1="366" y1="344" x2="366" y2="390" />
+      <line x1="388" y1="344" x2="388" y2="390" />
+    </g>
+
+    <!-- Hypostyle Column Grid (authentic piers/coupled columns) -->
+    <!-- Sanctuary rows: y=86, 106, 126, 146, 164 -->
+    <g class="col">
+      <!-- Row y=86 -->
+      <rect x="184" y="84" width="4" height="4" /><rect x="206" y="84" width="4" height="4" /><rect x="228" y="84" width="4" height="4" />
+      <rect x="250" y="84" width="4" height="4" /><rect x="272" y="84" width="4" height="4" /><rect x="294" y="84" width="4" height="4" />
+      <rect x="306" y="84" width="4" height="5" /><rect x="330" y="84" width="4" height="5" /><rect x="342" y="84" width="4" height="4" />
+      <rect x="364" y="84" width="4" height="4" /><rect x="386" y="84" width="4" height="4" /><rect x="408" y="84" width="4" height="4" />
+      <rect x="430" y="84" width="4" height="4" /><rect x="452" y="84" width="4" height="4" />
+      <!-- Row y=106 -->
+      <rect x="184" y="104" width="4" height="4" /><rect x="206" y="104" width="4" height="4" /><rect x="228" y="104" width="4" height="4" />
+      <rect x="250" y="104" width="4" height="4" /><rect x="272" y="104" width="4" height="4" /><rect x="294" y="104" width="4" height="4" />
+      <rect x="306" y="104" width="4" height="5" /><rect x="330" y="104" width="4" height="5" /><rect x="342" y="104" width="4" height="4" />
+      <rect x="364" y="104" width="4" height="4" /><rect x="386" y="104" width="4" height="4" /><rect x="408" y="104" width="4" height="4" />
+      <rect x="430" y="104" width="4" height="4" /><rect x="452" y="104" width="4" height="4" />
+      <!-- Row y=126 -->
+      <rect x="184" y="124" width="4" height="4" /><rect x="206" y="124" width="4" height="4" /><rect x="228" y="124" width="4" height="4" />
+      <rect x="250" y="124" width="4" height="4" /><rect x="272" y="124" width="4" height="4" /><rect x="294" y="124" width="4" height="4" />
+      <rect x="306" y="124" width="4" height="4" /><rect x="330" y="124" width="4" height="4" /><rect x="342" y="124" width="4" height="4" />
+      <rect x="364" y="124" width="4" height="4" /><rect x="386" y="124" width="4" height="4" /><rect x="408" y="124" width="4" height="4" />
+      <rect x="430" y="124" width="4" height="4" /><rect x="452" y="124" width="4" height="4" />
+      <!-- Row y=146 -->
+      <rect x="184" y="144" width="4" height="4" /><rect x="206" y="144" width="4" height="4" /><rect x="228" y="144" width="4" height="4" />
+      <rect x="250" y="144" width="4" height="4" /><rect x="272" y="144" width="4" height="4" /><rect x="294" y="144" width="4" height="4" />
+      <rect x="306" y="144" width="4" height="4" /><rect x="330" y="144" width="4" height="4" /><rect x="342" y="144" width="4" height="4" />
+      <rect x="364" y="144" width="4" height="4" /><rect x="386" y="144" width="4" height="4" /><rect x="408" y="144" width="4" height="4" />
+      <rect x="430" y="144" width="4" height="4" /><rect x="452" y="144" width="4" height="4" />
+      <!-- Courtyard Perimeter Columns (top & bottom edges) -->
+      <rect x="228" y="164" width="4" height="4" /><rect x="250" y="164" width="4" height="4" /><rect x="272" y="164" width="4" height="4" />
+      <rect x="294" y="164" width="4" height="4" /><rect x="306" y="164" width="4" height="4" /><rect x="330" y="164" width="4" height="4" />
+      <rect x="342" y="164" width="4" height="4" /><rect x="364" y="164" width="4" height="4" /><rect x="386" y="164" width="4" height="4" /><rect x="408" y="164" width="4" height="4" />
+
+      <rect x="228" y="342" width="4" height="4" /><rect x="250" y="342" width="4" height="4" /><rect x="272" y="342" width="4" height="4" />
+      <rect x="294" y="342" width="4" height="4" /><rect x="342" y="342" width="4" height="4" /><rect x="364" y="342" width="4" height="4" />
+      <rect x="386" y="342" width="4" height="4" /><rect x="408" y="342" width="4" height="4" />
+
+      <!-- Lateral Portico Rows (y=194, 224, 254, 284, 314, 368) -->
+      <rect x="184" y="192" width="4" height="4" /><rect x="206" y="192" width="4" height="4" /><rect x="228" y="192" width="4" height="4" />
+      <rect x="408" y="192" width="4" height="4" /><rect x="430" y="192" width="4" height="4" /><rect x="452" y="192" width="4" height="4" />
+
+      <rect x="184" y="222" width="4" height="4" /><rect x="206" y="222" width="4" height="4" /><rect x="228" y="222" width="4" height="4" />
+      <rect x="408" y="222" width="4" height="4" /><rect x="430" y="222" width="4" height="4" /><rect x="452" y="222" width="4" height="4" />
+
+      <rect x="184" y="252" width="4" height="4" /><rect x="206" y="252" width="4" height="4" /><rect x="228" y="252" width="4" height="4" />
+      <rect x="408" y="252" width="4" height="4" /><rect x="430" y="252" width="4" height="4" /><rect x="452" y="252" width="4" height="4" />
+
+      <rect x="184" y="282" width="4" height="4" /><rect x="206" y="282" width="4" height="4" /><rect x="228" y="282" width="4" height="4" />
+      <rect x="408" y="282" width="4" height="4" /><rect x="430" y="282" width="4" height="4" /><rect x="452" y="282" width="4" height="4" />
+
+      <rect x="184" y="312" width="4" height="4" /><rect x="206" y="312" width="4" height="4" /><rect x="228" y="312" width="4" height="4" />
+      <rect x="408" y="312" width="4" height="4" /><rect x="430" y="312" width="4" height="4" /><rect x="452" y="312" width="4" height="4" />
+
+      <rect x="184" y="366" width="4" height="4" /><rect x="206" y="366" width="4" height="4" /><rect x="228" y="366" width="4" height="4" />
+      <rect x="250" y="366" width="4" height="4" /><rect x="272" y="366" width="4" height="4" /><rect x="294" y="366" width="4" height="4" />
+      <rect x="342" y="366" width="4" height="4" /><rect x="364" y="366" width="4" height="4" /><rect x="386" y="366" width="4" height="4" />
+      <rect x="408" y="366" width="4" height="4" /><rect x="430" y="366" width="4" height="4" /><rect x="452" y="366" width="4" height="4" />
+    </g>
+
+    <!-- Minbar (right of main mihrab) -->
+    <rect class="poche" x="336" y="66" width="5" height="17" />
+    <rect class="accent" x="336" y="66" width="5" height="5" />
+
+    <!-- Tomb of Abdullah / Amr (NE corner) -->
+    <rect x="167" y="69" width="16" height="13" fill="#FFFFFF" stroke="#181B20" stroke-width="1.2" />
+    <rect class="poche" x="171" y="73" width="8" height="5" />
+
+    <!-- Dikka (raised wooden platform near courtyard edge of sanctuary) -->
+    <rect x="334" y="154" width="14" height="8" fill="#FFFFFF" stroke="#181B20" stroke-width="1.2" />
+    <line class="wall-line" x1="334" y1="158" x2="348" y2="158" />
+
+    <!-- Central Octagonal Ablution Fountain (5) -->
+    <polygon points="310,231 330,231 344,245 344,265 330,279 310,279 296,265 296,245" fill="#FAFBFD" stroke="#181B20" stroke-width="1.2" />
+    <polygon points="314,241 326,241 334,249 334,261 326,269 314,269 306,261 306,249" fill="#181B20" />
+    <circle cx="320" cy="255" r="9" fill="#E6EEF5" stroke="#245A85" stroke-width="1.1" />
+    <!-- 8 canopy columns -->
+    <g class="col">
+      <circle cx="312" cy="236" r="1.6" /><circle cx="328" cy="236" r="1.6" />
+      <circle cx="339" cy="247" r="1.6" /><circle cx="339" cy="263" r="1.6" />
+      <circle cx="328" cy="274" r="1.6" /><circle cx="312" cy="274" r="1.6" />
+      <circle cx="301" cy="263" r="1.6" /><circle cx="301" cy="247" r="1.6" />
+    </g>
+
+    <!-- Corner Annexes & Minaret Projection (SW & SE) -->
+    <rect x="164" y="362" width="42" height="28" fill="#FFFFFF" stroke="#181B20" stroke-width="1" />
+    <line class="wall-line" x1="185" y1="362" x2="185" y2="390" />
+    <rect x="404" y="390" width="22" height="16" fill="#FFFFFF" stroke="#181B20" stroke-width="1.6" />
+    <!-- Corner Minaret Base (6) -->
+    <rect class="poche" x="470" y="66" width="6" height="6" />
+    <rect x="466" y="362" width="10" height="28" fill="#FFFFFF" stroke="#181B20" stroke-width="1.2" />
+    <rect class="poche" x="470" y="362" width="6" height="28" opacity="0.18" />
+    <!-- Main Entry Step Arrow -->
+    <path d="M 413,412 L 413,401 M 410,404 L 413,401 L 416,404" fill="none" stroke="#181B20" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Numbered Callout Badges (Language-Neutral, Paired with Bilingual Legend) -->
+  <!-- 1: Main Mihrab -->
+  <g transform="translate(320,82)">
+    <circle r="8.5" class="accent" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">1</text>
+  </g>
+  <!-- 2: Minbar -->
+  <g transform="translate(352,75)">
+    <circle r="8.5" fill="#181B20" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">2</text>
+  </g>
+  <!-- 3: Tomb of Amr/Abdallah -->
+  <g transform="translate(175,93)">
+    <circle r="8.5" fill="#181B20" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">3</text>
+  </g>
+  <!-- 4: Dikka -->
+  <g transform="translate(356,158)">
+    <circle r="8.5" fill="#181B20" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">4</text>
+  </g>
+  <!-- 5: Ablution Fountain -->
+  <g transform="translate(320,255)">
+    <circle r="8.5" class="accent" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">5</text>
+  </g>
+  <!-- 6: Main Entrance / Minaret -->
+  <g transform="translate(413,422)">
+    <circle r="8.5" fill="#181B20" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">6</text>
+  </g>
+
+  <!-- Orientation Compass (Left margin, matching Britannica N<-, E^, S->, Wv) -->
+  <g transform="translate(76,120)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#DDE1E7" stroke-width="1" />
+    <line x1="0" y1="16" x2="0" y2="-16" stroke="#B4532A" stroke-width="1.4" />
+    <polygon points="0,-19 -3.5,-11 3.5,-11" fill="#B4532A" />
+    <line x1="-16" y1="0" x2="16" y2="0" stroke="#4A515B" stroke-width="1.1" />
+    <polygon points="-19,0 -12,-3 -12,3" fill="#181B20" />
+    <text class="note-accent" x="0" y="-28" text-anchor="middle">QIBLA (E)</text>
+    <text class="note" x="-29" y="3" text-anchor="end">N</text>
+    <text class="note" x="28" y="3" text-anchor="start">S</text>
+    <text class="note" x="0" y="35" text-anchor="middle">W</text>
+  </g>
+
+  <!-- Metric Scale Bar (bottom-left: ~112m width = 332px => 2.96px/m; 40m = 118px) -->
+  <g transform="translate(32,440)">
+    <rect x="0" y="0" width="59" height="4" fill="#181B20" />
+    <rect x="59" y="0" width="59" height="4" fill="#FFFFFF" stroke="#181B20" stroke-width="0.9" />
+    <line x1="0" y1="-2" x2="0" y2="6" stroke="#181B20" stroke-width="0.9" />
+    <line x1="59" y1="-2" x2="59" y2="6" stroke="#181B20" stroke-width="0.9" />
+    <line x1="118" y1="-2" x2="118" y2="6" stroke="#181B20" stroke-width="0.9" />
+    <text class="scale-txt" x="0" y="15">0</text>
+    <text class="scale-txt" x="59" y="15">20</text>
+    <text class="scale-txt" x="118" y="15">40 m</text>
+  </g>
+
+  <!-- Redraw Credit -->
+  <text class="scale-txt" x="608" y="454" style="text-anchor:end;">After Britannica (1883)</text>
+</svg>

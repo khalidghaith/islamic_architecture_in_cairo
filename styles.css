@@ -1732,6 +1732,184 @@ a.chapter-tab:hover {
   color: #FFFFFF;
 }
 
+/* Architectural Vector Drawing Band */
+.monument-drawing {
+  border-top: 1px solid var(--rule);
+  padding: 18px 24px;
+  background: rgba(250, 251, 253, 0.72);
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.drawing-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  background: #FAFBFD;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.drawing-frame:hover {
+  border-color: var(--era-color, var(--ink));
+  box-shadow: var(--shadow-sm);
+}
+
+.drawing-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.drawing-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.drawing-eyebrow {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--era-color, var(--ink-muted));
+}
+
+.drawing-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.drawing-caption {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.drawing-legend {
+  list-style: none;
+  margin: 4px 0 2px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+
+.drawing-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.77rem;
+  line-height: 1.38;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.legend-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #181B20;
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-num.is-accent {
+  background: var(--era-color, var(--ink));
+}
+
+.drawing-credit {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  width: fit-content;
+  margin-top: 2px;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.drawing-credit:hover {
+  color: var(--ink);
+}
+
+/* Monument Foot Actions */
+.monument-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.monument-inspect-btn.is-secondary {
+  background: transparent;
+  border-color: var(--glass-border);
+  color: var(--ink-soft);
+}
+
+.monument-inspect-btn.is-secondary:hover {
+  background: var(--bg);
+  border-color: var(--era-color, var(--ink));
+  color: var(--era-color, var(--ink));
+}
+
+/* Modal Drawing Display & Switcher */
+.modal-media.is-drawing {
+  background: #FAFBFD;
+  aspect-ratio: 4 / 3;
+  max-height: 500px;
+  padding: 6px;
+}
+
+.modal-media.is-drawing img {
+  object-fit: contain;
+}
+
+.modal-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(239, 241, 244, 0.9);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.modal-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.modal-mode-btn.active {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.08);
+}
+
 /* Modal Caption Line for Monument Lightbox */
 .modal-caption {
   font-size: 0.82rem;
@@ -1783,7 +1961,9 @@ a.chapter-tab:hover {
 [dir="rtl"] .spec-label,
 [dir="rtl"] .monument-index,
 [dir="rtl"] .monument-page-ref,
-[dir="rtl"] .monument-features-heading {
+[dir="rtl"] .monument-features-heading,
+[dir="rtl"] .drawing-eyebrow,
+[dir="rtl"] .legend-num {
   letter-spacing: 0 !important;
   text-transform: none;
 }
@@ -1851,6 +2031,10 @@ a.chapter-tab:hover {
     border-top: 1px solid var(--glass-border);
     aspect-ratio: 16 / 10;
     height: auto;
+  }
+  .monument-drawing {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
   .monument-specs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1920,9 +2104,14 @@ a.chapter-tab:hover {
     margin-bottom: 18px;
   }
   .monument-header,
+  .monument-drawing,
   .monument-features,
   .monument-foot {
     padding-inline: 16px;
+  }
+  .drawing-legend {
+    grid-template-columns: 1fr;
+    gap: 5px;
   }
   .monument-title {
     font-size: 1.2rem;

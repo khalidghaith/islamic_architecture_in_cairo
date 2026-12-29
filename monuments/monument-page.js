@@ -88,7 +88,12 @@
       specMaterials: "Materials",
       featuresHeading: "Key Architectural Features",
       creditPrefix: "Photo:",
+      drawingHeading: "Architectural Drawing",
+      drawingSourcePrefix: "Survey source:",
       inspectBtn: "Inspect photo →",
+      inspectDrawingBtn: "Inspect drawing →",
+      photoTab: "Photo",
+      drawingTab: "Drawing",
       emptyTitle: "No matching monuments",
       emptyDesc: "Try clearing your search or selecting All Types.",
       emptyReset: "Show all monuments",
@@ -106,7 +111,7 @@
       indexPrefix: "Index",
       footerHtml:
         '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Survey numbers in <code>[ ]</code> refer to the Index of Islamic Monuments in Cairo.<br />' +
-        '<strong>Image Credits:</strong> Verified photographs sourced from Wikimedia Commons and mapped 1-to-1 to each monument.'
+        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; vector architectural plans and sections redrawn from public-domain historical surveys (Britannica 1883, Pococke 1743, Wikimedia/Creswell).'
     },
     ar: {
       brandName: "القاهرة",
@@ -131,7 +136,12 @@
       specMaterials: "مواد البناء",
       featuresHeading: "أبرز الخصائص المعمارية",
       creditPrefix: "الصورة:",
+      drawingHeading: "مخطط معماري",
+      drawingSourcePrefix: "مصدر الرفع:",
       inspectBtn: "عرض الصورة ←",
+      inspectDrawingBtn: "عرض المخطط ←",
+      photoTab: "الصورة",
+      drawingTab: "المخطط",
       emptyTitle: "لا توجد آثار مطابقة",
       emptyDesc: "جرّب مسح البحث أو اختيار «كل الأنواع».",
       emptyReset: "عرض جميع الآثار",
@@ -149,7 +159,7 @@
       indexPrefix: "رقم المسح",
       footerHtml:
         '<strong>المصدر الأساسي:</strong> بهرنس-أبو سيف، دوريس. <em>العمارة الإسلامية في القاهرة: مقدمة</em> (<em>Islamic Architecture in Cairo: An Introduction</em>). دراسات في الفن والعمارة الإسلامية، ملاحق مجلة <em>مقرنصات</em>، المجلد 3. لايدن ونيويورك: بريل، 1989 (ISBN 90-04-08677-3)؛ القاهرة: دار نشر الجامعة الأمريكية بالقاهرة، 1989 (ISBN 977-424-203-3). الأرقام داخل <code>[ ]</code> تشير إلى فهرس الآثار الإسلامية في القاهرة (هيئة المساحة).<br />' +
-        '<strong>حقوق الصور:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز ومطابقة لكل أثر على حدة.'
+        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ ومخططات وقطاعات معمارية متجهة (SVG) أُعيد رسمها عن المراجع التاريخية العامة (بريتانيكا 1883، بوكوك 1743، وكريسويل/ويكيميديا).'
     }
   };
 
@@ -167,7 +177,8 @@
     lang: detectInitialLang(),
     type: "all",
     query: "",
-    modalIndex: null
+    modalIndex: null,
+    modalMode: "photo"
   };
 
   function t() {
@@ -203,16 +214,24 @@
     return CHAPTER_DATA.monuments.filter(m => {
       if (state.type !== "all" && m.typeId !== state.type) return false;
       if (q) {
+        const pageText = typeof m.pageRef === "object" ? `${m.pageRef.en} ${m.pageRef.ar}` : m.pageRef;
+        const drawingParts = m.drawing ? [
+          m.drawing.type.en, m.drawing.type.ar,
+          m.drawing.title.en, m.drawing.title.ar,
+          m.drawing.caption.en, m.drawing.caption.ar,
+          m.drawing.legend.map(item => `${item.en} ${item.ar}`).join(" ")
+        ] : [];
         const parts = [
           m.index,
           m.date,
-          m.pageRef,
+          pageText,
           m.en.title, m.en.subtitle || "", m.en.summary,
           m.en.patron, m.en.district, m.en.typology, m.en.materials,
           m.en.features.map(f => `${f.title} ${f.text}`).join(" "),
           m.ar.title, m.ar.subtitle || "", m.ar.summary,
           m.ar.patron, m.ar.district, m.ar.typology, m.ar.materials,
-          m.ar.features.map(f => `${f.title} ${f.text}`).join(" ")
+          m.ar.features.map(f => `${f.title} ${f.text}`).join(" "),
+          ...drawingParts
         ];
         if (!normalizeText(parts.join(" ")).includes(q)) return false;
       }
@@ -336,6 +355,26 @@
       const pageStr = typeof m.pageRef === "object" ? loc(m.pageRef) : m.pageRef;
       const delay = Math.min(idx * 35, 220);
 
+      const drawingHtml = m.drawing ? `
+          <div class="monument-drawing">
+            <button type="button" class="drawing-frame" data-open-id="${escapeHtml(m.id)}" data-open-mode="drawing" aria-label="${escapeHtml(ui.inspectDrawingBtn)} — ${escapeHtml(loc(m.drawing.title))}">
+              <img src="${m.drawing.src}" alt="${escapeHtml(loc(m.drawing.title))}" loading="lazy" />
+            </button>
+            <div class="drawing-info">
+              <div class="drawing-eyebrow">${escapeHtml(loc(m.drawing.type) || ui.drawingHeading)}</div>
+              <h3 class="drawing-title">${escapeHtml(loc(m.drawing.title))}</h3>
+              <p class="drawing-caption">${escapeHtml(loc(m.drawing.caption))}</p>
+              <ol class="drawing-legend">
+                ${m.drawing.legend.map(item => `
+                  <li>
+                    <span class="legend-num ${item.accent ? "is-accent" : ""}" aria-hidden="true">${escapeHtml(item.n)}</span>
+                    <span>${escapeHtml(loc(item))}</span>
+                  </li>`).join("")}
+              </ol>
+              <a class="drawing-credit" href="${m.drawing.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.drawingSourcePrefix)} ${escapeHtml(loc(m.drawing.credit))} &nearr;</a>
+            </div>
+          </div>` : "";
+
       return `
         <article class="monument-card" id="monument-${escapeHtml(m.id)}" style="--era-color:${m.eraColor};animation-delay:${delay}ms;">
           <div class="monument-top">
@@ -349,7 +388,7 @@
               ${d.subtitle ? `<p class="monument-subtitle">${escapeHtml(d.subtitle)}</p>` : ""}
               <p class="monument-summary">${escapeHtml(d.summary)}</p>
             </div>
-            <button type="button" class="monument-media" data-open-id="${escapeHtml(m.id)}" aria-label="${escapeHtml(ui.inspectBtn)} — ${escapeHtml(d.title)}">
+            <button type="button" class="monument-media" data-open-id="${escapeHtml(m.id)}" data-open-mode="photo" aria-label="${escapeHtml(ui.inspectBtn)} — ${escapeHtml(d.title)}">
               <img src="${m.photo.src}" alt="${escapeHtml(d.title)}" loading="lazy" referrerpolicy="no-referrer" />
             </button>
           </div>
@@ -373,6 +412,8 @@
             </div>
           </div>
 
+          ${drawingHtml}
+
           <div class="monument-features">
             <div class="monument-features-heading">${escapeHtml(ui.featuresHeading)}</div>
             <div class="feature-grid">
@@ -386,7 +427,10 @@
 
           <div class="monument-foot">
             <a class="monument-credit" href="${m.photo.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.creditPrefix)} ${escapeHtml(loc(m.photo.credit))} &nearr;</a>
-            <button type="button" class="monument-inspect-btn" data-open-id="${escapeHtml(m.id)}">${escapeHtml(ui.inspectBtn)}</button>
+            <div class="monument-foot-actions">
+              ${m.drawing ? `<button type="button" class="monument-inspect-btn is-secondary" data-open-id="${escapeHtml(m.id)}" data-open-mode="drawing">${escapeHtml(ui.inspectDrawingBtn)}</button>` : ""}
+              <button type="button" class="monument-inspect-btn" data-open-id="${escapeHtml(m.id)}" data-open-mode="photo">${escapeHtml(ui.inspectBtn)}</button>
+            </div>
           </div>
         </article>`;
     }).join("");
@@ -394,8 +438,9 @@
     container.querySelectorAll("[data-open-id]").forEach(btn => {
       btn.addEventListener("click", () => {
         const targetId = btn.getAttribute("data-open-id");
+        const mode = btn.getAttribute("data-open-mode") || "photo";
         const mIdx = CHAPTER_DATA.monuments.findIndex(item => item.id === targetId);
-        if (mIdx >= 0) openModal(mIdx);
+        if (mIdx >= 0) openModal(mIdx, mode);
       });
     });
   }
@@ -436,10 +481,13 @@
     renderMonuments(list);
   }
 
-  function openModal(index) {
+  function openModal(index, mode) {
     const m = CHAPTER_DATA.monuments[index];
     if (!m) return;
     state.modalIndex = index;
+    const hasDrawing = Boolean(m.drawing);
+    const activeMode = (mode === "drawing" && hasDrawing) ? "drawing" : "photo";
+    state.modalMode = activeMode;
 
     const ui = t();
     const d = m[state.lang] || m.en;
@@ -447,21 +495,49 @@
     const pageStr = typeof m.pageRef === "object" ? loc(m.pageRef) : m.pageRef;
 
     document.getElementById("modal").style.setProperty("--era-color", m.eraColor);
-    document.getElementById("modal-img").src = m.photo.src;
-    document.getElementById("modal-img").alt = d.title;
+
+    const mediaEl = document.querySelector(".modal-media");
+    const imgEl = document.getElementById("modal-img");
+    mediaEl.classList.toggle("is-drawing", activeMode === "drawing");
+
+    if (activeMode === "drawing") {
+      imgEl.src = m.drawing.src;
+      imgEl.alt = loc(m.drawing.title);
+      document.getElementById("modal-caption").textContent = loc(m.drawing.caption);
+      document.getElementById("modal-source").innerHTML =
+        `${ui.sourcePrefix} ${escapeHtml(pageStr)} — “[${escapeHtml(m.index)}] ${escapeHtml(m.en.title)}”<br />` +
+        `${escapeHtml(ui.drawingSourcePrefix)} <a href="${m.drawing.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(loc(m.drawing.credit))}</a>`;
+    } else {
+      imgEl.src = m.photo.src;
+      imgEl.alt = d.title;
+      document.getElementById("modal-caption").textContent = loc(m.photo.caption);
+      document.getElementById("modal-source").innerHTML =
+        `${ui.sourcePrefix} ${escapeHtml(pageStr)} — “[${escapeHtml(m.index)}] ${escapeHtml(m.en.title)}”<br />` +
+        `${escapeHtml(ui.imageRefPrefix)} <a href="${m.photo.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(loc(m.photo.credit))}</a>`;
+    }
+
     document.getElementById("modal-plate-label").textContent = `[${m.index}] ${d.title}`;
-    document.getElementById("modal-era-label").textContent = d.typology;
+
+    const eraLabelEl = document.getElementById("modal-era-label");
+    if (hasDrawing) {
+      eraLabelEl.innerHTML =
+        `<span class="modal-mode-switch" role="group">` +
+        `<button type="button" class="modal-mode-btn ${activeMode === "photo" ? "active" : ""}" data-modal-mode="photo">${escapeHtml(ui.photoTab)}</button>` +
+        `<button type="button" class="modal-mode-btn ${activeMode === "drawing" ? "active" : ""}" data-modal-mode="drawing">${escapeHtml(ui.drawingTab)}</button>` +
+        `</span>`;
+      eraLabelEl.querySelectorAll("[data-modal-mode]").forEach(btn => {
+        btn.addEventListener("click", () => openModal(index, btn.getAttribute("data-modal-mode")));
+      });
+    } else {
+      eraLabelEl.textContent = d.typology;
+    }
 
     const dateEl = document.getElementById("modal-date");
     dateEl.textContent = dateStr;
     dateEl.style.color = m.eraColor;
 
     document.getElementById("modal-title").textContent = d.title;
-    document.getElementById("modal-caption").textContent = loc(m.photo.caption);
     document.getElementById("modal-text").textContent = d.summary;
-    document.getElementById("modal-source").innerHTML =
-      `${ui.sourcePrefix} ${escapeHtml(pageStr)} — “[${escapeHtml(m.index)}] ${escapeHtml(m.en.title)}”<br />` +
-      `${escapeHtml(ui.imageRefPrefix)} <a href="${m.photo.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(loc(m.photo.credit))}</a>`;
     document.getElementById("modal-pos").textContent = ui.modalPos(index + 1, CHAPTER_DATA.monuments.length);
 
     document.getElementById("modal-prev").disabled = index === 0;
@@ -485,7 +561,7 @@
     } catch (e) {}
     applyLanguage();
     render();
-    if (state.modalIndex != null) openModal(state.modalIndex);
+    if (state.modalIndex != null) openModal(state.modalIndex, state.modalMode);
   }
 
   function resetFilters() {
@@ -521,10 +597,10 @@
     if (e.target.id === "modal-backdrop") closeModal();
   });
   document.getElementById("modal-prev").addEventListener("click", () => {
-    if (state.modalIndex != null && state.modalIndex > 0) openModal(state.modalIndex - 1);
+    if (state.modalIndex != null && state.modalIndex > 0) openModal(state.modalIndex - 1, state.modalMode);
   });
   document.getElementById("modal-next").addEventListener("click", () => {
-    if (state.modalIndex != null && state.modalIndex < CHAPTER_DATA.monuments.length - 1) openModal(state.modalIndex + 1);
+    if (state.modalIndex != null && state.modalIndex < CHAPTER_DATA.monuments.length - 1) openModal(state.modalIndex + 1, state.modalMode);
   });
 
   document.addEventListener("keydown", e => {
@@ -533,10 +609,10 @@
     if (e.key === "Escape") closeModal();
     else if (e.key === "ArrowLeft") {
       const nextIdx = isRtl ? state.modalIndex + 1 : state.modalIndex - 1;
-      if (nextIdx >= 0 && nextIdx < CHAPTER_DATA.monuments.length) openModal(nextIdx);
+      if (nextIdx >= 0 && nextIdx < CHAPTER_DATA.monuments.length) openModal(nextIdx, state.modalMode);
     } else if (e.key === "ArrowRight") {
       const nextIdx = isRtl ? state.modalIndex - 1 : state.modalIndex + 1;
-      if (nextIdx >= 0 && nextIdx < CHAPTER_DATA.monuments.length) openModal(nextIdx);
+      if (nextIdx >= 0 && nextIdx < CHAPTER_DATA.monuments.length) openModal(nextIdx, state.modalMode);
     }
   });
 

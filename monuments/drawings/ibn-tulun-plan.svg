@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-labelledby="tulun-title tulun-desc">
+  <title id="tulun-title">Floor Plan — Mosque of Ibn Tulun, Cairo</title>
+  <desc id="tulun-desc">Architectural floor plan redrawn from Creswell and Wikimedia geometric dimensions (162 × 162 m outer ziyada, 122 × 142 m inner mosque, 92 × 92 m courtyard, 5-aisle qibla hall, 2-aisle porticoes, 1296 ablution pavilion, and spiral minaret).</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #FAFBFD; }
+      .frame { fill: none; stroke: #DDE1E7; stroke-width: 1; }
+      .poche { fill: #181B20; }
+      .ziyada-fill { fill: #EEF0F4; }
+      .riwaq-fill { fill: #E4E8EF; }
+      .court-fill { fill: #FFFFFF; stroke: #8C95A2; stroke-width: 0.9; }
+      .axis-line { stroke: #B5892A; stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+      .const-circle { stroke: #C8CED8; stroke-width: 0.7; stroke-dasharray: 2.5 2.5; fill: none; }
+      .paving { stroke: #ECEFF3; stroke-width: 0.6; fill: none; }
+      .pier { fill: #181B20; }
+      .accent { fill: #B5892A; }
+      .lbl { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+      .meta-txt { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 8.5px; font-weight: 700; fill: #7C8490; letter-spacing: 0.08em; }
+      .dim-txt { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 8px; font-weight: 600; fill: #636B76; text-anchor: middle; }
+      .note { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 9px; font-weight: 600; fill: #4A515B; }
+      .note-accent { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #B5892A; }
+      .scale-txt { font-family: 'Cairo', 'Inter', Arial, sans-serif; font-size: 8.5px; font-weight: 600; fill: #636B76; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Drafting Sheet -->
+  <rect class="bg" x="0" y="0" width="640" height="480" />
+  <rect class="frame" x="14" y="14" width="612" height="452" />
+
+  <!-- Sheet Header -->
+  <text class="meta-txt" x="28" y="34">[220]  PLAN · MOSQUE OF IBN ṬŪLŪN</text>
+  <text class="meta-txt" x="612" y="34" text-anchor="end">162 × 162 m (ZIYĀDA)</text>
+
+  <!-- Exact scale: 1m = 2.15px; 162m = 348.3px -> centered x=146..494, y=60..408 -->
+  <g id="plan" transform="translate(146,60) scale(2.15)">
+    <!-- Outer Ziyada Court (162 × 162 m) -->
+    <rect class="ziyada-fill" x="0" y="0" width="162" height="162" />
+
+    <!-- Subtle Geometric Proportion Circle (after Wikimedia construction scheme) -->
+    <circle class="const-circle" cx="81" cy="81" r="61" />
+    <circle class="const-circle" cx="81" cy="81" r="46" />
+
+    <!-- Inner Mosque Footprint (122 × 142 m: x=20..142, y=0..142) -->
+    <rect class="riwaq-fill" x="20" y="0" width="122" height="142" />
+
+    <!-- Open Central Courtyard (92 × 92 m: x=35..127, y=35..127) -->
+    <rect class="court-fill" x="35" y="35" width="92" height="92" stroke-width="0.45" />
+
+    <!-- Subtle Courtyard Paving -->
+    <line class="paving" x1="35" y1="81" x2="127" y2="81" stroke-width="0.3" />
+    <line class="paving" x1="81" y1="35" x2="81" y2="127" stroke-width="0.3" />
+
+    <!-- Main Qibla Axis -->
+    <line class="axis-line" x1="81" y1="-6" x2="81" y2="167" stroke-width="0.45" />
+
+    <!-- Outer Ziyada Enclosure Walls (3 sides + flush qibla side) -->
+    <path class="poche" d="
+      M 0,0 L 162,0 L 162,162 L 0,162 Z
+      M 2.6,2.6 L 2.6,159.4 L 159.4,159.4 L 159.4,2.6 Z" fill-rule="evenodd" />
+
+    <!-- Inner Mosque Perimeter Walls (20..142, 0..142) with gate openings -->
+    <path class="poche" d="
+      M 20,0 L 142,0 L 142,142 L 20,142 Z
+      M 22.8,2.8 L 22.8,139.2 L 139.2,139.2 L 139.2,2.8 Z" fill-rule="evenodd" />
+
+    <!-- Main Mihrab Niche on Qibla (SE, top) Wall -->
+    <path class="accent" d="M 78.2,2.8 A 2.8,2.8 0 0 1 83.8,2.8 Z" />
+    <rect x="78.8" y="-1.8" width="4.4" height="2" class="accent" />
+
+    <!-- Brick Piers — Qibla Prayer Hall (5 aisles, 4 rows: y=8, 15, 22, 29, plus courtyard edge y=35) -->
+    <g class="pier">
+      <!-- Vertical pier spacing: 17 bays across 116m (x=29..133 step ~6.5) -->
+      <!-- Row y=8 -->
+      <rect x="28" y="7.5" width="2.2" height="2.4" /><rect x="35" y="7.5" width="2.2" height="2.4" />
+      <rect x="42" y="7.5" width="2.2" height="2.4" /><rect x="49" y="7.5" width="2.2" height="2.4" />
+      <rect x="56" y="7.5" width="2.2" height="2.4" /><rect x="63" y="7.5" width="2.2" height="2.4" />
+      <rect x="70" y="7.5" width="2.2" height="2.4" /><rect x="77" y="7.5" width="2.2" height="2.4" />
+      <rect x="84" y="7.5" width="2.2" height="2.4" /><rect x="91" y="7.5" width="2.2" height="2.4" />
+      <rect x="98" y="7.5" width="2.2" height="2.4" /><rect x="105" y="7.5" width="2.2" height="2.4" />
+      <rect x="112" y="7.5" width="2.2" height="2.4" /><rect x="119" y="7.5" width="2.2" height="2.4" />
+      <rect x="126" y="7.5" width="2.2" height="2.4" /><rect x="133" y="7.5" width="2.2" height="2.4" />
+      <!-- Row y=14.5 -->
+      <rect x="28" y="14" width="2.2" height="2.4" /><rect x="35" y="14" width="2.2" height="2.4" />
+      <rect x="42" y="14" width="2.2" height="2.4" /><rect x="49" y="14" width="2.2" height="2.4" />
+      <rect x="56" y="14" width="2.2" height="2.4" /><rect x="63" y="14" width="2.2" height="2.4" />
+      <rect x="70" y="14" width="2.2" height="2.4" /><rect x="77" y="14" width="2.2" height="2.4" />
+      <rect x="84" y="14" width="2.2" height="2.4" /><rect x="91" y="14" width="2.2" height="2.4" />
+      <rect x="98" y="14" width="2.2" height="2.4" /><rect x="105" y="14" width="2.2" height="2.4" />
+      <rect x="112" y="14" width="2.2" height="2.4" /><rect x="119" y="14" width="2.2" height="2.4" />
+      <rect x="126" y="14" width="2.2" height="2.4" /><rect x="133" y="14" width="2.2" height="2.4" />
+      <!-- Row y=21 -->
+      <rect x="28" y="20.5" width="2.2" height="2.4" /><rect x="35" y="20.5" width="2.2" height="2.4" />
+      <rect x="42" y="20.5" width="2.2" height="2.4" /><rect x="49" y="20.5" width="2.2" height="2.4" />
+      <rect x="56" y="20.5" width="2.2" height="2.4" /><rect x="63" y="20.5" width="2.2" height="2.4" />
+      <rect x="70" y="20.5" width="2.2" height="2.4" /><rect x="77" y="20.5" width="2.2" height="2.4" />
+      <rect x="84" y="20.5" width="2.2" height="2.4" /><rect x="91" y="20.5" width="2.2" height="2.4" />
+      <rect x="98" y="20.5" width="2.2" height="2.4" /><rect x="105" y="20.5" width="2.2" height="2.4" />
+      <rect x="112" y="20.5" width="2.2" height="2.4" /><rect x="119" y="20.5" width="2.2" height="2.4" />
+      <rect x="126" y="20.5" width="2.2" height="2.4" /><rect x="133" y="20.5" width="2.2" height="2.4" />
+      <!-- Row y=27.5 -->
+      <rect x="28" y="27" width="2.2" height="2.4" /><rect x="35" y="27" width="2.2" height="2.4" />
+      <rect x="42" y="27" width="2.2" height="2.4" /><rect x="49" y="27" width="2.2" height="2.4" />
+      <rect x="56" y="27" width="2.2" height="2.4" /><rect x="63" y="27" width="2.2" height="2.4" />
+      <rect x="70" y="27" width="2.2" height="2.4" /><rect x="77" y="27" width="2.2" height="2.4" />
+      <rect x="84" y="27" width="2.2" height="2.4" /><rect x="91" y="27" width="2.2" height="2.4" />
+      <rect x="98" y="27" width="2.2" height="2.4" /><rect x="105" y="27" width="2.2" height="2.4" />
+      <rect x="112" y="27" width="2.2" height="2.4" /><rect x="119" y="27" width="2.2" height="2.4" />
+      <rect x="126" y="27" width="2.2" height="2.4" /><rect x="133" y="27" width="2.2" height="2.4" />
+      <!-- Courtyard Sanctuary Edge (y=34) -->
+      <rect x="34" y="33.8" width="2.4" height="2.4" /><rect x="42" y="33.8" width="2.2" height="2.4" />
+      <rect x="49" y="33.8" width="2.2" height="2.4" /><rect x="56" y="33.8" width="2.2" height="2.4" />
+      <rect x="63" y="33.8" width="2.2" height="2.4" /><rect x="70" y="33.8" width="2.2" height="2.4" />
+      <rect x="77" y="33.8" width="2.2" height="2.4" /><rect x="84" y="33.8" width="2.2" height="2.4" />
+      <rect x="91" y="33.8" width="2.2" height="2.4" /><rect x="98" y="33.8" width="2.2" height="2.4" />
+      <rect x="105" y="33.8" width="2.2" height="2.4" /><rect x="112" y="33.8" width="2.2" height="2.4" />
+      <rect x="119" y="33.8" width="2.2" height="2.4" /><rect x="125.8" y="33.8" width="2.4" height="2.4" />
+
+      <!-- Lateral Porticoes (2 aisles: inner edge x=34/126 + mid row x=28/133) -->
+      <rect x="28" y="42" width="2.2" height="2.2" /><rect x="34" y="42" width="2.2" height="2.2" />
+      <rect x="126" y="42" width="2.2" height="2.2" /><rect x="132" y="42" width="2.2" height="2.2" />
+      <rect x="28" y="50" width="2.2" height="2.2" /><rect x="34" y="50" width="2.2" height="2.2" />
+      <rect x="126" y="50" width="2.2" height="2.2" /><rect x="132" y="50" width="2.2" height="2.2" />
+      <rect x="28" y="58" width="2.2" height="2.2" /><rect x="34" y="58" width="2.2" height="2.2" />
+      <rect x="126" y="58" width="2.2" height="2.2" /><rect x="132" y="58" width="2.2" height="2.2" />
+      <rect x="28" y="66" width="2.2" height="2.2" /><rect x="34" y="66" width="2.2" height="2.2" />
+      <rect x="126" y="66" width="2.2" height="2.2" /><rect x="132" y="66" width="2.2" height="2.2" />
+      <rect x="28" y="74" width="2.2" height="2.2" /><rect x="34" y="74" width="2.2" height="2.2" />
+      <rect x="126" y="74" width="2.2" height="2.2" /><rect x="132" y="74" width="2.2" height="2.2" />
+      <rect x="28" y="82" width="2.2" height="2.2" /><rect x="34" y="82" width="2.2" height="2.2" />
+      <rect x="126" y="82" width="2.2" height="2.2" /><rect x="132" y="82" width="2.2" height="2.2" />
+      <rect x="28" y="90" width="2.2" height="2.2" /><rect x="34" y="90" width="2.2" height="2.2" />
+      <rect x="126" y="90" width="2.2" height="2.2" /><rect x="132" y="90" width="2.2" height="2.2" />
+      <rect x="28" y="98" width="2.2" height="2.2" /><rect x="34" y="98" width="2.2" height="2.2" />
+      <rect x="126" y="98" width="2.2" height="2.2" /><rect x="132" y="98" width="2.2" height="2.2" />
+      <rect x="28" y="106" width="2.2" height="2.2" /><rect x="34" y="106" width="2.2" height="2.2" />
+      <rect x="126" y="106" width="2.2" height="2.2" /><rect x="132" y="106" width="2.2" height="2.2" />
+      <rect x="28" y="114" width="2.2" height="2.2" /><rect x="34" y="114" width="2.2" height="2.2" />
+      <rect x="126" y="114" width="2.2" height="2.2" /><rect x="132" y="114" width="2.2" height="2.2" />
+      <rect x="28" y="122" width="2.2" height="2.2" /><rect x="34" y="122" width="2.2" height="2.2" />
+      <rect x="126" y="122" width="2.2" height="2.2" /><rect x="132" y="122" width="2.2" height="2.2" />
+
+      <!-- Rear (NW) Portico (2 aisles: y=126 edge + y=132.5 mid row) -->
+      <rect x="28" y="132.5" width="2.2" height="2.2" /><rect x="35" y="132.5" width="2.2" height="2.2" />
+      <rect x="42" y="132.5" width="2.2" height="2.2" /><rect x="49" y="132.5" width="2.2" height="2.2" />
+      <rect x="56" y="132.5" width="2.2" height="2.2" /><rect x="63" y="132.5" width="2.2" height="2.2" />
+      <rect x="70" y="132.5" width="2.2" height="2.2" /><rect x="77" y="132.5" width="2.2" height="2.2" />
+      <rect x="84" y="132.5" width="2.2" height="2.2" /><rect x="91" y="132.5" width="2.2" height="2.2" />
+      <rect x="98" y="132.5" width="2.2" height="2.2" /><rect x="105" y="132.5" width="2.2" height="2.2" />
+      <rect x="112" y="132.5" width="2.2" height="2.2" /><rect x="119" y="132.5" width="2.2" height="2.2" />
+      <rect x="126" y="132.5" width="2.2" height="2.2" /><rect x="133" y="132.5" width="2.2" height="2.2" />
+
+      <rect x="42" y="126" width="2.2" height="2.2" /><rect x="49" y="126" width="2.2" height="2.2" />
+      <rect x="56" y="126" width="2.2" height="2.2" /><rect x="63" y="126" width="2.2" height="2.2" />
+      <rect x="70" y="126" width="2.2" height="2.2" /><rect x="77" y="126" width="2.2" height="2.2" />
+      <rect x="84" y="126" width="2.2" height="2.2" /><rect x="91" y="126" width="2.2" height="2.2" />
+      <rect x="98" y="126" width="2.2" height="2.2" /><rect x="105" y="126" width="2.2" height="2.2" />
+      <rect x="112" y="126" width="2.2" height="2.2" /><rect x="119" y="126" width="2.2" height="2.2" />
+    </g>
+
+    <!-- Central Domed Ablution Pavilion (Fawwara, 1296): 12 × 12 m -->
+    <rect x="74" y="74" width="14" height="14" fill="#FAFBFD" stroke="#181B20" stroke-width="0.9" />
+    <circle cx="81" cy="81" r="5.2" fill="#E6EEF5" stroke="#245A85" stroke-width="0.7" />
+    <circle cx="81" cy="81" r="1.4" class="accent" />
+
+    <!-- Iconic Spiral Minaret in NW Ziyada + Bridge (1296 stone rebuilding) -->
+    <!-- Bridge connecting mosque roof (y=142) to minaret base -->
+    <rect x="78.8" y="141.5" width="4.4" height="4.5" fill="#181B20" />
+    <!-- Square lower base -->
+    <rect x="73.5" y="145.5" width="15" height="12.5" fill="#FFFFFF" stroke="#181B20" stroke-width="1" />
+    <!-- Exterior spiral staircase arc -->
+    <circle cx="81" cy="151.7" r="4.4" fill="none" stroke="#181B20" stroke-width="0.8" />
+    <circle cx="81" cy="151.7" r="2.2" class="accent" />
+  </g>
+
+  <!-- Dimension Lines (Right Side) -->
+  <g stroke="#9AA3B0" stroke-width="0.8">
+    <line x1="510" y1="60" x2="510" y2="408" />
+    <line x1="505" y1="60" x2="515" y2="60" />
+    <line x1="505" y1="408" x2="515" y2="408" />
+  </g>
+  <text class="dim-txt" x="526" y="236" transform="rotate(90 526 236)">162 m (Ziyāda)</text>
+
+  <!-- Callout Badges (Language-Neutral 1–6) -->
+  <!-- 1: 5-Aisle Qibla Hall & Mihrab -->
+  <g transform="translate(320,89)">
+    <circle r="8.5" class="accent" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">1</text>
+  </g>
+  <!-- 2: Central Courtyard (Sahn) -->
+  <g transform="translate(262,188)">
+    <circle r="8.5" fill="#181B20" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">2</text>
+  </g>
+  <!-- 3: 1296 Ablution Pavilion -->
+  <g transform="translate(320,234)">
+    <circle r="8.5" class="accent" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">3</text>
+  </g>
+  <!-- 4: Outer Ziyada Enclosure -->
+  <g transform="translate(168,234)">
+    <circle r="8.5" fill="#181B20" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">4</text>
+  </g>
+  <!-- 5: Lateral 2-Aisle Porticoes -->
+  <g transform="translate(432,234)">
+    <circle r="8.5" fill="#181B20" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">5</text>
+  </g>
+  <!-- 6: Spiral Minaret & Bridge -->
+  <g transform="translate(356,386)">
+    <circle r="8.5" class="accent" stroke="#FFFFFF" stroke-width="1.5" />
+    <text class="lbl" y="0.5">6</text>
+  </g>
+
+  <!-- Orientation Compass (Left margin) -->
+  <g transform="translate(76,120)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#DDE1E7" stroke-width="1" />
+    <line x1="0" y1="16" x2="0" y2="-16" stroke="#B5892A" stroke-width="1.4" />
+    <polygon points="0,-19 -3.5,-11 3.5,-11" fill="#B5892A" />
+    <line x1="-16" y1="0" x2="16" y2="0" stroke="#4A515B" stroke-width="1.1" />
+    <text class="note-accent" x="0" y="-28" text-anchor="middle">QIBLA (SE)</text>
+    <text class="note" x="-29" y="3" text-anchor="end">NE</text>
+    <text class="note" x="28" y="3" text-anchor="start">SW</text>
+    <text class="note" x="0" y="35" text-anchor="middle">NW</text>
+  </g>
+
+  <!-- Metric Scale Bar (bottom-left: 1m = 2.15px => 50m = 107.5px) -->
+  <g transform="translate(32,440)">
+    <rect x="0" y="0" width="53.75" height="4" fill="#181B20" />
+    <rect x="53.75" y="0" width="53.75" height="4" fill="#FFFFFF" stroke="#181B20" stroke-width="0.9" />
+    <line x1="0" y1="-2" x2="0" y2="6" stroke="#181B20" stroke-width="0.9" />
+    <line x1="53.75" y1="-2" x2="53.75" y2="6" stroke="#181B20" stroke-width="0.9" />
+    <line x1="107.5" y1="-2" x2="107.5" y2="6" stroke="#181B20" stroke-width="0.9" />
+    <text class="scale-txt" x="0" y="15">0</text>
+    <text class="scale-txt" x="53.75" y="15">25</text>
+    <text class="scale-txt" x="107.5" y="15">50 m</text>
+  </g>
+
+  <!-- Redraw Credit -->
+  <text class="scale-txt" x="608" y="454" style="text-anchor:end;">After Wikimedia / Creswell scheme</text>
+</svg>
