@@ -343,6 +343,14 @@
     return [];
   }
 
+  function galleryCols(n) {
+    if (n <= 1) return 1;
+    if (n === 2) return 2;
+    if (n === 3 || n === 6) return 3;
+    if (n === 5) return 5;
+    return 4;
+  }
+
   function renderMonuments(list) {
     const container = document.getElementById("monument-list");
     const ui = t();
@@ -356,7 +364,7 @@
 
       const galleryHtml = photos.length ? `
           <div class="monument-gallery">
-            <div class="gallery-grid cols-${Math.min(photos.length, 4)}">
+            <div class="gallery-grid cols-${galleryCols(photos.length)}">
               ${photos.map((p, pIdx) => `
                 <button type="button" class="gallery-tile" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="photo" data-lb-index="${pIdx}" aria-label="${escapeHtml(ui.enlargePhotoAria)} — ${escapeHtml(loc(p.caption) || d.title)}">
                   <img src="${p.src}" alt="${escapeHtml(loc(p.caption) || d.title)}" loading="lazy" referrerpolicy="no-referrer" />
@@ -598,10 +606,10 @@
     if (e.target.id === "lightbox-backdrop" || e.target.id === "lightbox-stage") closeLightbox();
   });
   document.getElementById("lightbox-prev").addEventListener("click", () => {
-    stepLightbox(state.lang === "ar" ? 1 : -1);
+    stepLightbox(-1);
   });
   document.getElementById("lightbox-next").addEventListener("click", () => {
-    stepLightbox(state.lang === "ar" ? -1 : 1);
+    stepLightbox(1);
   });
 
   document.addEventListener("keydown", e => {
