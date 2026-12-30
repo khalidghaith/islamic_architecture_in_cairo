@@ -76,6 +76,11 @@
       easternParkTip: "Surviving Eastern Ayyubid Wall — Al-Azhar Park (1176–93)",
       citadelTip: "Citadel of Ṣalāḥ al-Dīn — Surveyed wall perimeter (1176–84)",
       zoomHint: "Zoom in for Survey Index [ # ] plates",
+      touchPanEnable: "Move Map",
+      touchPanEnableTitle: "Enable one-finger map panning (single-finger swipe currently scrolls the page)",
+      touchPanLock: "Scroll Page",
+      touchPanLockTitle: "Return to page-scroll mode (two fingers still pan and zoom the map)",
+      touchGestureHint: "Use two fingers to move the map, or tap “Move Map”",
       footerHtml:
         '<strong>Cartographic Structure:</strong> Informed by Ayad, Yasser M. <em>Islamic Cairo in Maps: Finding the Monuments</em>. Cairo: The American University in Cairo Press, 2023 (ISBN 978-1-64903-111-2). ' +
         '<strong>Architectural Content:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em> (1989). Survey numbers in <code>[ ]</code> refer to the Index of Islamic Monuments in Cairo.<br />' +
@@ -150,6 +155,11 @@
       easternParkTip: "السور الأيوبي الشرقي الباقي — حديقة الأزهر (1176–93)",
       citadelTip: "قلعة صلاح الدين الأيوبي — محيط الأسوار المساحي (1176–84)",
       zoomHint: "قرّب الخريطة لعرض أرقام المسح [ # ]",
+      touchPanEnable: "تحريك الخريطة",
+      touchPanEnableTitle: "تفعيل تحريك الخريطة بإصبع واحد (التمرير بإصبع واحد يحرّك الصفحة حاليًا)",
+      touchPanLock: "تمرير الصفحة",
+      touchPanLockTitle: "العودة لوضع تمرير الصفحة (يمكن دائمًا استخدام إصبعين للتحريك والتكبير)",
+      touchGestureHint: "استخدم إصبعين لتحريك الخريطة، أو اضغط «تحريك الخريطة»",
       footerHtml:
         '<strong>البنية الجغرافية:</strong> مستلهمة من كتاب عياد، ياسر م. <em>القاهرة الإسلامية في خرائط: العثور على الآثار</em> (<em>Islamic Cairo in Maps: Finding the Monuments</em>). القاهرة: دار نشر الجامعة الأمريكية، 2023 (ISBN 978-1-64903-111-2). ' +
         '<strong>المحتوى المعماري:</strong> بهرنس-أبو سيف، دوريس. <em>العمارة الإسلامية في القاهرة: مقدمة</em> (1989). الأرقام داخل <code>[ ]</code> تشير إلى فهرس الآثار الإسلامية بالقاهرة.<br />' +
@@ -165,7 +175,9 @@
     chev: '<svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
     walk: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="4 17 9 11 14 14 20 7"></polyline><circle cx="4" cy="17" r="1.5" fill="currentColor"></circle><circle cx="20" cy="7" r="1.5" fill="currentColor"></circle></svg>',
     walkLead: '<svg class="arch-dd-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="4 17 9 11 14 14 20 7"></polyline><circle cx="4" cy="17" r="1.6" fill="currentColor"></circle><circle cx="20" cy="7" r="1.6" fill="currentColor"></circle></svg>',
-    sortLead: '<svg class="arch-dd-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="7" x2="14" y2="7"></line><line x1="5" y1="12" x2="11" y2="12"></line><line x1="5" y1="17" x2="8" y2="17"></line><polyline points="15 14 18 17 21 14"></polyline><line x1="18" y1="7" x2="18" y2="17"></line></svg>'
+    sortLead: '<svg class="arch-dd-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="7" x2="14" y2="7"></line><line x1="5" y1="12" x2="11" y2="12"></line><line x1="5" y1="17" x2="8" y2="17"></line><polyline points="15 14 18 17 21 14"></polyline><line x1="18" y1="7" x2="18" y2="17"></line></svg>',
+    panMove: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line><polyline points="9 7 12 4 15 7"></polyline><polyline points="9 17 12 20 15 17"></polyline><polyline points="7 9 4 12 7 15"></polyline><polyline points="17 9 20 12 17 15"></polyline></svg>',
+    scrollPage: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><polyline points="8 8 12 4 16 8"></polyline><polyline points="8 16 12 20 16 16"></polyline></svg>'
   };
 
   const BASEMAPS = {
@@ -213,6 +225,9 @@
     showWalls: true,
     showPlate: false,
     plateLightboxOpen: false,
+    touchModeActive: false,
+    touchPanUnlocked: false,
+    touchToastTimer: null,
     items: [],
     itemMap: new Map(),
     loaded: false,
@@ -549,6 +564,68 @@
 
     const hintEl = document.getElementById("map-zoom-hint");
     if (hintEl) hintEl.textContent = ui.zoomHint;
+
+    syncTouchControls();
+  }
+
+  function isCoarseTouchDevice() {
+    return typeof window.matchMedia === "function" && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  }
+
+  function hideTouchToast() {
+    if (state.touchToastTimer) {
+      clearTimeout(state.touchToastTimer);
+      state.touchToastTimer = null;
+    }
+    const toast = document.getElementById("map-touch-toast");
+    if (toast) {
+      toast.classList.remove("is-visible");
+      toast.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  function showTouchToast() {
+    const toast = document.getElementById("map-touch-toast");
+    if (!toast) return;
+    toast.textContent = t().touchGestureHint;
+    toast.classList.add("is-visible");
+    toast.setAttribute("aria-hidden", "false");
+    if (state.touchToastTimer) clearTimeout(state.touchToastTimer);
+    state.touchToastTimer = setTimeout(hideTouchToast, 2200);
+  }
+
+  function syncTouchControls() {
+    const ui = t();
+    const locked = state.touchModeActive && !state.touchPanUnlocked;
+    const unlocked = state.touchModeActive && state.touchPanUnlocked;
+
+    const btn = document.getElementById("map-touch-toggle");
+    if (btn) {
+      btn.classList.toggle("hidden", !state.touchModeActive);
+      btn.classList.toggle("active", unlocked);
+      btn.setAttribute("aria-pressed", String(unlocked));
+      btn.title = unlocked ? ui.touchPanLockTitle : ui.touchPanEnableTitle;
+    }
+    const iconEl = document.getElementById("map-touch-toggle-icon");
+    if (iconEl) iconEl.innerHTML = unlocked ? ICONS.scrollPage : ICONS.panMove;
+    const labelEl = document.getElementById("map-touch-toggle-label");
+    if (labelEl) labelEl.textContent = unlocked ? ui.touchPanLock : ui.touchPanEnable;
+
+    const stage = document.querySelector(".map-stage");
+    if (stage) stage.classList.toggle("is-pan-unlocked", unlocked);
+
+    const container = document.getElementById("cairo-leaflet-map");
+    if (container) container.classList.toggle("is-touch-scroll", locked);
+
+    if (state.map && state.map.dragging) {
+      if (locked) state.map.dragging.disable();
+      else state.map.dragging.enable();
+    }
+
+    const toast = document.getElementById("map-touch-toast");
+    if (toast && toast.classList.contains("is-visible")) {
+      toast.textContent = ui.touchGestureHint;
+    }
   }
 
   function renderToolbar() {
@@ -1058,6 +1135,58 @@
     renderOverlays();
     renderWalkRoute();
     renderMarkers();
+
+    if (isCoarseTouchDevice()) state.touchModeActive = true;
+    syncTouchControls();
+
+    container.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") {
+        container.classList.remove("is-touch-scroll");
+        if (state.map && state.map.dragging) state.map.dragging.enable();
+      } else if (e.pointerType === "touch") {
+        state.touchModeActive = true;
+        syncTouchControls();
+      }
+    }, { capture: true, passive: true });
+
+    let singleTouch = null;
+    container.addEventListener("touchstart", (e) => {
+      if (e.touches.length >= 2) {
+        hideTouchToast();
+        singleTouch = null;
+        return;
+      }
+      if (e.touches.length === 1 && state.touchModeActive && !state.touchPanUnlocked) {
+        const pt = e.touches[0];
+        singleTouch = { x: pt.clientX, y: pt.clientY, scrollY: window.scrollY, shown: false };
+      } else {
+        singleTouch = null;
+      }
+    }, { passive: true });
+
+    container.addEventListener("touchmove", (e) => {
+      if (e.touches.length >= 2) {
+        hideTouchToast();
+        singleTouch = null;
+        return;
+      }
+      if (!singleTouch || singleTouch.shown || !state.touchModeActive || state.touchPanUnlocked) return;
+      const pt = e.touches[0];
+      const dx = Math.abs(pt.clientX - singleTouch.x);
+      const dy = Math.abs(pt.clientY - singleTouch.y);
+      const scrolled = Math.abs(window.scrollY - singleTouch.scrollY) >= 3;
+      if ((dx > 16 && dx > dy * 1.15) || (dy > 28 && !scrolled)) {
+        singleTouch.shown = true;
+        showTouchToast();
+      }
+    }, { passive: true });
+
+    const clearSingleTouch = () => {
+      singleTouch = null;
+    };
+    container.addEventListener("touchend", clearSingleTouch, { passive: true });
+    container.addEventListener("touchcancel", clearSingleTouch, { passive: true });
+
     return map;
   }
 
@@ -1607,6 +1736,20 @@
       } else {
         state.map.flyTo([it.lat, it.lng], targetZoom, { duration: 0.6 });
       }
+      if (typeof window.matchMedia === "function" && window.matchMedia("(max-width: 960px)").matches) {
+        const ws = document.querySelector(".map-workspace");
+        const hdr = document.querySelector(".sticky-header");
+        if (ws) {
+          const rect = ws.getBoundingClientRect();
+          const hdrH = hdr ? hdr.getBoundingClientRect().height : 0;
+          if (rect.top < hdrH) {
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + rect.top - hdrH - 8),
+              behavior: prefersReducedMotion() ? "auto" : "smooth"
+            });
+          }
+        }
+      }
     }
   }
 
@@ -1735,6 +1878,22 @@
         fitCurrentView();
       });
     }
+
+    const touchToggleBtn = document.getElementById("map-touch-toggle");
+    if (touchToggleBtn) {
+      touchToggleBtn.addEventListener("click", () => {
+        state.touchPanUnlocked = !state.touchPanUnlocked;
+        if (state.touchPanUnlocked) hideTouchToast();
+        syncTouchControls();
+      });
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      if (!state.touchModeActive || !state.touchPanUnlocked) return;
+      if (e.target && typeof e.target.closest === "function" && e.target.closest(".map-stage")) return;
+      state.touchPanUnlocked = false;
+      syncTouchControls();
+    }, { passive: true });
 
     renderSectionStrip();
     renderStaticCopy();

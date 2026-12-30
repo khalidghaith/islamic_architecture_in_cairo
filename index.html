@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./styles.css?v=27" />
+  <link rel="stylesheet" href="./styles.css?v=28" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -195,7 +195,15 @@
         <div class="map-stage">
           <div id="cairo-leaflet-map" class="cairo-leaflet-map basemap-survey" dir="ltr" aria-label="Interactive map of Islamic Cairo monuments"></div>
 
-          <div id="map-zoom-hint" class="map-zoom-hint">Zoom in for Survey Index [ # ] plates</div>
+          <div class="map-top-overlay">
+            <button type="button" id="map-touch-toggle" class="map-ctrl-btn map-touch-toggle hidden" aria-pressed="false">
+              <span id="map-touch-toggle-icon" class="map-touch-toggle-icon" aria-hidden="true"></span>
+              <span id="map-touch-toggle-label">Move Map</span>
+            </button>
+            <div id="map-zoom-hint" class="map-zoom-hint">Zoom in for Survey Index [ # ] plates</div>
+          </div>
+
+          <div id="map-touch-toast" class="map-touch-toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
           <div id="map-plate-bar" class="map-plate-bar hidden" role="region" aria-label="14th century Cairo vector layer legend">
             <span id="map-plate-label" class="map-plate-label">Behrens-Abouseif (1989), Fig. 1</span>
@@ -386,7 +394,7 @@
   <script src="./monuments/monument-page.js?v=22"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="./map/map-data.js?v=5"></script>
-  <script src="./map/map-view.js?v=9"></script>
+  <script src="./map/map-view.js?v=10"></script>
   <script src="./qr.js?v=1"></script>
   <script>
     const PLATES = {
