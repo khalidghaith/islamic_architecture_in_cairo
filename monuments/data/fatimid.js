@@ -394,7 +394,7 @@ window.MONUMENT_CHAPTERS["fatimid"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/al-hakim-reconstruction.svg?v=1",
+        "src": "./monuments/drawings/al-hakim-reconstruction.svg?v=2",
         "type": {
           "en": "Axonometric Reconstruction (Vector Trace)",
           "ar": "إعادة بناء منظورية (تتبّع متجه)"

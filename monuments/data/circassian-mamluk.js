@@ -815,7 +815,7 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/inal-plan.svg?v=1",
+        "src": "./monuments/drawings/inal-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
@@ -1650,7 +1650,7 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/qijmas-plan.svg?v=1",
+        "src": "./monuments/drawings/qijmas-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
@@ -2094,7 +2094,7 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/qurqumas-plan.svg?v=1",
+        "src": "./monuments/drawings/qurqumas-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
@@ -2277,7 +2277,7 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/khayrbak-plan.svg?v=1",
+        "src": "./monuments/drawings/khayrbak-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"

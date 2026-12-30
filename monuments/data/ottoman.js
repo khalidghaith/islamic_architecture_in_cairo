@@ -471,7 +471,7 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/sinan-pasha-plan.svg?v=1",
+        "src": "./monuments/drawings/sinan-pasha-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
@@ -605,7 +605,7 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/malika-safiyya-plan.svg?v=1",
+        "src": "./monuments/drawings/malika-safiyya-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"

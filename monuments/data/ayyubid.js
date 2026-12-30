@@ -417,8 +417,8 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
         {
           "src": "https://upload.wikimedia.org/wikipedia/commons/6/66/Madrasa_of_al-Salih_Ayyub_%28R_Prazeres_2019%29_DSCF4361.jpg",
           "caption": {
-            "en": "Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Exterior & façade",
-            "ar": "مدرسة السلطان الصالح نجم الدين أيوب — الواجهة الخارجية"
+            "en": "Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Mabkhara minaret, panelled street façade & portal",
+            "ar": "مدرسة السلطان الصالح نجم الدين أيوب — مئذنة المبخرة والواجهة المقسّمة والمدخل"
           },
           "credit": {
             "en": "Wikimedia Commons (Madrasa of al-Salih Ayyub (R Prazeres 2019) DSCF4361)",
@@ -427,68 +427,68 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Madrasa_of_al-Salih_Ayyub_(R_Prazeres_2019)_DSCF4361.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/%D9%82%D8%A8%D8%A9_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD_%D9%86%D8%AC%D9%85_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A3%D9%8A%D9%88%D8%A8.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/40/Historisches_Kairo_2016-03-28zb.jpg",
           "caption": {
-            "en": "Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Dome & vaulting",
-            "ar": "مدرسة السلطان الصالح نجم الدين أيوب — القبة والتغطية"
+            "en": "Madrasa of Sultan al-Ṣāliḥ — Fluted keel-arched entrance niche with naskhi foundation inscription & stalactite frame",
+            "ar": "مدرسة السلطان الصالح — دخلَة المدخل ذات العقد المنكسر المضلّع ونقش التأسيس النسخي وإطار المقرنصات"
           },
           "credit": {
-            "en": "Wikimedia Commons (قبة السلطان الصالح نجم الدين أيوب)",
-            "ar": "ويكيميديا كومنز (قبة السلطان الصالح نجم الدين أيوب)"
+            "en": "Wikimedia Commons (Historisches Kairo 2016-03-28zb)",
+            "ar": "ويكيميديا كومنز (Historisches Kairo 2016-03-28zb)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:قبة_السلطان_الصالح_نجم_الدين_أيوب.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Historisches_Kairo_2016-03-28zb.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sabil_of_Khusro_Pasha_001.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Historisches_Kairo_2016-03-28za.jpg",
           "caption": {
-            "en": "Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Mausoleum & cenotaph",
-            "ar": "مدرسة السلطان الصالح نجم الدين أيوب — الضريح والتركيبة"
+            "en": "Madrasa of Sultan al-Ṣāliḥ — Flanking carved stone niche with fluted hood & stalactite cresting",
+            "ar": "مدرسة السلطان الصالح — حنية جانبية محفورة بالحجر ذات طاقية مضلّعة ومقرنصات"
           },
           "credit": {
-            "en": "Wikimedia Commons (Sabil of Khusro Pasha 001)",
-            "ar": "ويكيميديا كومنز (Sabil of Khusro Pasha 001)"
+            "en": "Wikimedia Commons (Historisches Kairo 2016-03-28za)",
+            "ar": "ويكيميديا كومنز (Historisches Kairo 2016-03-28za)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Sabil_of_Khusro_Pasha_001.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Historisches_Kairo_2016-03-28za.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/Nameplates_in_Islamic_Cairo_11.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/5/52/Historisches_Kairo_2016-03-28zd.jpg",
           "caption": {
-            "en": "Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Architectural detail",
-            "ar": "مدرسة السلطان الصالح نجم الدين أيوب — تفصيل معماري وزخرفي"
+            "en": "Madrasa of Sultan al-Ṣāliḥ — Carved limestone window lintel & relieving arch on the street façade",
+            "ar": "مدرسة السلطان الصالح — عتب نافذة حجري منحوت وعقد تخفيف على الواجهة"
           },
           "credit": {
-            "en": "Wikimedia Commons (Nameplates in Islamic Cairo 11)",
-            "ar": "ويكيميديا كومنز (Nameplates in Islamic Cairo 11)"
+            "en": "Wikimedia Commons (Historisches Kairo 2016-03-28zd)",
+            "ar": "ويكيميديا كومنز (Historisches Kairo 2016-03-28zd)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Nameplates_in_Islamic_Cairo_11.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Historisches_Kairo_2016-03-28zd.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Cairo%2C_madrasa_al-zazer_01.JPG",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Historisches_Kairo_2019-11-02c.jpg",
           "caption": {
-            "en": "Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Architectural view",
-            "ar": "مدرسة السلطان الصالح نجم الدين أيوب — لقطة معمارية"
+            "en": "Madrasa of Sultan al-Ṣāliḥ — Public passage (Ḥārat al-Ṣāliḥiyya) passing beneath the mabkhara minaret",
+            "ar": "مدرسة السلطان الصالح — الممر العام (حارة الصالحية) المار أسفل مئذنة المبخرة"
           },
           "credit": {
-            "en": "Wikimedia Commons (Cairo, madrasa al-zazer 01)",
-            "ar": "ويكيميديا كومنز (Cairo, madrasa al-zazer 01)"
+            "en": "Wikimedia Commons (Historisches Kairo 2019-11-02c)",
+            "ar": "ويكيميديا كومنز (Historisches Kairo 2019-11-02c)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_madrasa_al-zazer_01.JPG"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Historisches_Kairo_2019-11-02c.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/7/73/Historisches_Kairo_2016-03-28zc.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Cairo%2C_madrasa_al-zazer_02.JPG",
           "caption": {
-            "en": "Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Architectural view",
-            "ar": "مدرسة السلطان الصالح نجم الدين أيوب — لقطة معمارية"
+            "en": "Bayn al-Qaṣrayn street context — al-Ṣāliḥ’s mausoleum and madrasa façade (left) with the Ottoman Sabīl-Kuttāb of Khusraw Pasha (1535, [52]) later built directly onto the southern madrasa frontage (right)",
+            "ar": "السياق العمراني بشارع بين القصرين — قبة وواجهة مدرسة الصالح (يساراً) وقد أُقيم أمام جناحها الجنوبي لاحقاً سبيل وكتّاب خسرو باشا العثماني (1535، أثر [52]) (يميناً)"
           },
           "credit": {
-            "en": "Wikimedia Commons (Historisches Kairo 2016-03-28zc)",
-            "ar": "ويكيميديا كومنز (Historisches Kairo 2016-03-28zc)"
+            "en": "Wikimedia Commons (Cairo, madrasa al-zazer 02)",
+            "ar": "ويكيميديا كومنز (Cairo, madrasa al-zazer 02)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Historisches_Kairo_2016-03-28zc.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_madrasa_al-zazer_02.JPG"
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/salih-madrasa-plan.svg?v=1",
+        "src": "./monuments/drawings/salih-madrasa-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
@@ -554,7 +554,7 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
           },
           {
             "title": "Panelled Street Façade",
-            "text": "Recessed vertical blind arches filled with keel-arched panels and carved calligraphic bands give the long street wall rhythmic vertical articulation—inherited directly by Qalāwūn and al-Nāṣir Muḥammad."
+            "text": "Recessed vertical blind arches filled with keel-arched panels and carved calligraphic bands give the long street wall rhythmic vertical articulation—inherited directly by Qalāwūn and al-Nāṣir Muḥammad. Today much of the lower façade is concealed behind later shops and the Ottoman Sabīl-Kuttāb of Khusraw Pasha (1535, [52]), built directly against the madrasa frontage just south of al-Ṣāliḥ’s mausoleum (cf. Behrens-Abouseif, pp. 31, 89)."
           }
         ]
       },
@@ -581,7 +581,7 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
           },
           {
             "title": "الواجهة المقسّمة رأسيًا",
-            "text": "أضفت الدخلات الرأسية المعقودة والأشرطة الكتابية المحفورة إيقاعًا معماريًا واضحًا تبنّته لاحقًا مجمّعات قلاوون والناصر محمد."
+            "text": "أضفت الدخلات الرأسية المعقودة والأشرطة الكتابية المحفورة إيقاعًا معماريًا واضحًا تبنّته لاحقًا مجمّعات قلاوون والناصر محمد. واليوم تحجب الدكاكين اللاحقة وسبيل وكتّاب خسرو باشا العثماني (1535، أثر [52]) — الذي أُقيم ملاصقًا مباشرةً لواجهة المدرسة جنوب قبة الصالح — جزءًا كبيرًا من أسفل الواجهة الأصلية (انظر بيرنس أبو سيف، ص 31 و89)."
           }
         ]
       }
@@ -600,8 +600,8 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
         {
           "src": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Muizz_street%2C_photo_by_Hatem_Moushir_11.jpg",
           "caption": {
-            "en": "Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Exterior & façade",
-            "ar": "قبة وضريح السلطان الصالح نجم الدين أيوب — الواجهة الخارجية"
+            "en": "Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Smooth pointed dome & panelled keel-arched façade",
+            "ar": "قبة وضريح السلطان الصالح نجم الدين أيوب — القبة المدببة الملساء والواجهة ذات العقود المنكسرة"
           },
           "credit": {
             "en": "Wikimedia Commons (Muizz street, photo by Hatem Moushir 11)",
@@ -610,22 +610,34 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Muizz_street,_photo_by_Hatem_Moushir_11.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/%D9%82%D8%A8%D8%A9_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD_%D9%86%D8%AC%D9%85_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A3%D9%8A%D9%88%D8%A8.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Mausoleum_of_as-Salih_Nagm_ad-Din_Ayyub_01.jpg",
           "caption": {
-            "en": "Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Dome & vaulting",
-            "ar": "قبة وضريح السلطان الصالح نجم الدين أيوب — القبة والتغطية"
+            "en": "Mausoleum of Sultan al-Ṣāliḥ — Street elevation on Bayn al-Qaṣrayn & entrance passage",
+            "ar": "قبة وضريح السلطان الصالح — الواجهة المطلة على بين القصرين ومدخل الممر"
           },
           "credit": {
-            "en": "Wikimedia Commons (قبة السلطان الصالح نجم الدين أيوب)",
-            "ar": "ويكيميديا كومنز (قبة السلطان الصالح نجم الدين أيوب)"
+            "en": "Wikimedia Commons (Mausoleum of as-Salih Nagm ad-Din Ayyub 01)",
+            "ar": "ويكيميديا كومنز (Mausoleum of as-Salih Nagm ad-Din Ayyub 01)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:قبة_السلطان_الصالح_نجم_الدين_أيوب.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_as-Salih_Nagm_ad-Din_Ayyub_01.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Ironwork_featuring_an_Islamic_pattern_-_Mausoleum_of_As-Saleh_Nagin_Ad-din_Ayyub_%2814793455534%29.jpg",
+          "caption": {
+            "en": "Mausoleum of Sultan al-Ṣāliḥ — Street-level iron-grilled window for Qurʾān recitation",
+            "ar": "قبة وضريح السلطان الصالح — شباك التلاوة الحديدي المطل على الشارع"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Ironwork featuring an Islamic pattern - Mausoleum of As-Saleh Nagin Ad-din Ayyub)",
+            "ar": "ويكيميديا كومنز (Ironwork featuring an Islamic pattern - Mausoleum of As-Saleh Nagin Ad-din Ayyub)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Ironwork_featuring_an_Islamic_pattern_-_Mausoleum_of_As-Saleh_Nagin_Ad-din_Ayyub_(14793455534).jpg"
         },
         {
           "src": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Mausoleum_of_Al-Saleh_Nagm_Al-Din_Ayyub_002.jpg",
           "caption": {
-            "en": "Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Mausoleum & cenotaph",
-            "ar": "قبة وضريح السلطان الصالح نجم الدين أيوب — الضريح والتركيبة"
+            "en": "Mausoleum of Sultan al-Ṣāliḥ — Interior with Ayyubid carved wooden cenotaph & wall frieze",
+            "ar": "قبة وضريح السلطان الصالح — الداخل والتركيبة الخشبية الأيوبية والإفريز الخشبي"
           },
           "credit": {
             "en": "Wikimedia Commons (Mausoleum of Al-Saleh Nagm Al-Din Ayyub 002)",
@@ -634,40 +646,28 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Al-Saleh_Nagm_Al-Din_Ayyub_002.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sabil_of_Khusro_Pasha_001.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/13/Mausoleum_of_Al-Saleh_Nagm_Al-Din_Ayyub_003.jpg",
           "caption": {
-            "en": "Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Mausoleum & cenotaph",
-            "ar": "قبة وضريح السلطان الصالح نجم الدين أيوب — الضريح والتركيبة"
+            "en": "Mausoleum of Sultan al-Ṣāliḥ — Three-tiered brick muqarnas squinches & triple-arched stained-glass windows",
+            "ar": "قبة وضريح السلطان الصالح — حنايا المقرنصات ثلاثية الصفوف والقمريات الثلاثية الملونة"
           },
           "credit": {
-            "en": "Wikimedia Commons (Sabil of Khusro Pasha 001)",
-            "ar": "ويكيميديا كومنز (Sabil of Khusro Pasha 001)"
+            "en": "Wikimedia Commons (Mausoleum of Al-Saleh Nagm Al-Din Ayyub 003)",
+            "ar": "ويكيميديا كومنز (Mausoleum of Al-Saleh Nagm Al-Din Ayyub 003)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Sabil_of_Khusro_Pasha_001.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Al-Saleh_Nagm_Al-Din_Ayyub_003.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/Nameplates_in_Islamic_Cairo_11.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Mausoleum_of_Al-Saleh_Nagm_Al-Din_Ayyub_004.jpg",
           "caption": {
-            "en": "Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Architectural detail",
-            "ar": "قبة وضريح السلطان الصالح نجم الدين أيوب — تفصيل معماري وزخرفي"
+            "en": "Mausoleum of Sultan al-Ṣāliḥ — Tall mihrab niche flanked by marble columns beside the cenotaph",
+            "ar": "قبة وضريح السلطان الصالح — المحراب المرتفع بعموديه الرخاميين بجوار التركيبة"
           },
           "credit": {
-            "en": "Wikimedia Commons (Nameplates in Islamic Cairo 11)",
-            "ar": "ويكيميديا كومنز (Nameplates in Islamic Cairo 11)"
+            "en": "Wikimedia Commons (Mausoleum of Al-Saleh Nagm Al-Din Ayyub 004)",
+            "ar": "ويكيميديا كومنز (Mausoleum of Al-Saleh Nagm Al-Din Ayyub 004)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Nameplates_in_Islamic_Cairo_11.jpg"
-        },
-        {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/7/73/Historisches_Kairo_2016-03-28zc.jpg",
-          "caption": {
-            "en": "Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Architectural view",
-            "ar": "قبة وضريح السلطان الصالح نجم الدين أيوب — لقطة معمارية"
-          },
-          "credit": {
-            "en": "Wikimedia Commons (Historisches Kairo 2016-03-28zc)",
-            "ar": "ويكيميديا كومنز (Historisches Kairo 2016-03-28zc)"
-          },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Historisches_Kairo_2016-03-28zc.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Al-Saleh_Nagm_Al-Din_Ayyub_004.jpg"
         }
       ],
       "en": {

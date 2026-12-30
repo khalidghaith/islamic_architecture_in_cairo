@@ -612,7 +612,7 @@ window.MONUMENT_CHAPTERS["bahri-mamluk"] = {
         }
       ],
       "drawing": {
-        "src": "./monuments/drawings/sanjar-al-jawli-plan.svg?v=1",
+        "src": "./monuments/drawings/sanjar-al-jawli-plan.svg?v=2",
         "type": {
           "en": "Measured Plan (Vector Trace)",
           "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
