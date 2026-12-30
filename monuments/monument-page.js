@@ -1,83 +1,79 @@
 /* ==========================================================================
-   Islamic Architecture in Cairo — Shared Bilingual Monument Guide Engine
-   Powers monuments/*.html pages for Chapters IV–IX of Behrens-Abouseif (1989).
+   Islamic Architecture in Cairo — Modular Monument Guide Controller
+   Powers the in-page Monuments view inside index.html with on-demand
+   script-based chapter loading (works on both file:// and GitHub Pages).
    ========================================================================== */
 
 (function () {
-  const CHAPTER_DATA = window.MONUMENT_CHAPTER;
-  if (!CHAPTER_DATA) return;
-
   const CHAPTERS = [
     {
       id: "early-islamic",
-      href: "early-islamic.html",
-      color: "#B4532A",
+      color: "#3E5A43",
+      ink: "#FFFFFF",
+      inkSoft: "rgba(255, 255, 255, 0.84)",
+      text: "#3E5A43",
       count: 3,
-      available: true,
       en: { num: "Ch. IV", title: "Early Islamic" },
       ar: { num: "الفصل 4", title: "صدر الإسلام" }
     },
     {
       id: "fatimid",
-      href: "fatimid.html",
-      color: "#245A85",
+      color: "#849271",
+      ink: "#111315",
+      inkSoft: "rgba(17, 19, 21, 0.74)",
+      text: "#4F5B40",
       count: 8,
-      available: true,
       en: { num: "Ch. V", title: "Fatimid" },
       ar: { num: "الفصل 5", title: "الفاطميون" }
     },
     {
       id: "ayyubid",
-      href: "ayyubid.html",
-      color: "#2F7A57",
+      color: "#CFCEA2",
+      ink: "#111315",
+      inkSoft: "rgba(17, 19, 21, 0.74)",
+      text: "#686740",
       count: 5,
-      available: true,
       en: { num: "Ch. VI", title: "Ayyubid" },
       ar: { num: "الفصل 6", title: "الأيوبيون" }
     },
     {
       id: "bahri-mamluk",
-      href: "bahri-mamluk.html",
-      color: "#9E2F2F",
+      color: "#F1CF9F",
+      ink: "#111315",
+      inkSoft: "rgba(17, 19, 21, 0.74)",
+      text: "#84602E",
       count: 17,
-      available: true,
       en: { num: "Ch. VII", title: "Bahri Mamluk" },
       ar: { num: "الفصل 7", title: "المماليك البحرية" }
     },
     {
       id: "circassian-mamluk",
-      href: "circassian-mamluk.html",
-      color: "#734270",
+      color: "#E39565",
+      ink: "#111315",
+      inkSoft: "rgba(17, 19, 21, 0.76)",
+      text: "#965127",
       count: 15,
-      available: true,
       en: { num: "Ch. VIII", title: "Circassian Mamluk" },
       ar: { num: "الفصل 8", title: "المماليك الجراكسة" }
     },
     {
       id: "ottoman",
-      href: "ottoman.html",
-      color: "#365F73",
+      color: "#CA572B",
+      ink: "#FFFFFF",
+      inkSoft: "rgba(255, 255, 255, 0.86)",
+      text: "#A8431D",
       count: 12,
-      available: true,
       en: { num: "Ch. IX", title: "Ottoman" },
       ar: { num: "الفصل 9", title: "العثمانيون" }
     }
   ];
 
+  const CHAPTER_IDS = new Set(CHAPTERS.map(c => c.id));
+
   const UI = {
     en: {
-      brandName: "Cairo",
-      brandSpan: "632–1805",
-      navTimeline: "Timeline",
-      navPlates: "Plates",
-      navMonuments: "Monuments",
       searchPlaceholder: "Search monument, index [319], feature…",
       searchAria: "Search monuments in this chapter",
-      clearSearchAria: "Clear search",
-      langSwitchLabel: "العربية",
-      langSwitchAria: "Switch language to Arabic",
-      soon: "Soon",
-      soonTip: "Planned chapter",
       allTypes: "All Types",
       typeAria: "Filter by building type",
       reset: "Reset",
@@ -87,9 +83,9 @@
       specType: "Typology",
       specMaterials: "Materials",
       featuresHeading: "Key Architectural Features",
-      galleryHeading: "Photographs",
       drawingHeading: "Architectural Drawing",
       drawingSourcePrefix: "Survey source:",
+      noPhotosNote: "Archival note: No open-licensed Wikimedia Commons photographs are currently verified for this monument.",
       enlargePhotoAria: "Enlarge photograph",
       enlargeDrawingAria: "Enlarge architectural drawing",
       lightboxCloseAria: "Close enlarged view",
@@ -99,29 +95,18 @@
       emptyTitle: "No matching monuments",
       emptyDesc: "Try clearing your search or selecting All Types.",
       emptyReset: "Show all monuments",
-      backTimeline: "← Back to Timeline",
-      nextChapterLabel: (title) => `Next: ${title} →`,
-      prevChapterLabel: (title) => `← Previous: ${title}`,
-      comingSoonNote: (title) => `${title} (coming soon)`,
-      topBtnAria: "Back to top",
+      backTimeline: "Back to Timeline",
+      nextChapterLabel: (title) => `Next: ${title}`,
+      prevChapterLabel: (title) => `Previous: ${title}`,
       indexPrefix: "Index",
+      loadingTitle: "Loading chapter…",
       footerHtml:
         '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Survey numbers in <code>[ ]</code> refer to the Index of Islamic Monuments in Cairo.<br />' +
-        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; real-scale vector traces and monochrome-restored architectural plates from public-domain historical surveys (Britannica 1883, Pococke 1743, Banister Fletcher, Baedeker 1914).'
+        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; real-scale vector traces, restyled maps, and monochrome-restored architectural plates from public-domain and open-licensed surveys (Britannica 1883, Pococke 1743, Banister Fletcher, Baedeker 1914, and Wikimedia Commons).'
     },
     ar: {
-      brandName: "القاهرة",
-      brandSpan: "\u2066632–1805\u2069",
-      navTimeline: "الخط الزمني",
-      navPlates: "اللوحات",
-      navMonuments: "الآثار",
       searchPlaceholder: "ابحث بالأثر أو رقم المسح [319] أو العنصر…",
       searchAria: "ابحث في آثار هذا الفصل",
-      clearSearchAria: "مسح البحث",
-      langSwitchLabel: "EN",
-      langSwitchAria: "Switch language to English",
-      soon: "قريبًا",
-      soonTip: "فصل مخطط إضافته",
       allTypes: "كل الأنواع",
       typeAria: "تصفية حسب نوع المبنى",
       reset: "إعادة ضبط",
@@ -131,9 +116,9 @@
       specType: "النمط المعماري",
       specMaterials: "مواد البناء",
       featuresHeading: "أبرز الخصائص المعمارية",
-      galleryHeading: "صور فوتوغرافية",
       drawingHeading: "مخطط معماري",
       drawingSourcePrefix: "مصدر الرفع:",
+      noPhotosNote: "ملاحظة أرشيفية: لا تتوفر حاليًا صور موثّقة مفتوحة الترخيص لهذا الأثر على ويكيميديا كومنز.",
       enlargePhotoAria: "تكبير الصورة",
       enlargeDrawingAria: "تكبير المخطط المعماري",
       lightboxCloseAria: "إغلاق العرض المكبّر",
@@ -143,33 +128,36 @@
       emptyTitle: "لا توجد آثار مطابقة",
       emptyDesc: "جرّب مسح البحث أو اختيار «كل الأنواع».",
       emptyReset: "عرض جميع الآثار",
-      backTimeline: "العودة إلى الخط الزمني ←",
-      nextChapterLabel: (title) => `التالي: ${title} ←`,
-      prevChapterLabel: (title) => `السابق: ${title} →`,
-      comingSoonNote: (title) => `${title} (قريبًا)`,
-      topBtnAria: "العودة إلى الأعلى",
+      backTimeline: "العودة إلى الخط الزمني",
+      nextChapterLabel: (title) => `التالي: ${title}`,
+      prevChapterLabel: (title) => `السابق: ${title}`,
       indexPrefix: "رقم المسح",
+      loadingTitle: "جارٍ تحميل الفصل…",
       footerHtml:
         '<strong>المصدر الأساسي:</strong> بهرنس-أبو سيف، دوريس. <em>العمارة الإسلامية في القاهرة: مقدمة</em> (<em>Islamic Architecture in Cairo: An Introduction</em>). دراسات في الفن والعمارة الإسلامية، ملاحق مجلة <em>مقرنصات</em>، المجلد 3. لايدن ونيويورك: بريل، 1989 (ISBN 90-04-08677-3)؛ القاهرة: دار نشر الجامعة الأمريكية بالقاهرة، 1989 (ISBN 977-424-203-3). الأرقام داخل <code>[ ]</code> تشير إلى فهرس الآثار الإسلامية في القاهرة (هيئة المساحة).<br />' +
-        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ وتتبّعات متجهة حقيقية بمقياس الرسم ولوحات معمارية مرمّمة بالأبيض والأسود عن المسوح التاريخية العامة (بريتانيكا 1883، بوكوك 1743، بانيستر فليتشر، وبيديكر 1914).'
+        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ وتتبّعات متجهة حقيقية بمقياس الرسم وخرائط منسّقة ولوحات معمارية مرمّمة بالأبيض والأسود عن المسوح التاريخية والمصادر المفتوحة (بريتانيكا 1883، بوكوك 1743، بانيستر فليتشر، بيديكر 1914، وويكيميديا كومنز).'
     }
   };
 
-  function detectInitialLang() {
-    try {
-      const q = new URLSearchParams(window.location.search).get("lang");
-      if (q === "ar" || q === "en") return q;
-      const saved = localStorage.getItem("cairo_lang_v1");
-      if (saved === "ar" || saved === "en") return saved;
-    } catch (e) {}
-    return "en";
-  }
+  const CHEV_PREV = '<svg class="icon-sm icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+  const CHEV_NEXT = '<svg class="icon-sm icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+  window.MONUMENT_CHAPTERS = window.MONUMENT_CHAPTERS || {};
+  const inflight = {};
 
   const state = {
-    lang: detectInitialLang(),
+    lang: "en",
+    chapterId: "early-islamic",
+    chapter: null,
     type: "all",
     query: "",
-    lightbox: null
+    lightbox: null,
+    initialized: false,
+    callbacks: {
+      onSelectChapter: () => {},
+      onGoTimeline: () => {},
+      onQueryChange: () => {}
+    }
   };
 
   function t() {
@@ -189,6 +177,22 @@
       .replace(/"/g, "&quot;");
   }
 
+  function wikimediaThumb(url, width) {
+    const m = String(url).match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/([0-9a-f]\/[0-9a-f]{2})\/([^/?#]+)$/);
+    if (!m) return url;
+    return `${m[1]}/thumb/${m[2]}/${m[3]}/${width}px-${m[3]}`;
+  }
+
+  function wireImgFallback(img) {
+    img.addEventListener("error", () => {
+      const orig = img.dataset.orig;
+      if (orig && img.src !== orig) {
+        delete img.dataset.orig;
+        img.src = orig;
+      }
+    });
+  }
+
   function normalizeText(s) {
     return String(s)
       .normalize("NFD")
@@ -200,137 +204,131 @@
       .toLowerCase();
   }
 
-  function getFiltered() {
-    const q = normalizeText(state.query.trim());
-    return CHAPTER_DATA.monuments.filter(m => {
-      if (state.type !== "all" && m.typeId !== state.type) return false;
-      if (q) {
-        const pageText = typeof m.pageRef === "object" ? `${m.pageRef.en} ${m.pageRef.ar}` : m.pageRef;
-        const drawingParts = m.drawing ? [
-          m.drawing.type.en, m.drawing.type.ar,
-          m.drawing.title.en, m.drawing.title.ar,
-          m.drawing.caption.en, m.drawing.caption.ar,
-          m.drawing.legend.map(item => `${item.en} ${item.ar}`).join(" ")
-        ] : [];
-        const parts = [
-          m.index,
-          m.date,
-          pageText,
-          m.en.title, m.en.subtitle || "", m.en.summary,
-          m.en.patron, m.en.district, m.en.typology, m.en.materials,
-          m.en.features.map(f => `${f.title} ${f.text}`).join(" "),
-          m.ar.title, m.ar.subtitle || "", m.ar.summary,
-          m.ar.patron, m.ar.district, m.ar.typology, m.ar.materials,
-          m.ar.features.map(f => `${f.title} ${f.text}`).join(" "),
-          ...drawingParts
-        ];
-        if (!normalizeText(parts.join(" ")).includes(q)) return false;
-      }
-      return true;
+  function loadChapter(chapterId) {
+    const id = CHAPTER_IDS.has(chapterId) ? chapterId : "early-islamic";
+    if (window.MONUMENT_CHAPTERS[id]) {
+      return Promise.resolve(window.MONUMENT_CHAPTERS[id]);
+    }
+    if (inflight[id]) return inflight[id];
+
+    inflight[id] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = `./monuments/data/${id}.js?v=2`;
+      s.async = true;
+      s.onload = () => {
+        delete inflight[id];
+        if (window.MONUMENT_CHAPTERS[id]) resolve(window.MONUMENT_CHAPTERS[id]);
+        else reject(new Error(`Chapter data missing after loading ${id}`));
+      };
+      s.onerror = () => {
+        delete inflight[id];
+        reject(new Error(`Failed to load chapter script: ${id}`));
+      };
+      document.head.appendChild(s);
     });
+    return inflight[id];
+  }
+
+  function preload(chapterId) {
+    loadChapter(chapterId).catch(() => {});
   }
 
   function renderChapters() {
     const strip = document.getElementById("chapter-strip");
-    const ui = t();
+    if (!strip) return;
     strip.innerHTML = CHAPTERS.map(ch => {
       const chLoc = ch[state.lang] || ch.en;
-      const isActive = ch.id === CHAPTER_DATA.id;
-      const meta = ch.available ? `${ch.count}` : ui.soon;
-      const inner = `
-        <span class="chapter-tab-top">
-          <span class="chapter-tab-num">${escapeHtml(chLoc.num)}</span>
-          <span class="chapter-tab-meta">${escapeHtml(meta)}</span>
-        </span>
-        <span class="chapter-tab-title">${escapeHtml(chLoc.title)}</span>`;
-
-      if (isActive) {
-        return `<span class="chapter-tab active" style="--tab-color:${ch.color};" aria-current="page">${inner}</span>`;
-      }
-      if (ch.available) {
-        return `<a class="chapter-tab" href="${ch.href}" style="--tab-color:${ch.color};">${inner}</a>`;
-      }
-      return `<span class="chapter-tab upcoming" style="--tab-color:${ch.color};" title="${escapeHtml(ui.soonTip)}" aria-disabled="true">${inner}</span>`;
+      const isActive = ch.id === state.chapterId;
+      return `
+        <button type="button" class="chapter-tab ${isActive ? "active" : ""}" data-chapter="${ch.id}" style="--tab-color:${ch.color};--tab-ink:${ch.ink};--tab-ink-soft:${ch.inkSoft};" ${isActive ? 'aria-current="page"' : ""}>
+          <span class="chapter-tab-top">
+            <span class="chapter-tab-num">${escapeHtml(chLoc.num)}</span>
+            <span class="chapter-tab-meta">${ch.count}</span>
+          </span>
+          <span class="chapter-tab-title">${escapeHtml(chLoc.title)}</span>
+        </button>`;
     }).join("");
+
+    strip.querySelectorAll(".chapter-tab").forEach(btn => {
+      const id = btn.getAttribute("data-chapter");
+      btn.addEventListener("pointerenter", () => preload(id), { once: true });
+      btn.addEventListener("focus", () => preload(id), { once: true });
+      btn.addEventListener("click", () => {
+        state.callbacks.onSelectChapter(id);
+      });
+    });
   }
 
   function renderTypeSelect() {
-    const select = document.getElementById("type-select");
+    const select = document.getElementById("m-type-select");
+    if (!select) return;
     const ui = t();
-    const opts = [
+    const types = state.chapter ? state.chapter.types : [];
+    select.innerHTML = [
       `<option value="all">${escapeHtml(ui.allTypes)}</option>`,
-      ...CHAPTER_DATA.types.map(tp =>
-        `<option value="${escapeHtml(tp.id)}">${escapeHtml(loc(tp.label))}</option>`
-      )
-    ];
-    select.innerHTML = opts.join("");
+      ...types.map(tp => `<option value="${escapeHtml(tp.id)}">${escapeHtml(loc(tp.label))}</option>`)
+    ].join("");
     select.value = state.type;
     select.setAttribute("aria-label", ui.typeAria);
   }
 
   function renderPager() {
     const pager = document.getElementById("chapter-pager");
+    if (!pager) return;
     const ui = t();
-    const idx = CHAPTERS.findIndex(c => c.id === CHAPTER_DATA.id);
+    const idx = CHAPTERS.findIndex(c => c.id === state.chapterId);
     const prev = idx > 0 ? CHAPTERS[idx - 1] : null;
     const next = idx >= 0 && idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
 
-    let leftHtml = `<a class="nav-btn" href="../index.html" style="text-decoration:none;">${escapeHtml(ui.backTimeline)}</a>`;
-    if (prev && prev.available) {
+    let leftHtml = `<button type="button" class="nav-btn" data-pager-timeline>${CHEV_PREV}<span>${escapeHtml(ui.backTimeline)}</span></button>`;
+    if (prev) {
       const pLoc = prev[state.lang] || prev.en;
-      leftHtml = `<a class="nav-btn" href="${prev.href}" style="text-decoration:none;">${escapeHtml(ui.prevChapterLabel(pLoc.title))}</a>`;
+      leftHtml = `<button type="button" class="nav-btn" data-pager-chapter="${prev.id}">${CHEV_PREV}<span>${escapeHtml(ui.prevChapterLabel(pLoc.title))}</span></button>`;
     }
 
     let rightHtml = "";
     if (next) {
       const nLoc = next[state.lang] || next.en;
-      if (next.available) {
-        rightHtml = `<a class="nav-btn" href="${next.href}" style="text-decoration:none;">${escapeHtml(ui.nextChapterLabel(nLoc.title))}</a>`;
-      } else {
-        rightHtml = `<span style="font-size:0.78rem;color:var(--ink-muted);font-weight:500;">${escapeHtml(ui.comingSoonNote(`${nLoc.num} — ${nLoc.title}`))}</span>`;
-      }
+      rightHtml = `<button type="button" class="nav-btn" data-pager-chapter="${next.id}"><span>${escapeHtml(ui.nextChapterLabel(nLoc.title))}</span>${CHEV_NEXT}</button>`;
     }
 
     pager.innerHTML = leftHtml + rightHtml;
+
+    const tlBtn = pager.querySelector("[data-pager-timeline]");
+    if (tlBtn) tlBtn.addEventListener("click", () => state.callbacks.onGoTimeline());
+
+    pager.querySelectorAll("[data-pager-chapter]").forEach(btn => {
+      const id = btn.getAttribute("data-pager-chapter");
+      btn.addEventListener("pointerenter", () => preload(id), { once: true });
+      btn.addEventListener("click", () => state.callbacks.onSelectChapter(id));
+    });
   }
 
-  function applyLanguage() {
+  function applyStaticUi() {
     const ui = t();
-    const isAr = state.lang === "ar";
-    document.documentElement.lang = isAr ? "ar" : "en";
-    document.documentElement.dir = isAr ? "rtl" : "ltr";
-    document.title = loc(CHAPTER_DATA.pageTitle);
+    const resetBtn = document.getElementById("m-reset-btn");
+    if (resetBtn) resetBtn.textContent = ui.reset;
+    const emptyTitle = document.getElementById("m-empty-title");
+    if (emptyTitle) emptyTitle.textContent = ui.emptyTitle;
+    const emptyDesc = document.getElementById("m-empty-desc");
+    if (emptyDesc) emptyDesc.textContent = ui.emptyDesc;
+    const emptyReset = document.getElementById("m-empty-reset");
+    if (emptyReset) emptyReset.textContent = ui.emptyReset;
 
-    document.getElementById("brand-name").textContent = ui.brandName;
-    document.getElementById("brand-span").textContent = ui.brandSpan;
-    document.getElementById("nav-timeline").textContent = ui.navTimeline;
-    document.getElementById("nav-plates").textContent = ui.navPlates;
-    document.getElementById("nav-monuments").textContent = ui.navMonuments;
+    const lbBackdrop = document.getElementById("lightbox-backdrop");
+    if (lbBackdrop) lbBackdrop.setAttribute("aria-label", ui.lightboxLabel);
+    const lbClose = document.getElementById("lightbox-close");
+    if (lbClose) lbClose.setAttribute("aria-label", ui.lightboxCloseAria);
+    const lbPrev = document.getElementById("lightbox-prev");
+    if (lbPrev) lbPrev.setAttribute("aria-label", ui.lightboxPrevAria);
+    const lbNext = document.getElementById("lightbox-next");
+    if (lbNext) lbNext.setAttribute("aria-label", ui.lightboxNextAria);
 
-    const searchEl = document.getElementById("search-input");
-    searchEl.placeholder = ui.searchPlaceholder;
-    searchEl.setAttribute("aria-label", ui.searchAria);
-    document.getElementById("search-clear").setAttribute("aria-label", ui.clearSearchAria);
-
-    const langBtn = document.getElementById("lang-toggle");
-    langBtn.textContent = ui.langSwitchLabel;
-    langBtn.setAttribute("aria-label", ui.langSwitchAria);
-
-    document.getElementById("hero-eyebrow").textContent = loc(CHAPTER_DATA.eyebrow);
-    document.getElementById("hero-title").textContent = loc(CHAPTER_DATA.title);
-    document.getElementById("hero-subtitle").innerHTML = loc(CHAPTER_DATA.subtitleHtml);
-
-    document.getElementById("reset-btn").textContent = ui.reset;
-    document.getElementById("empty-title").textContent = ui.emptyTitle;
-    document.getElementById("empty-desc").textContent = ui.emptyDesc;
-    document.getElementById("empty-reset").textContent = ui.emptyReset;
-
-    document.getElementById("lightbox-backdrop").setAttribute("aria-label", ui.lightboxLabel);
-    document.getElementById("lightbox-close").setAttribute("aria-label", ui.lightboxCloseAria);
-    document.getElementById("lightbox-prev").setAttribute("aria-label", ui.lightboxPrevAria);
-    document.getElementById("lightbox-next").setAttribute("aria-label", ui.lightboxNextAria);
-    document.getElementById("top-btn").setAttribute("aria-label", ui.topBtnAria);
-    document.getElementById("footer-content").innerHTML = ui.footerHtml;
+    if (state.chapter) {
+      document.getElementById("m-hero-eyebrow").textContent = loc(state.chapter.eyebrow);
+      document.getElementById("m-hero-title").textContent = loc(state.chapter.title);
+      document.getElementById("m-hero-subtitle").innerHTML = loc(state.chapter.subtitleHtml);
+    }
 
     renderChapters();
     renderTypeSelect();
@@ -351,31 +349,66 @@
     return 4;
   }
 
+  function getFiltered() {
+    if (!state.chapter) return [];
+    const q = normalizeText(state.query.trim());
+    return state.chapter.monuments.filter(m => {
+      if (state.type !== "all" && m.typeId !== state.type) return false;
+      if (q) {
+        const pageText = typeof m.pageRef === "object" ? `${m.pageRef.en} ${m.pageRef.ar}` : m.pageRef;
+        const drawingParts = m.drawing ? [
+          m.drawing.type.en, m.drawing.type.ar,
+          m.drawing.title.en, m.drawing.title.ar,
+          m.drawing.caption.en, m.drawing.caption.ar,
+          m.drawing.legend.map(item => `${item.en} ${item.ar}`).join(" ")
+        ] : [];
+        const parts = [
+          m.index, m.date, pageText,
+          m.en.title, m.en.subtitle || "", m.en.summary,
+          m.en.patron, m.en.district, m.en.typology, m.en.materials,
+          m.en.features.map(f => `${f.title} ${f.text}`).join(" "),
+          m.ar.title, m.ar.subtitle || "", m.ar.summary,
+          m.ar.patron, m.ar.district, m.ar.typology, m.ar.materials,
+          m.ar.features.map(f => `${f.title} ${f.text}`).join(" "),
+          ...drawingParts
+        ];
+        if (!normalizeText(parts.join(" ")).includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
   function renderMonuments(list) {
     const container = document.getElementById("monument-list");
     const ui = t();
+    const activeChapter = CHAPTERS.find(c => c.id === state.chapterId) || CHAPTERS[0];
 
     container.innerHTML = list.map((m, idx) => {
       const d = m[state.lang] || m.en;
       const dateStr = typeof m.date === "object" ? loc(m.date) : m.date;
       const pageStr = typeof m.pageRef === "object" ? loc(m.pageRef) : m.pageRef;
-      const delay = Math.min(idx * 35, 220);
+      const delay = Math.min(idx * 28, 180);
       const photos = getPhotos(m);
 
       const galleryHtml = photos.length ? `
           <div class="monument-gallery">
             <div class="gallery-grid cols-${galleryCols(photos.length)}">
-              ${photos.map((p, pIdx) => `
+              ${photos.map((p, pIdx) => {
+                const loadAttr = idx === 0
+                  ? (pIdx < 4 ? 'fetchpriority="high"' : "")
+                  : 'loading="lazy"';
+                return `
                 <button type="button" class="gallery-tile" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="photo" data-lb-index="${pIdx}" aria-label="${escapeHtml(ui.enlargePhotoAria)} — ${escapeHtml(loc(p.caption) || d.title)}">
-                  <img src="${p.src}" alt="${escapeHtml(loc(p.caption) || d.title)}" loading="lazy" referrerpolicy="no-referrer" />
-                </button>`).join("")}
+                  <img src="${wikimediaThumb(p.src, 500)}" data-orig="${p.src}" alt="${escapeHtml(loc(p.caption) || d.title)}" ${loadAttr} decoding="async" referrerpolicy="no-referrer" />
+                </button>`;
+              }).join("")}
             </div>
           </div>` : "";
 
       const drawingHtml = m.drawing ? `
           <div class="monument-drawing-stage">
             <button type="button" class="drawing-canvas" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="drawing" aria-label="${escapeHtml(ui.enlargeDrawingAria)} — ${escapeHtml(loc(m.drawing.title))}">
-              <img src="${m.drawing.src}" alt="${escapeHtml(loc(m.drawing.title))}" loading="lazy" />
+              <img src="${m.drawing.src}" alt="${escapeHtml(loc(m.drawing.title))}" ${idx === 0 ? "" : 'loading="lazy"'} decoding="async" />
             </button>
             <div class="drawing-meta">
               <div class="drawing-meta-head">
@@ -396,7 +429,7 @@
           </div>` : "";
 
       return `
-        <article class="monument-card" id="monument-${escapeHtml(m.id)}" style="--era-color:${m.eraColor};animation-delay:${delay}ms;">
+        <article class="monument-card" id="monument-${escapeHtml(m.id)}" style="--era-color:${activeChapter.color};--era-ink:${activeChapter.ink};--era-text:${activeChapter.text};animation-delay:${delay}ms;">
           <div class="monument-header">
             <div class="monument-index-row">
               <span class="monument-index" title="${escapeHtml(ui.indexPrefix)} ${escapeHtml(m.index)}">[${escapeHtml(m.index)}]</span>
@@ -429,6 +462,7 @@
 
           ${galleryHtml}
           ${drawingHtml}
+          ${photos.length === 0 && !m.drawing ? `<div class="monument-archival-note">${escapeHtml(ui.noPhotosNote)}</div>` : ""}
 
           <div class="monument-features">
             <div class="monument-features-heading">${escapeHtml(ui.featuresHeading)}</div>
@@ -443,6 +477,8 @@
         </article>`;
     }).join("");
 
+    container.querySelectorAll("img[data-orig]").forEach(wireImgFallback);
+
     container.querySelectorAll("[data-lb-monument]").forEach(btn => {
       btn.addEventListener("click", () => {
         openLightbox({
@@ -454,30 +490,27 @@
     });
   }
 
-  function hasActiveFilters() {
-    return state.type !== "all" || state.query.trim().length > 0;
-  }
-
   function render() {
+    if (!state.chapter) return;
     const ui = t();
     const list = getFiltered();
-    const total = CHAPTER_DATA.monuments.length;
+    const total = state.chapter.monuments.length;
     const listEl = document.getElementById("monument-list");
-    const emptyEl = document.getElementById("empty-state");
+    const emptyEl = document.getElementById("m-empty-state");
 
-    document.getElementById("results-count").innerHTML = ui.showing(list.length, total);
+    document.getElementById("m-results-count").innerHTML = ui.showing(list.length, total);
 
     const notes = [];
     if (state.type !== "all") {
-      const tp = CHAPTER_DATA.types.find(item => item.id === state.type);
+      const tp = state.chapter.types.find(item => item.id === state.type);
       if (tp) notes.push(loc(tp.label));
     }
     if (state.query.trim()) notes.push(`“${state.query.trim()}”`);
-    document.getElementById("active-filter-note").textContent = notes.length ? ` · ${notes.join(" · ")}` : "";
+    document.getElementById("m-active-filter-note").textContent = notes.length ? ` · ${notes.join(" · ")}` : "";
 
-    document.getElementById("reset-btn").classList.toggle("hidden", !hasActiveFilters());
-    document.getElementById("search-clear").classList.toggle("visible", state.query.length > 0);
-    document.getElementById("type-select").value = state.type;
+    const hasFilters = state.type !== "all" || state.query.trim().length > 0;
+    document.getElementById("m-reset-btn").classList.toggle("hidden", !hasFilters);
+    document.getElementById("m-type-select").value = state.type;
 
     if (list.length === 0) {
       listEl.classList.add("hidden");
@@ -491,7 +524,8 @@
   }
 
   function openLightbox({ monumentId, type, photoIndex }) {
-    const m = CHAPTER_DATA.monuments.find(item => item.id === monumentId);
+    if (!state.chapter) return;
+    const m = state.chapter.monuments.find(item => item.id === monumentId);
     if (!m) return;
 
     const ui = t();
@@ -514,6 +548,8 @@
     stage.classList.toggle("is-drawing", isDrawing);
 
     if (isDrawing) {
+      delete imgEl.dataset.orig;
+      imgEl.decoding = "async";
       imgEl.src = m.drawing.src;
       imgEl.alt = loc(m.drawing.title);
       captionEl.textContent = `${loc(m.drawing.title)} — ${loc(m.drawing.caption)}`;
@@ -526,7 +562,9 @@
     } else {
       const p = photos[safeIdx];
       if (!p) return;
-      imgEl.src = p.src;
+      imgEl.dataset.orig = p.src;
+      imgEl.decoding = "async";
+      imgEl.src = wikimediaThumb(p.src, 1280);
       imgEl.alt = loc(p.caption) || d.title;
       captionEl.textContent = loc(p.caption) || d.title;
       const showNav = photos.length > 1;
@@ -536,6 +574,14 @@
       creditEl.href = p.creditUrl;
       prevBtn.classList.toggle("hidden", !showNav);
       nextBtn.classList.toggle("hidden", !showNav);
+      if (showNav) {
+        const nextPhoto = photos[(safeIdx + 1) % photos.length];
+        if (nextPhoto) {
+          const preloadImg = new Image();
+          preloadImg.referrerPolicy = "no-referrer";
+          preloadImg.src = wikimediaThumb(nextPhoto.src, 1280);
+        }
+      }
     }
 
     backdrop.classList.add("open");
@@ -543,8 +589,8 @@
   }
 
   function stepLightbox(delta) {
-    if (!state.lightbox || state.lightbox.type !== "photo") return;
-    const m = CHAPTER_DATA.monuments.find(item => item.id === state.lightbox.monumentId);
+    if (!state.lightbox || state.lightbox.type !== "photo" || !state.chapter) return;
+    const m = state.chapter.monuments.find(item => item.id === state.lightbox.monumentId);
     if (!m) return;
     const photos = getPhotos(m);
     if (photos.length <= 1) return;
@@ -558,77 +604,104 @@
   function closeLightbox() {
     state.lightbox = null;
     const backdrop = document.getElementById("lightbox-backdrop");
-    backdrop.classList.remove("open");
+    if (backdrop) backdrop.classList.remove("open");
     document.body.style.overflow = "";
-  }
-
-  function setLang(lang) {
-    if (lang !== "en" && lang !== "ar") return;
-    state.lang = lang;
-    try {
-      localStorage.setItem("cairo_lang_v1", lang);
-    } catch (e) {}
-    applyLanguage();
-    render();
-    if (state.lightbox) openLightbox(state.lightbox);
   }
 
   function resetFilters() {
     state.type = "all";
     state.query = "";
-    document.getElementById("search-input").value = "";
+    state.callbacks.onQueryChange("");
     render();
   }
 
-  // Wire controls
-  document.getElementById("lang-toggle").addEventListener("click", () => {
-    setLang(state.lang === "en" ? "ar" : "en");
-  });
-  document.getElementById("search-input").addEventListener("input", e => {
-    state.query = e.target.value;
-    render();
-  });
-  document.getElementById("search-clear").addEventListener("click", () => {
-    state.query = "";
-    document.getElementById("search-input").value = "";
-    render();
-    document.getElementById("search-input").focus();
-  });
-  document.getElementById("type-select").addEventListener("change", e => {
-    state.type = e.target.value;
-    render();
-  });
-  document.getElementById("reset-btn").addEventListener("click", resetFilters);
-  document.getElementById("empty-reset").addEventListener("click", resetFilters);
+  function init(callbacks) {
+    if (state.initialized) return;
+    state.initialized = true;
+    state.callbacks = { ...state.callbacks, ...(callbacks || {}) };
 
-  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
-  document.getElementById("lightbox-backdrop").addEventListener("click", e => {
-    if (e.target.id === "lightbox-backdrop" || e.target.id === "lightbox-stage") closeLightbox();
-  });
-  document.getElementById("lightbox-prev").addEventListener("click", () => {
-    stepLightbox(-1);
-  });
-  document.getElementById("lightbox-next").addEventListener("click", () => {
-    stepLightbox(1);
-  });
+    document.getElementById("m-type-select").addEventListener("change", e => {
+      state.type = e.target.value;
+      render();
+    });
+    document.getElementById("m-reset-btn").addEventListener("click", resetFilters);
+    document.getElementById("m-empty-reset").addEventListener("click", resetFilters);
 
-  document.addEventListener("keydown", e => {
-    if (!state.lightbox) return;
-    if (e.key === "Escape") closeLightbox();
-    else if (e.key === "ArrowLeft") stepLightbox(state.lang === "ar" ? 1 : -1);
-    else if (e.key === "ArrowRight") stepLightbox(state.lang === "ar" ? -1 : 1);
-  });
+    wireImgFallback(document.getElementById("lightbox-img"));
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-backdrop").addEventListener("click", e => {
+      if (e.target.id === "lightbox-backdrop" || e.target.id === "lightbox-stage") closeLightbox();
+    });
+    document.getElementById("lightbox-prev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lightbox-next").addEventListener("click", () => stepLightbox(1));
 
-  const topBtn = document.getElementById("top-btn");
-  const progressBar = document.getElementById("progress-bar");
-  window.addEventListener("scroll", () => {
-    const sc = window.scrollY;
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    progressBar.style.width = `${Math.min(100, (sc / max) * 100).toFixed(1)}%`;
-    topBtn.classList.toggle("visible", sc > 420);
-  }, { passive: true });
-  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.addEventListener("keydown", e => {
+      if (!state.lightbox) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(state.lang === "ar" ? 1 : -1);
+      else if (e.key === "ArrowRight") stepLightbox(state.lang === "ar" ? -1 : 1);
+    });
 
-  applyLanguage();
-  render();
+    renderChapters();
+  }
+
+  function setLang(lang) {
+    if (lang !== "en" && lang !== "ar") return;
+    state.lang = lang;
+    applyStaticUi();
+    if (state.chapter) render();
+    if (state.lightbox) openLightbox(state.lightbox);
+  }
+
+  function setQuery(q) {
+    state.query = String(q || "");
+    if (state.chapter) render();
+  }
+
+  function showChapter(chapterId, options) {
+    const opts = options || {};
+    const targetId = CHAPTER_IDS.has(chapterId) ? chapterId : "early-islamic";
+    if (opts.lang === "en" || opts.lang === "ar") state.lang = opts.lang;
+
+    const changingChapter = state.chapterId !== targetId || !state.chapter;
+    state.chapterId = targetId;
+    if (changingChapter) state.type = "all";
+    renderChapters();
+
+    return loadChapter(targetId).then(chData => {
+      state.chapter = chData;
+      applyStaticUi();
+      render();
+
+      if (opts.monumentId) {
+        const el = document.getElementById(`monument-${opts.monumentId}`);
+        if (el) {
+          el.classList.add("is-targeted");
+          setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+          setTimeout(() => el.classList.remove("is-targeted"), 2800);
+        }
+      }
+      return chData;
+    });
+  }
+
+  window.CAIRO_MONUMENTS = {
+    CHAPTERS,
+    init,
+    preload,
+    loadChapter,
+    showChapter,
+    setLang,
+    setQuery,
+    getQuery: () => state.query,
+    getChapterId: () => state.chapterId,
+    getPageTitle: () => state.chapter ? loc(state.chapter.pageTitle) : (state.lang === "ar" ? "الآثار الإسلامية في القاهرة" : "Islamic Architecture in Cairo — Monuments"),
+    getSearchMeta: (lang) => {
+      const u = UI[lang] || UI.en;
+      return { placeholder: u.searchPlaceholder, aria: u.searchAria };
+    },
+    getFooterHtml: (lang) => (UI[lang] || UI.en).footerHtml,
+    isLightboxOpen: () => Boolean(state.lightbox),
+    closeLightbox
+  };
 })();
