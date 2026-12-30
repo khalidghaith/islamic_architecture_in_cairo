@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=19" />
+  <link rel="stylesheet" href="./styles.css?v=20" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -43,6 +43,17 @@
               </svg>
             </button>
           </div>
+          <button id="qr-btn" class="qr-btn" type="button" aria-label="Share via QR code" title="Share via QR code">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"></rect>
+              <rect x="18" y="14" width="3" height="3" fill="currentColor" stroke="none"></rect>
+              <rect x="14" y="18" width="3" height="3" fill="currentColor" stroke="none"></rect>
+              <rect x="19" y="19" width="2" height="2" fill="currentColor" stroke="none"></rect>
+            </svg>
+          </button>
           <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language to Arabic">العربية</button>
         </div>
       </div>
@@ -236,6 +247,31 @@
     </div>
   </div>
 
+  <div id="qr-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal qr-modal" id="qr-modal">
+      <button id="qr-close" class="modal-close" type="button" aria-label="Close QR share dialog">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <p id="qr-eyebrow" class="qr-eyebrow">Share Website</p>
+      <h2 id="qr-title" class="qr-title">Cairo (632–1805)</h2>
+      <div id="qr-scope" class="qr-scope hidden" role="group" aria-label="QR link target">
+        <button id="qr-scope-site" class="qr-scope-btn active" type="button" aria-pressed="true">Website</button>
+        <button id="qr-scope-page" class="qr-scope-btn" type="button" aria-pressed="false">Current View</button>
+      </div>
+      <div id="qr-stage" class="qr-stage"></div>
+      <div id="qr-url" class="qr-url-box" dir="ltr"></div>
+      <div class="qr-actions">
+        <button id="qr-copy" class="qr-action-btn primary" type="button">Copy Link</button>
+        <button id="qr-download" class="qr-action-btn" type="button">Download PNG</button>
+        <button id="qr-native-share" class="qr-action-btn hidden" type="button">Share</button>
+      </div>
+      <p id="qr-hint" class="qr-hint">Point any phone camera at the code to open the site directly.</p>
+    </div>
+  </div>
+
   <button id="top-btn" type="button" aria-label="Back to top">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
       <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -248,8 +284,9 @@
     <strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.
   </footer>
 
-  <script src="./ar-data.js?v=4"></script>
+  <script src="./ar-data.js?v=5"></script>
   <script src="./monuments/monument-page.js?v=13"></script>
+  <script src="./qr.js?v=1"></script>
   <script>
     const PLATES = {
       babylon: {
@@ -449,6 +486,17 @@
       clearSearchAria: "Clear search",
       langSwitchLabel: "العربية",
       langSwitchAria: "Switch language to Arabic",
+      qrBtnAria: "Share via QR code",
+      qrEyebrow: "Share Website",
+      qrTitle: "Cairo (632–1805)",
+      qrCloseAria: "Close QR share dialog",
+      qrScopeSite: "Website",
+      qrScopePage: "Current View",
+      qrCopy: "Copy Link",
+      qrCopied: "Copied!",
+      qrDownload: "Download PNG",
+      qrNativeShare: "Share",
+      qrHint: "Point any phone camera at the code to open the site directly.",
       heroEyebrow: "Illustrated Chronology • 632–1805",
       heroTitle: "Important Events in the History of Cairo",
       heroSubtitleHtml:
@@ -516,8 +564,13 @@
       query: "",
       queries: { timeline: "", monuments: "" },
       saved: new Set(),
-      modalId: null
+      modalId: null,
+      qrOpen: false,
+      qrScope: "site"
     };
+
+    const CANONICAL_SITE_URL = "https://cairo.khalidghaith.com";
+    let qrCopyTimer = null;
 
     if (state.lang === "ar" && !AR_DATA) state.lang = "en";
 
@@ -678,6 +731,23 @@
       langBtn.textContent = t.langSwitchLabel;
       langBtn.setAttribute("aria-label", t.langSwitchAria);
 
+      const qrBtn = document.getElementById("qr-btn");
+      if (qrBtn) {
+        qrBtn.setAttribute("aria-label", t.qrBtnAria);
+        qrBtn.setAttribute("title", t.qrBtnAria);
+      }
+      document.getElementById("qr-close").setAttribute("aria-label", t.qrCloseAria);
+      document.getElementById("qr-eyebrow").textContent = t.qrEyebrow;
+      document.getElementById("qr-title").textContent = t.qrTitle;
+      document.getElementById("qr-scope-site").textContent = t.qrScopeSite;
+      document.getElementById("qr-scope-page").textContent = t.qrScopePage;
+      if (!qrCopyTimer) {
+        document.getElementById("qr-copy").textContent = t.qrCopy;
+      }
+      document.getElementById("qr-download").textContent = t.qrDownload;
+      document.getElementById("qr-native-share").textContent = t.qrNativeShare;
+      document.getElementById("qr-hint").textContent = t.qrHint;
+
       document.getElementById("hero-eyebrow").textContent = t.heroEyebrow;
       document.getElementById("hero-title").textContent = t.heroTitle;
       document.getElementById("hero-subtitle").innerHTML = t.heroSubtitleHtml;
@@ -701,6 +771,7 @@
 
       if (MON_CTRL) MON_CTRL.setLang(state.lang);
       syncActiveTabChrome();
+      if (state.qrOpen) renderQrModal();
     }
 
     function syncActiveTabChrome() {
@@ -768,6 +839,7 @@
       // Close overlays cleanly when switching views
       if (prevTab !== state.activeTab) {
         if (state.modalId != null) closeModal();
+        if (state.qrOpen) closeQrModal({ restoreFocus: false });
         if (MON_CTRL && MON_CTRL.isLightboxOpen()) MON_CTRL.closeLightbox();
       }
 
@@ -989,6 +1061,108 @@
       document.body.style.overflow = "hidden";
     }
 
+    function getShareUrls() {
+      const siteUrl = `${CANONICAL_SITE_URL}/`;
+      const query = state.lang === "ar" ? "?lang=ar" : "";
+      let hash = "";
+      if (state.activeTab === "monuments") {
+        const rawHash = window.location.hash || "";
+        if (rawHash.startsWith("#monuments/")) {
+          hash = rawHash;
+        } else {
+          hash = `#monuments/${state.chapterId || "early-islamic"}`;
+        }
+      }
+      const pageUrl = `${CANONICAL_SITE_URL}/${query}${hash}`;
+      return {
+        siteUrl,
+        pageUrl,
+        hasSpecificView: pageUrl !== siteUrl
+      };
+    }
+
+    function getActiveQrUrl() {
+      const urls = getShareUrls();
+      if (state.qrScope === "page" && urls.hasSpecificView) return urls.pageUrl;
+      return urls.siteUrl;
+    }
+
+    function renderQrModal() {
+      const t = ui();
+      const urls = getShareUrls();
+      const scopeEl = document.getElementById("qr-scope");
+      const siteBtn = document.getElementById("qr-scope-site");
+      const pageBtn = document.getElementById("qr-scope-page");
+
+      if (!urls.hasSpecificView) {
+        state.qrScope = "site";
+        scopeEl.classList.add("hidden");
+      } else {
+        scopeEl.classList.remove("hidden");
+      }
+
+      const isSite = state.qrScope !== "page";
+      siteBtn.classList.toggle("active", isSite);
+      siteBtn.setAttribute("aria-pressed", String(isSite));
+      pageBtn.classList.toggle("active", !isSite);
+      pageBtn.setAttribute("aria-pressed", String(!isSite));
+
+      const url = getActiveQrUrl();
+      const stageEl = document.getElementById("qr-stage");
+      if (window.CAIRO_QR) {
+        stageEl.innerHTML = window.CAIRO_QR.toSvg(url, {
+          fg: "#111315",
+          bg: "#FFFFFF",
+          quiet: 4,
+          label: `${t.qrTitle} — ${url}`
+        });
+      }
+      document.getElementById("qr-url").textContent = url;
+      document.getElementById("qr-native-share").classList.toggle("hidden", typeof navigator.share !== "function");
+    }
+
+    function openQrModal() {
+      if (state.modalId != null) closeModal();
+      if (MON_CTRL && MON_CTRL.isLightboxOpen()) MON_CTRL.closeLightbox();
+      state.qrScope = "site";
+      state.qrOpen = true;
+      if (qrCopyTimer) {
+        clearTimeout(qrCopyTimer);
+        qrCopyTimer = null;
+      }
+      document.getElementById("qr-copy").textContent = ui().qrCopy;
+      renderQrModal();
+      document.getElementById("qr-backdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("qr-close").focus();
+    }
+
+    function closeQrModal(options) {
+      const opts = options || {};
+      if (!state.qrOpen) return;
+      state.qrOpen = false;
+      document.getElementById("qr-backdrop").classList.remove("open");
+      document.body.style.overflow = "";
+      if (opts.restoreFocus !== false) {
+        const btn = document.getElementById("qr-btn");
+        if (btn) btn.focus();
+      }
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     function closeModal() {
       state.modalId = null;
       document.getElementById("modal-backdrop").classList.remove("open");
@@ -1090,6 +1264,55 @@
     });
 
     // Wire shared controls
+    document.getElementById("qr-btn").addEventListener("click", openQrModal);
+    document.getElementById("qr-close").addEventListener("click", () => closeQrModal());
+    document.getElementById("qr-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "qr-backdrop") closeQrModal();
+    });
+    document.getElementById("qr-scope-site").addEventListener("click", () => {
+      state.qrScope = "site";
+      renderQrModal();
+    });
+    document.getElementById("qr-scope-page").addEventListener("click", () => {
+      state.qrScope = "page";
+      renderQrModal();
+    });
+    document.getElementById("qr-copy").addEventListener("click", async () => {
+      const url = getActiveQrUrl();
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (e) {
+          copyTextFallback(url);
+        }
+      } else {
+        copyTextFallback(url);
+      }
+      const btn = document.getElementById("qr-copy");
+      btn.textContent = ui().qrCopied;
+      if (qrCopyTimer) clearTimeout(qrCopyTimer);
+      qrCopyTimer = setTimeout(() => {
+        qrCopyTimer = null;
+        btn.textContent = ui().qrCopy;
+      }, 1800);
+    });
+    document.getElementById("qr-download").addEventListener("click", () => {
+      if (!window.CAIRO_QR) return;
+      const url = getActiveQrUrl();
+      const dataUrl = window.CAIRO_QR.toDataUrl(url, 1024);
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "cairo-khalidghaith-qr.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+    document.getElementById("qr-native-share").addEventListener("click", async () => {
+      if (typeof navigator.share !== "function") return;
+      try {
+        await navigator.share({ title: document.title, url: getActiveQrUrl() });
+      } catch (e) {}
+    });
     document.getElementById("lang-toggle").addEventListener("click", () => {
       setLang(state.lang === "en" ? "ar" : "en");
     });
@@ -1149,6 +1372,10 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (state.qrOpen) {
+        if (e.key === "Escape") closeQrModal();
+        return;
+      }
       if (state.modalId == null) return;
       const isRtl = state.lang === "ar";
       if (e.key === "Escape") closeModal();
