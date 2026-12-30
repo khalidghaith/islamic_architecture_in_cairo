@@ -696,58 +696,155 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
       },
       "eraColor": "#CA572B",
       "typeId": "mamluk-revival",
-      "photos": [],
+      "photos": [
+        {
+          "src": "https://islamic.cultnat.org/Images/lg/AAAH_7204.jpg",
+          "caption": {
+            "en": "Mosque of Amīr Yūsuf Āghā al-Ḥīn — Exterior from Port Saʿīd Street with Ottoman pencil minaret and 20th-century northwestern sabīl-kuttāb",
+            "ar": "جامع الأمير يوسف أغا الحين — الواجهة الخارجية من شارع بورسعيد والمئذنة القلمية العثمانية والسبيل والكُتّاب الشمالي الغربي المضاف في القرن العشرين"
+          },
+          "credit": {
+            "en": "CULTNAT — Bibliotheca Alexandrina (Islamic Cairo Monument 196)",
+            "ar": "مركز توثيق التراث الحضاري والطبيعي — مكتبة الإسكندرية (أثر 196)"
+          },
+          "creditUrl": "https://islamic.cultnat.org/Object.aspx?ID=195&Src=Mon"
+        },
+        {
+          "src": "https://pn-site-storage.fra1.cdn.digitaloceanspaces.com/PN-SITE-2-WP/uploads/2022/11/50136263-38778677.jpg",
+          "caption": {
+            "en": "Western façade overlooking Port Saʿīd Street (former Khalīj canal) with projecting wooden mashrabiyya bay and pencil minaret",
+            "ar": "الواجهة الغربية المطلة على شارع بورسعيد (الخليج المصري سابقًا) وتظهر بها المشربية الخشبية البارزة والمئذنة القلمية"
+          },
+          "credit": {
+            "en": "Prayer Now — Historic Cairo Mosques Archive",
+            "ar": "أرشيف مساجد القاهرة التاريخية (Prayer Now)"
+          },
+          "creditUrl": "https://www.prayer-now.com/en/mosque/yusuf-agha-al-hin-mosque/"
+        },
+        {
+          "src": "./monuments/photos/yusuf-agha/qibla-iwan.jpg",
+          "caption": {
+            "en": "Qibla īwān interior — Red-and-white ablaq triumphal arch, marble-inlaid mihrab, wooden minbar, stained-glass stucco windows, and painted ceiling",
+            "ar": "إيوان القبلة من الداخل — العقد الأبلق الممشّق والمحراب والمنبر الخشبي والقمريات الجصية الملونة والسقف المزخرف"
+          },
+          "credit": {
+            "en": "Civilization Lovers — Dr. Muḥammad Ḥamza Architectural Field Visit (2013)",
+            "ar": "منتدى عشاق الحضارة والآثار — زيارة د. محمد حمزة الميدانية (2013)"
+          },
+          "creditUrl": "https://civilizationlovers.wordpress.com/2013/04/28/%D9%85%D8%B3%D8%AC%D8%AF-%D9%8A%D9%88%D8%B3%D9%81-%D8%A3%D8%BA%D8%A7-%D8%A7%D9%84%D8%AD%D9%8A%D9%86/"
+        },
+        {
+          "src": "./monuments/photos/yusuf-agha/western-mashrabiyya.jpg",
+          "caption": {
+            "en": "Monumental turned-wood mashrabiyya screen filling the western wall (compare Behrens-Abouseif, Pl. 124), originally overlooking the Khalīj canal",
+            "ar": "المشربية الخشبية الضخمة بالجدار الغربي (قارن لوحة 124 عند بيرنس أبو سيف) وكانت تُطلّ أصلًا على الخليج المصري وبساتينه"
+          },
+          "credit": {
+            "en": "Civilization Lovers — Dr. Muḥammad Ḥamza Architectural Field Visit (2013)",
+            "ar": "منتدى عشاق الحضارة والآثار — زيارة د. محمد حمزة الميدانية (2013)"
+          },
+          "creditUrl": "https://civilizationlovers.wordpress.com/2013/04/28/%D9%85%D8%B3%D8%AC%D8%AF-%D9%8A%D9%88%D8%B3%D9%81-%D8%A3%D8%BA%D8%A7-%D8%A7%D9%84%D8%AD%D9%8A%D9%86/"
+        },
+        {
+          "src": "./monuments/photos/yusuf-agha/side-iwan-balcony.jpg",
+          "caption": {
+            "en": "Side īwān with ablaq stone arch and full-width upper wooden balcony (one of three balconies forming an unusual upper level)",
+            "ar": "إيوان جانبي بعقد أبلق تشغله شرفة خشبية تمتد بكامل عرضه (إحدى ثلاث شرفات علوية نادرة في الإيوانات الجانبية)"
+          },
+          "credit": {
+            "en": "Civilization Lovers — Dr. Muḥammad Ḥamza Architectural Field Visit (2013)",
+            "ar": "منتدى عشاق الحضارة والآثار — زيارة د. محمد حمزة الميدانية (2013)"
+          },
+          "creditUrl": "https://civilizationlovers.wordpress.com/2013/04/28/%D9%85%D8%B3%D8%AC%D8%AF-%D9%8A%D9%88%D8%B3%D9%81-%D8%A3%D8%BA%D8%A7-%D8%A7%D9%84%D8%AD%D9%8A%D9%86/"
+        },
+        {
+          "src": "./monuments/photos/yusuf-agha/mihrab-detail.jpg",
+          "caption": {
+            "en": "Ablaq stone mihrab hood framed by painted arabesque spandrels, calligraphic medallions, and Qurʾānic frieze (Q. 3:39)",
+            "ar": "طاسة المحراب الحجرية الممشّقة تحيط بها زخارف نباتية ملوّنة وجامتا الجلالة والنبوة وشريط قرآني (آل عمران: 39)"
+          },
+          "credit": {
+            "en": "Civilization Lovers — Dr. Muḥammad Ḥamza Architectural Field Visit (2013)",
+            "ar": "منتدى عشاق الحضارة والآثار — زيارة د. محمد حمزة الميدانية (2013)"
+          },
+          "creditUrl": "https://civilizationlovers.wordpress.com/2013/04/28/%D9%85%D8%B3%D8%AC%D8%AF-%D9%8A%D9%88%D8%B3%D9%81-%D8%A3%D8%BA%D8%A7-%D8%A7%D9%84%D8%AD%D9%8A%D9%86/"
+        },
+        {
+          "src": "./monuments/photos/yusuf-agha/wooden-minbar.jpg",
+          "caption": {
+            "en": "Carved wooden minbar with Mamluk-revival geometric strapwork panels and turned-wood mashrabiyya staircase balustrades",
+            "ar": "المنبر الخشبي المحفور بحشواته الهندسية المملوكية ودرابزين السلم من خشب الخرط (المشربية)"
+          },
+          "credit": {
+            "en": "Civilization Lovers — Dr. Muḥammad Ḥamza Architectural Field Visit (2013)",
+            "ar": "منتدى عشاق الحضارة والآثار — زيارة د. محمد حمزة الميدانية (2013)"
+          },
+          "creditUrl": "https://civilizationlovers.wordpress.com/2013/04/28/%D9%85%D8%B3%D8%AC%D8%AF-%D9%8A%D9%88%D8%B3%D9%81-%D8%A3%D8%BA%D8%A7-%D8%A7%D9%84%D8%AD%D9%8A%D9%86/"
+        },
+        {
+          "src": "./monuments/photos/yusuf-agha/painted-ceiling.jpg",
+          "caption": {
+            "en": "Detail of the richly painted and gilded coffered timber ceiling",
+            "ar": "تفصيل من السقف الخشبي المبرطم المزخرف بالتذهيب والرسوم الهندسية والنباتية"
+          },
+          "credit": {
+            "en": "Civilization Lovers — Dr. Muḥammad Ḥamza Architectural Field Visit (2013)",
+            "ar": "منتدى عشاق الحضارة والآثار — زيارة د. محمد حمزة الميدانية (2013)"
+          },
+          "creditUrl": "https://civilizationlovers.wordpress.com/2013/04/28/%D9%85%D8%B3%D8%AC%D8%AF-%D9%8A%D9%88%D8%B3%D9%81-%D8%A3%D8%BA%D8%A7-%D8%A7%D9%84%D8%AD%D9%8A%D9%86/"
+        }
+      ],
       "en": {
         "title": "The Mosque of Amir Yūsuf Āghā al-Ḥīn",
-        "subtitle": "Early-17th-century revival of classic Cairene Mamluk ornament",
-        "summary": "Standing beside the historic canal (Khalīj) edge in al-Sayyida Zaynab, this graceful compact mosque demonstrates how seventeenth-century local patrons proudly revived intimate Mamluk qāʿa proportions, inlaid woodwork, and painted ceilings rather than strictly copying Istanbul.",
+        "subtitle": "Freestanding Mamluk-revival mosque beside the historic Khalīj canal",
+        "summary": "Built in 1625 by a Circassian amir near the Museum of Islamic Art, this freestanding raised mosque follows classic Mamluk traditions everywhere except its slender Ottoman pencil minaret. An attached domed family mausoleum was demolished in the 19th century to open Muḥammad ʿAlī Street. Its Mamluk-revival qāʿa plan is enriched with polychrome marble, painted ceilings, a monumental western mashrabiyya screen that once overlooked the Khalīj canal and gardens, and full-width wooden balconies across the three side īwāns.",
         "patron": "Amir Yūsuf Āghā al-Ḥīn",
-        "district": "al-Sayyida Zaynab / Port Saʿīd Street",
+        "district": "Bāb al-Khalq / Port Saʿīd Street (near Museum of Islamic Art)",
         "typology": "Mamluk-Revival Urban Mosque",
         "materials": "Limestone, polychrome marble, painted wood, turned mashrabiyya",
         "features": [
           {
-            "title": "Intimate Mamluk Qāʿa Plan",
-            "text": "Arranges cozy prayer halls around a central timber-lantern courtyard recalling fifteenth-century Qāytbāy prototypes."
+            "title": "Raised Mamluk Qāʿa Plan & Side Balconies",
+            "text": "The freestanding mosque uses a classic Mamluk qāʿa layout with four īwāns around a central lanterned hall. Unusual wooden balconies span the full width of the three side īwāns, forming a rare upper level whose exact function remains unclear."
           },
           {
-            "title": "Rich Painted Timber Ceilings",
-            "text": "Coiling gilded floral arabesques and crisp geometric star panels demonstrate unbroken Cairene woodworking vitality under Ottoman rule."
+            "title": "Western Wall Mashrabiyya Overlooking the Khalīj",
+            "text": "A grand turned-wood mashrabiyya screen occupies the western wall—originally positioned along the eastern bank of the Khalīj canal so worshippers could enjoy breezes and garden views, as in Cairene domestic architecture."
           },
           {
-            "title": "Hybrid Entrance & Minaret",
-            "text": "Balances a modest local-style stone portal with a crisp slender Ottoman-era pencil finial."
+            "title": "Original & 20th-Century Sabīl-Kuttābs",
+            "text": "The original 1625 sabīl-kuttāb stands on the eastern façade beside the portal. A second sabīl on the northwestern corner was added during 20th-century restoration after the canal was filled in—an anachronistic imitation of ʿAbd al-Raḥmān Katkhudā’s sabīl (built over a century later)."
           },
           {
-            "title": "Polychrome Marble Mihrab",
-            "text": "Warmly inlaid vertical stone bands recall Cairo’s beloved Mamluk decorative grammar."
+            "title": "Ottoman Pencil Minaret & Mamluk Interior",
+            "text": "Its sole overt Ottoman element is the slender pencil minaret rising from the exterior. Inside, ablaq arches, painted and gilded timber ceilings, a geometric carved wooden minbar, and marble-inlaid mihrab celebrate unbroken Cairene craftsmanship."
           }
         ]
       },
       "ar": {
         "title": "جامع الأمير يوسف أغا الحين",
-        "subtitle": "إحياء تقاليد العمارة المملوكية الدقيقة في القرن السابع عشر",
-        "summary": "يقوم بحي السيدة زينب على امتداد الخليج المصري قديمًا، ويُبرز استمرار تمسّك الرعاة المحليين في العهد العثماني بنسب القاعة المملوكية الحميمية والأخشاب المذهّبة والرخام الملوّن.",
+        "subtitle": "مسجد معلّق يحيي تقاليد العمارة المملوكية على ضفة الخليج المصري",
+        "summary": "أنشأه عام 1625 أمير شركسي قرب متحف الفن الإسلامي بباب الخلق، وهو مسجد حرّ ومعلّق يتبع التقاليد المملوكية في كل تفاصيله باستثناء مئذنته القلمية العثمانية. وكانت تلحق به قبة ضريحية للأمير وأسرته هُدمت في القرن التاسع عشر لشقّ شارع محمد علي. ويتميّز تخطيط القاعة المملوكية فيه برخام ملوّن وأسقف خشبية مذهّبة، ومشربية ضخمة بالجدار الغربي كانت تطلّ على الخليج المصري، وثلاث شرفات خشبية علوية نادرة تمتد بكامل عرض الإيوانات الجانبية.",
         "patron": "الأمير يوسف أغا الحين",
-        "district": "السيدة زينب / شارع بورسعيد",
+        "district": "باب الخلق / شارع بورسعيد (قرب متحف الفن الإسلامي)",
         "typology": "مسجد حضري على الطراز المملوكي",
         "materials": "حجر جيري، رخام ملوّن، خشب مزخرف، مشربيات",
         "features": [
           {
-            "title": "تخطيط القاعة المملوكي",
-            "text": "تلتف الأروقة حول صحن صغير تغطّيه شخشيخة خشبية استحضارًا لمساجد عصر قايتباي."
+            "title": "تخطيط القاعة المملوكي والشرفات العلوية",
+            "text": "ينتظم المسجد الحر على تخطيط قاعة مملوكية ذات أربعة إيوانات حول صحن وسطي. ومن خصائصه الفريدة وجود شرفات خشبية تمتد بكامل عرض الإيوانات الثلاثة المحيطة بإيوان القبلة مكوّنةً ما يشبه طابقًا علويًا لا يُعرف على وجه اليقين إن كانت كلها دِكَكًا للتلاوة."
           },
           {
-            "title": "الأسقف الخشبية المذهّبة",
-            "text": "تؤكّد حيوية حرف النجارة والتذهيب القاهرية المتواصلة في القرن السابع عشر."
+            "title": "مشربية الجدار الغربي المطلة على الخليج",
+            "text": "تشغل الجدار الغربي مشربية خشبية ضخمة من خشب الخرط؛ إذ شُيّد المسجد على الضفة الشرقية للخليج المصري، وصُمّمت نوافذه لإدخال الهواء وإتاحة النظر إلى الخليج وبساتينه على غرار العمارة السكنية القاهرية."
           },
           {
-            "title": "تآلف المدخل والمئذنة",
-            "text": "يجمع بين مدخل حجري محلي رصين ومئذنة رشيقة بلمسة عثمانية."
+            "title": "السبيل والكُتّاب الأصلي والمضاف حديثًا",
+            "text": "يقع السبيل والكُتّاب الأصلي (1625) على الواجهة الشرقية بجوار المدخل. أما السبيل القائم في الزاوية الشمالية الغربية فأُضيف أثناء الترميم في القرن العشرين بعد ردم الخليج، وهو تقليد متأخر لسبيل عبد الرحمن كتخدا الذي بُني بعد جامع يوسف أغا بأكثر من قرن."
           },
           {
-            "title": "المحراب الرخامي المطعّم",
-            "text": "يواصل تقاليد التطعيم الرخامي الرأسي المملوكي."
+            "title": "المئذنة القلمية العثمانية والداخلية المملوكية",
+            "text": "المئذنة الرشيقة ذات القمة المخروطية هي العنصر العثماني الوحيد الصريح بالجامع، بينما تحتفي داخليته بالعقود الممشّقة (الأبلق) والأسقف الخشبية المبرطمة المذهّبة والمنبر الهندسي والمحراب الحجري المطعّم."
           }
         ]
       }

@@ -104,7 +104,7 @@
       loadingTitle: "Loading chapter…",
       footerHtml:
         '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Survey numbers in <code>[ ]</code> refer to the Index of Islamic Monuments in Cairo.<br />' +
-        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons; real-scale vector traces, restyled maps, and monochrome-restored architectural plates from public-domain and open-licensed surveys (Britannica 1883, Pococke 1743, Banister Fletcher, Baedeker 1914, and Wikimedia Commons).'
+        '<strong>Credits:</strong> Verified photographs from Wikimedia Commons, CULTNAT (Bibliotheca Alexandrina), and archival heritage documentation; real-scale vector traces, restyled maps, and monochrome-restored architectural plates from public-domain and open-licensed surveys (Britannica 1883, Pococke 1743, Banister Fletcher, Baedeker 1914, and Wikimedia Commons).'
     },
     ar: {
       searchPlaceholder: "ابحث بالأثر أو رقم المسح [319] أو العنصر…",
@@ -139,7 +139,7 @@
       loadingTitle: "جارٍ تحميل الفصل…",
       footerHtml:
         '<strong>المصدر الأساسي:</strong> بهرنس-أبو سيف، دوريس. <em>العمارة الإسلامية في القاهرة: مقدمة</em> (<em>Islamic Architecture in Cairo: An Introduction</em>). دراسات في الفن والعمارة الإسلامية، ملاحق مجلة <em>مقرنصات</em>، المجلد 3. لايدن ونيويورك: بريل، 1989 (ISBN 90-04-08677-3)؛ القاهرة: دار نشر الجامعة الأمريكية بالقاهرة، 1989 (ISBN 977-424-203-3). الأرقام داخل <code>[ ]</code> تشير إلى فهرس الآثار الإسلامية في القاهرة (هيئة المساحة).<br />' +
-        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز؛ وتتبّعات متجهة حقيقية بمقياس الرسم وخرائط منسّقة ولوحات معمارية مرمّمة بالأبيض والأسود عن المسوح التاريخية والمصادر المفتوحة (بريتانيكا 1883، بوكوك 1743، بانيستر فليتشر، بيديكر 1914، وويكيميديا كومنز).'
+        '<strong>الحقوق:</strong> صور فوتوغرافية موثّقة من ويكيميديا كومنز ومركز توثيق التراث الحضاري والطبيعي (مكتبة الإسكندرية) وأرشيفات التوثيق التراثي؛ وتتبّعات متجهة حقيقية بمقياس الرسم وخرائط منسّقة ولوحات معمارية مرمّمة بالأبيض والأسود عن المسوح التاريخية والمصادر المفتوحة (بريتانيكا 1883، بوكوك 1743، بانيستر فليتشر، بيديكر 1914، وويكيميديا كومنز).'
     }
   };
 
@@ -219,7 +219,7 @@
 
     inflight[id] = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = `./monuments/data/${id}.js?v=7`;
+      s.src = `./monuments/data/${id}.js?v=9`;
       s.async = true;
       s.onload = () => {
         delete inflight[id];
