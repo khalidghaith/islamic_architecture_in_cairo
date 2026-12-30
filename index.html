@@ -1220,6 +1220,13 @@
     // Wire primary SPA tabs & brand link
     document.getElementById("brand-link").addEventListener("click", (e) => {
       e.preventDefault();
+      if (state.modalId != null) closeModal();
+      if (state.qrOpen) closeQrModal({ restoreFocus: false });
+      state.era = "all";
+      state.cat = "all";
+      state.lastDropdownCat = "all";
+      state.query = "";
+      state.queries.timeline = "";
       navigateTo("timeline");
     });
     document.getElementById("nav-timeline").addEventListener("click", () => {
