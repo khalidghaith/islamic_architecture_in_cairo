@@ -213,7 +213,7 @@
 
     inflight[id] = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = `./monuments/data/${id}.js?v=2`;
+      s.src = `./monuments/data/${id}.js?v=3`;
       s.async = true;
       s.onload = () => {
         delete inflight[id];

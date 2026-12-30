@@ -526,15 +526,36 @@ button, input, select {
 }
 
 .ruler-ticks {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 12px;
   margin-top: 5px;
   font-size: 10px;
-  line-height: 1;
+  line-height: 12px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.56);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.03em;
+}
+
+.ruler-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+[dir="rtl"] .ruler-ticks span {
+  transform: translateX(50%);
+}
+
+.ruler-ticks .tick-start {
+  inset-inline-start: 0;
+  transform: none !important;
+}
+
+.ruler-ticks .tick-end {
+  inset-inline-end: 0;
+  transform: none !important;
 }
 
 /* ==========================================================================

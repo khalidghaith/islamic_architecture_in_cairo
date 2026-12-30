@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Important Events in the History of Cairo (632–1805)</title>
-  <meta name="description" content="An interactive architectural chronology and plate gallery tracing the history of Cairo from 632 to 1805, based on Doris Behrens-Abouseif's Islamic Architecture in Cairo." />
+  <title>Important Events in the History of Cairo (632–1914)</title>
+  <meta name="description" content="An interactive architectural chronology and plate gallery tracing the history of Cairo from 632 to 1914, based on Doris Behrens-Abouseif's Islamic Architecture in Cairo." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%23111315'/%3E%3Cpath d='M16 7a7 7 0 0 0-7 7v11h14V14a7 7 0 0 0-7-7zm0 3a4 4 0 0 1 4 4v8h-8v-8a4 4 0 0 1 4-4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20" />
+  <link rel="stylesheet" href="./styles.css?v=21" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -18,9 +18,9 @@
   <div class="sticky-header">
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" id="brand-link" href="#timeline" aria-label="Cairo 632–1805 top">
+        <a class="brand" id="brand-link" href="#timeline" aria-label="Cairo 632–1914 top">
           <span id="brand-name" class="brand-name">Cairo</span>
-          <span id="brand-span" class="brand-span">632–1805</span>
+          <span id="brand-span" class="brand-span">632–1914</span>
         </a>
 
         <nav class="segmented" id="primary-tabs" role="tablist" aria-label="Primary navigation">
@@ -64,13 +64,14 @@
         <div class="ruler-scroll">
           <div class="ruler-lanes" id="ruler-lanes"></div>
           <div class="ruler-ticks">
-            <span>632</span>
-            <span>800</span>
-            <span>1000</span>
-            <span>1200</span>
-            <span>1400</span>
-            <span>1600</span>
-            <span>1805</span>
+            <span class="tick-start">632</span>
+            <span style="inset-inline-start:13.10%">800</span>
+            <span style="inset-inline-start:28.71%">1000</span>
+            <span style="inset-inline-start:44.31%">1200</span>
+            <span style="inset-inline-start:59.91%">1400</span>
+            <span style="inset-inline-start:75.51%">1600</span>
+            <span style="inset-inline-start:91.11%">1800</span>
+            <span class="tick-end">1914</span>
           </div>
         </div>
       </nav>
@@ -85,7 +86,7 @@
 
   <div id="timeline-view" class="view-panel">
     <section id="top" class="hero">
-      <p id="hero-eyebrow" class="hero-eyebrow">Illustrated Chronology &bull; 632–1805</p>
+      <p id="hero-eyebrow" class="hero-eyebrow">Illustrated Chronology &bull; 632–1914</p>
       <h1 id="hero-title">Important Events in the History of Cairo</h1>
       <p id="hero-subtitle" class="hero-subtitle">
         An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.
@@ -256,7 +257,7 @@
         </svg>
       </button>
       <p id="qr-eyebrow" class="qr-eyebrow">Share Website</p>
-      <h2 id="qr-title" class="qr-title">Cairo (632–1805)</h2>
+      <h2 id="qr-title" class="qr-title">Cairo (632–1914)</h2>
       <div id="qr-scope" class="qr-scope hidden" role="group" aria-label="QR link target">
         <button id="qr-scope-site" class="qr-scope-btn active" type="button" aria-pressed="true">Website</button>
         <button id="qr-scope-page" class="qr-scope-btn" type="button" aria-pressed="false">Current View</button>
@@ -284,8 +285,8 @@
     <strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.
   </footer>
 
-  <script src="./ar-data.js?v=5"></script>
-  <script src="./monuments/monument-page.js?v=13"></script>
+  <script src="./ar-data.js?v=6"></script>
+  <script src="./monuments/monument-page.js?v=14"></script>
   <script src="./qr.js?v=1"></script>
   <script>
     const PLATES = {
@@ -406,10 +407,10 @@
       { id: "ayyubid", label: "Ayyubid", color: "#CFCEA2", ink: "#111315", inkSoft: "rgba(17, 19, 21, 0.74)", text: "#686740", range: [1169, 1250] },
       { id: "bahri", label: "Bahri Mamluk", color: "#F1CF9F", ink: "#111315", inkSoft: "rgba(17, 19, 21, 0.74)", text: "#84602E", range: [1250, 1382] },
       { id: "circassian", label: "Circassian Mamluk", color: "#E39565", ink: "#111315", inkSoft: "rgba(17, 19, 21, 0.76)", text: "#965127", range: [1382, 1517] },
-      { id: "ottoman", label: "Ottoman & 1798–1805", color: "#CA572B", ink: "#FFFFFF", inkSoft: "rgba(255, 255, 255, 0.86)", text: "#A8431D", range: [1517, 1805] }
+      { id: "ottoman", label: "Ottoman (1517–1914)", color: "#CA572B", ink: "#FFFFFF", inkSoft: "rgba(255, 255, 255, 0.86)", text: "#A8431D", range: [1517, 1914] }
     ];
 
-    // Proportional ruler spans (capped visually at 1805 for clarity while showing full text)
+    // Proportional ruler spans across 632–1914
     const RULER_LANES = [
       [
         { eraId: "early", label: "Umayyad", tip: "Umayyad Dynasty, Damascus (661–750)", start: 661, end: 750, color: "#2C4030", ink: "#FFFFFF" },
@@ -422,7 +423,7 @@
         { eraId: "ayyubid", label: "Ayyubid", tip: "Ayyubid Period (1171–1250)", start: 1171, end: 1250, color: "#CFCEA2", ink: "#111315" },
         { eraId: "bahri", label: "Bahri Mamluk", tip: "Bahri Mamluk Period (1250–1382)", start: 1250, end: 1382, color: "#F1CF9F", ink: "#111315" },
         { eraId: "circassian", label: "Circassian Mamluk", tip: "Circassian Mamluk Period (1382–1517)", start: 1382, end: 1517, color: "#E39565", ink: "#111315" },
-        { eraId: "ottoman", label: "Ottoman (1517–1914)", tip: "Ottoman Period (1517–1914)", start: 1517, end: 1805, color: "#CA572B", ink: "#FFFFFF" }
+        { eraId: "ottoman", label: "Ottoman (1517–1914)", tip: "Ottoman Period (1517–1914)", start: 1517, end: 1914, color: "#CA572B", ink: "#FFFFFF" }
       ]
     ];
 
@@ -476,9 +477,9 @@
 
     const ERA_MAP = Object.fromEntries(ERAS.map(e => [e.id, e]));
     const EN_UI = {
-      pageTitle: "Important Events in the History of Cairo (632–1805)",
+      pageTitle: "Important Events in the History of Cairo (632–1914)",
       brandName: "Cairo",
-      brandSpan: "632–1805",
+      brandSpan: "632–1914",
       viewTimeline: "Timeline",
       viewMonuments: "Monuments",
       searchPlaceholder: "Search year, monument, ruler…",
@@ -488,7 +489,7 @@
       langSwitchAria: "Switch language to Arabic",
       qrBtnAria: "Share via QR code",
       qrEyebrow: "Share Website",
-      qrTitle: "Cairo (632–1805)",
+      qrTitle: "Cairo (632–1914)",
       qrCloseAria: "Close QR share dialog",
       qrScopeSite: "Website",
       qrScopePage: "Current View",
@@ -497,7 +498,7 @@
       qrDownload: "Download PNG",
       qrNativeShare: "Share",
       qrHint: "Point any phone camera at the code to open the site directly.",
-      heroEyebrow: "Illustrated Chronology • 632–1805",
+      heroEyebrow: "Illustrated Chronology • 632–1914",
       heroTitle: "Important Events in the History of Cairo",
       heroSubtitleHtml:
         'An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.',
@@ -677,7 +678,7 @@
 
     function renderRuler() {
       const lanesEl = document.getElementById("ruler-lanes");
-      const MIN = 632, MAX = 1805, TOTAL = MAX - MIN;
+      const MIN = 632, MAX = 1914, TOTAL = MAX - MIN;
       const isAr = state.lang === "ar" && AR_DATA;
       lanesEl.innerHTML = RULER_LANES.map((lane, laneIdx) => {
         const buttons = lane.map((span, spanIdx) => {

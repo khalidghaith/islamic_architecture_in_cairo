@@ -137,18 +137,6 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo_Citadel_20190604_110601.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/6/60/Courtyard_of_a_mosque_at_the_Cairo_Citadel%2C_2020.jpg",
-          "caption": {
-            "en": "Citadel of Cairo — Courtyard & arcades",
-            "ar": "قلعة صلاح الدين الأيوبي (قلعة القاهرة) — الصحن والأروقة"
-          },
-          "credit": {
-            "en": "Wikimedia Commons (Courtyard of a mosque at the Cairo Citadel, 2020)",
-            "ar": "ويكيميديا كومنز (Courtyard of a mosque at the Cairo Citadel, 2020)"
-          },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Courtyard_of_a_mosque_at_the_Cairo_Citadel,_2020.jpg"
-        },
-        {
           "src": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Bab_al-Azab%2C_Gate_to_Selah-Al-Din_%28Saladin%29_Citadel%2C_Cairo_%289797479385%29.jpg",
           "caption": {
             "en": "Citadel of Cairo — Entrance portal",

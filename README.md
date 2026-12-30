@@ -1,6 +1,6 @@
-# Islamic Architecture in Cairo (632–1805)
+# Islamic Architecture in Cairo (632–1914)
 
-A static, zero-dependency, bilingual (**English LTR / Arabic RTL**) interactive chronology, reference plate gallery, and architectural monument guide tracing Cairo from the foundation of al-Fusṭāṭ (641–642) through Ottoman rule (1805).
+A static, zero-dependency, bilingual (**English LTR / Arabic RTL**) interactive chronology, reference plate gallery, and architectural monument guide tracing Cairo from the foundation of al-Fusṭāṭ (641–642) through Ottoman rule (1914).
 
 ## Primary Source Citation
 
@@ -19,13 +19,13 @@ The chronology preserves the printed entry `1277 — Baybars defeats the Mongols
 
 ## Monument Guides (Part II, Chapters IV–IX)
 
-Total coverage: **60 bilingual monuments**, **322 verified photographs**, and **9 measured architectural drawings**.
+Total coverage: **60 bilingual monuments**, **321 verified photographs**, and **9 measured architectural drawings**.
 
 | Chapter | File | Monuments | Photos | Architectural Drawings |
 |---|---|---:|---:|---:|
 | Ch. IV: Early Islamic (pp. 47–57) | `monuments/early-islamic.html` | 3 | 20 | 3 (`amr-plan.svg`, `nilometer-section.png`, `ibn-tulun-plan.svg`) |
 | Ch. V: Fatimid (pp. 58–77) | `monuments/fatimid.html` | 8 | 50 | 2 (`al-azhar-plan.png`, `bab-al-nasr-plan.png`) |
-| Ch. VI: Ayyubid (pp. 78–93) | `monuments/ayyubid.html` | 5 | 28 | 1 (`citadel-plan.svg`) |
+| Ch. VI: Ayyubid (pp. 78–93) | `monuments/ayyubid.html` | 5 | 27 | 1 (`citadel-plan.svg`) |
 | Ch. VII: Bahri Mamluk (pp. 94–132) | `monuments/bahri-mamluk.html` | 17 | 99 | 1 (`sultan-hasan-plan.svg`) |
 | Ch. VIII: Circassian Mamluk (pp. 133–157) | `monuments/circassian-mamluk.html` | 15 | 81 | 1 (`qaytbay-plan.png`) |
 | Ch. IX: Ottoman (pp. 158–170) | `monuments/ottoman.html` | 12 | 44 | 1 (`muhammad-ali-plan.png`) |

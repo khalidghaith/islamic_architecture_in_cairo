@@ -5,9 +5,9 @@
 
 window.CAIRO_AR = {
   ui: {
-    pageTitle: "أهم الأحداث في تاريخ القاهرة (\u2066632–1805\u2069)",
+    pageTitle: "أهم الأحداث في تاريخ القاهرة (\u2066632–1914\u2069)",
     brandName: "القاهرة",
-    brandSpan: "\u2066632–1805\u2069",
+    brandSpan: "\u2066632–1914\u2069",
     viewTimeline: "الخط الزمني",
     viewMonuments: "الآثار",
     searchPlaceholder: "ابحث بالسنة أو الأثر أو الحاكم…",
@@ -17,7 +17,7 @@ window.CAIRO_AR = {
     langSwitchAria: "Switch language to English",
     qrBtnAria: "مشاركة عبر رمز QR",
     qrEyebrow: "مشاركة الموقع",
-    qrTitle: "القاهرة (\u2066632–1805\u2069)",
+    qrTitle: "القاهرة (\u2066632–1914\u2069)",
     qrCloseAria: "إغلاق نافذة رمز QR",
     qrScopeSite: "الموقع الرئيسي",
     qrScopePage: "الصفحة الحالية",
@@ -26,7 +26,7 @@ window.CAIRO_AR = {
     qrDownload: "تنزيل PNG",
     qrNativeShare: "مشاركة",
     qrHint: "وجّه كاميرا أي هاتف نحو الرمز لفتح الموقع مباشرةً.",
-    heroEyebrow: "تسلسل زمني مصوّر • \u2066632–1805\u2069",
+    heroEyebrow: "تسلسل زمني مصوّر • \u2066632–1914\u2069",
     heroTitle: "أهم الأحداث في تاريخ القاهرة",
     heroSubtitleHtml:
       'تسلسل معماري تفاعلي مستند إلى كتاب دوريس بهرنس-أبو سيف <em>العمارة الإسلامية في القاهرة: مقدمة</em> (1989، ص xvii–xviii)، مقرون بلوحات مرجعية مطابقة لكل أثر وحدث تاريخي.',
@@ -76,7 +76,7 @@ window.CAIRO_AR = {
     ayyubid: "العصر الأيوبي",
     bahri: "المماليك البحرية",
     circassian: "المماليك الجراكسة",
-    ottoman: "العصر العثماني و1798–1805"
+    ottoman: "العصر العثماني (\u20661517–1914\u2069)"
   },
 
   rulerLanes: [
