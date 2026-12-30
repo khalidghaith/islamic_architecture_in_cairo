@@ -20,7 +20,7 @@ The chronology preserves the printed entry `1277 — Baybars defeats the Mongols
 
 ## Monument Guides (Part II, Chapters IV–IX)
 
-Total coverage: **60 bilingual monuments**, **330 verified photographs**, and **29 architectural drawings**.
+Total coverage: **60 bilingual monuments**, **330 verified photographs**, and **30 architectural drawings**.
 
 | Chapter | File | Monuments | Photos | Architectural Drawings |
 |---|---|---:|---:|---:|
@@ -29,7 +29,7 @@ Total coverage: **60 bilingual monuments**, **330 verified photographs**, and **
 | Ch. VI: Ayyubid (pp. 78–93) | `monuments/ayyubid.html` | 5 | 27 | 2 (`citadel-plan.svg`, `salih-madrasa-plan.svg`) |
 | Ch. VII: Bahri Mamluk (pp. 94–132) | `monuments/bahri-mamluk.html` | 17 | 101 | 7 (`qalawun-plan.svg`, `sanjar-al-jawli-plan.svg`, `baybars-jashankir-plan.svg`, `zayn-al-din-yusuf-plan.svg`, `shaykhu-mosque-plan.svg`, `shaykhu-khanqah-plan.svg`, `sultan-hasan-plan.svg`) |
 | Ch. VIII: Circassian Mamluk (pp. 133–157) | `monuments/circassian-mamluk.html` | 15 | 81 | 8 (`barquq-plan.svg`, `faraj-barquq-plan.svg`, `inal-plan.svg`, `qaytbay-plan.png`, `qijmas-plan.svg`, `al-ghuri-plan.svg`, `qurqumas-plan.svg`, `khayrbak-plan.svg`) |
-| Ch. IX: Ottoman (pp. 158–170) | `monuments/ottoman.html` | 12 | 51 | 4 (`sinan-pasha-plan.svg`, `malika-safiyya-plan.svg`, `uthman-katkhuda-plan.svg`, `muhammad-ali-plan.png`) |
+| Ch. IX: Ottoman (pp. 158–170) | `monuments/ottoman.html` | 12 | 51 | 5 (`sinan-pasha-plan.svg`, `malika-safiyya-plan.svg`, `uthman-katkhuda-plan.svg`, `muhammad-ali-plan.png`, `muhammad-ali-elevation.png`) |
 
 Three monuments currently have no verified open-licensed Wikimedia Commons photographs (`[561]` Sabil of al-Nāṣir Muḥammad, `[225]` Takiyya of Sulaymān Pasha, and `[210]` Mosque of Ḥasan Pasha Ṭāhir) and display a concise bilingual archival note instead of borrowed imagery.
 
@@ -39,6 +39,7 @@ Each photographic or archival plate is mapped strictly 1-to-1 to its correspondi
 
 - **Doris Behrens-Abouseif, *Islamic Architecture in Cairo: An Introduction* (Brill / AUC Press, 1989):** 18 real-scale vector-traced architectural drawings — Figs. 15–17, 19–25, and 27–35 — reproducing original surveys after K. A. C. Creswell (*The Muslim Architecture of Egypt*) and the Egyptian Department of Antiquities.
 - **Archnet / Arabic Wikipedia:** Cleaned vector-traced ground plan of the Complex of Sultan Qānṣūh al-Ghūrī (`al-ghuri-plan.svg`, Archnet media 44570 via `Plan_of_Sultan_Al-Ghuri_Complex.jpg`).
+- **El-Torky (2018) / Ministry of Awqaf (1983):** Cleaned measured ground plan (`muhammad-ali-plan.png`) and principal façade elevation (`muhammad-ali-elevation.png`) of the Mosque of Muḥammad ʿAlī (`[503]`), from A. A. El-Torky, *Alexandria Engineering Journal* 57(4), `doi:10.1016/j.aej.2018.11.002` (after S. M. Mohammed, *Encyclopedia of Egypt's Mosques*, Ministry of Awqaf, 1983).
 - **Wikimedia Commons:** Monument photographs across all six chapters, timeline plates, and the restyled Cairo Citadel vector plan (`GD-EG-Citadelle_du_Caire-map.svg`, CC BY-SA 2.5).
 - **Egyptian Ministry of Tourism and Antiquities (`egymonuments.gov.eg`):** Bāb al-Futūḥ, Madrasa & Mausoleum of al-Ṣāliḥ Najm al-Dīn Ayyūb, and Complex of Sultan Qānṣūh al-Ghūrī.
 - **CULTNAT (Bibliotheca Alexandrina) & Archival Field Visits:** Mosque of Amīr Yūsuf Āghā al-Ḥīn (`[196]`) exterior and interior documentation, via `islamic.cultnat.org`, Prayer Now historic Cairo archive, and Civilization Lovers (Dr. Muḥammad Ḥamza, 2013).

@@ -1415,87 +1415,96 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
       },
       "eraColor": "#CA572B",
       "typeId": "ottoman-domed",
-      "drawing": {
-        "src": "./monuments/drawings/muhammad-ali-plan.png?v=1",
-        "type": {
-          "en": "Measured Floor Plan (Archival B&W)",
-          "ar": "مسقط أفقي بمقياس رسم (ترميم أبيض وأسود)"
+      "drawings": [
+        {
+          "src": "./monuments/drawings/muhammad-ali-plan.png?v=2",
+          "type": {
+            "en": "Measured Floor Plan (Cleaned Plate)",
+            "ar": "مسقط أفقي بمقياس رسم (لوحة منقّاة)"
+          },
+          "title": {
+            "en": "Mosque of Muḥammad ʿAlī (The Alabaster Mosque) — Ground Plan",
+            "ar": "جامع محمد علي (جامع المرمر) — المسقط الأفقي"
+          },
+          "caption": {
+            "en": "Cleaned measured ground plan of the Mosque of Muḥammad ʿAlī (41 × 41 m prayer hall, metric scale 0–40 m), replacing the faded 1914 Baedeker diagram. Shows the four massive dome-bearing piers, protruding qibla mihrab bay (left), lateral exterior galleries, twin corner minaret bases with spiral stairs, arcaded courtyard with octagonal ablution pavilion (ḥanafiyya), and clock tower pavilion centered on the opposite arcade (right).",
+            "ar": "مسقط أفقي مقاس ومنقّى لجامع محمد علي (بيت صلاة بأبعاد 41 × 41 م، ومقياس رسم 0–40 م)، بديلاً عن رسم بيديكر الباهت لعام 1914. يُظهر الدعامات الأربع الضخمة الحاملة للقبة، وبروز محراب القبلة (يسارًا)، والأروقة الجانبية الخارجية، وقاعدتي المئذنتين الركنيتين بسلالمهما الحلزونية، والصحن ذا الأروقة والفسقية المثمّنة (الحنفية)، وبرج الساعة في منتصف الرواق المقابل (يمينًا)."
+          },
+          "legend": [
+            {
+              "n": "A",
+              "accent": true,
+              "en": "41 × 41 m square prayer hall with four massive piers supporting the central dome & four semi-domes",
+              "ar": "بيت صلاة مربّع (41 × 41 م) بأربع دعامات ضخمة تحمل القبة المركزية وأنصاف القباب الأربع"
+            },
+            {
+              "n": "B",
+              "accent": true,
+              "en": "Protruding qibla mihrab bay (far left) & flanking open lateral arcaded galleries",
+              "ar": "بروز المحراب بجدار القبلة (أقصى اليسار) والأروقة الجانبية الخارجية المكشوفة"
+            },
+            {
+              "n": "C",
+              "en": "Twin corner minaret bases with spiral staircases flanking the wall between prayer hall & courtyard",
+              "ar": "قاعدتا المئذنتين التوأمين بسلالمهما الحلزونية عند التقاء بيت الصلاة بالصحن"
+            },
+            {
+              "n": "D",
+              "en": "Arcaded courtyard (ṣaḥn) with octagonal ablution fountain (ḥanafiyya) & clock tower pavilion (far right)",
+              "ar": "الصحن ذو الأروقة، وتوسطه فسقية الوضوء المثمّنة (الحنفية)، وبرج الساعة (أقصى اليمين)"
+            }
+          ],
+          "credit": {
+            "en": "El-Torky (2018), Alexandria Eng. J. 57(4) — after Ministry of Awqaf (1983)",
+            "ar": "التركي (2018)، مجلة هندسة الإسكندرية 57(4) — عن وزارة الأوقاف (1983)"
+          },
+          "creditUrl": "https://doi.org/10.1016/j.aej.2018.11.002"
         },
-        "title": {
-          "en": "Mosque of Muḥammad ʿAlī (The Alabaster Mosque) — Ground Plan",
-          "ar": "جامع محمد علي (جامع المرمر) — المسقط الأفقي"
-        },
-        "caption": {
-          "en": "Monochrome restoration of Karl Baedeker’s 1914 measured plan (Egypt and the Sûdân, p. 69), showing the imperial Ottoman centralized prayer hall with four massive piers, four flanking semi-domes, vaulted courtyard, ablution fountain, and clock tower.",
-          "ar": "ترميم بالأبيض والأسود لمسقط كارل بيديكر المقاس لعام 1914 (ص 69)، ويُظهر بيت الصلاة المركزي العثماني بدعاماته الأربع الضخمة وأنصاف القباب الأربع المحيطة والصحن ذي الأروقة المقبّاة والفسقية وبرج الساعة."
-        },
-        "legend": [
-          {
-            "n": "1",
-            "en": "Sultan’s entrance (W. side)",
-            "ar": "مدخل السلطان (الجانب الغربي)"
+        {
+          "src": "./monuments/drawings/muhammad-ali-elevation.png?v=1",
+          "type": {
+            "en": "Measured Façade Elevation (Cleaned Plate)",
+            "ar": "واجهة معمارية بمقياس رسم (لوحة منقّاة)"
           },
-          {
-            "n": "2",
-            "en": "Kursī (Qurʾān reading chair)",
-            "ar": "كرسي السورة"
+          "title": {
+            "en": "Mosque of Muḥammad ʿAlī (The Alabaster Mosque) — Principal Façade Elevation",
+            "ar": "جامع محمد علي (جامع المرمر) — الواجهة المعمارية"
           },
-          {
-            "n": "3",
-            "en": "Minbar (pulpit)",
-            "ar": "المنبر"
+          "caption": {
+            "en": "Cleaned archival elevation plate with the paper’s red symmetry centerline removed and underlying linework restored. Shows the symmetrical Imperial Ottoman composition rising from the domed courtyard portico through two tiers of fenestration to the cascading corner cupolas, semi-domes, central ribbed dome, and twin 82-meter fluted pencil minarets.",
+            "ar": "لوحة أرشيفية منقّاة للواجهة المعمارية بعد إزالة محور التماثل الأحمر المضاف وترميم الخطوط أسفله. تُظهر التكوين العثماني الإمبراطوري المتماثل بدءًا من الرواق المقبّب فالصفّين من النوافذ، صعودًا إلى القباب الركنية وأنصاف القباب والقبة المركزية المضلّعة والمئذنتين القلميتين الباسقتين (82 م)."
           },
-          {
-            "n": "4",
-            "accent": true,
-            "en": "Main mihrab (prayer-recess, SE qibla wall)",
-            "ar": "المحراب الرئيسي (جدار القبلة الجنوبي الشرقي)"
+          "legend": [
+            {
+              "n": "A",
+              "accent": true,
+              "en": "Twin fluted Ottoman pencil minarets (82 m) with dual balconies & conical lead spires",
+              "ar": "المئذنتان القلميتان العثمانيتان المضلّعتان (82 م) بشرفات مزدوجة وقلنسوات مخروطية"
+            },
+            {
+              "n": "B",
+              "accent": true,
+              "en": "Central ribbed dome (21 m dia.) & cascading flanking semi-domes over drum windows",
+              "ar": "القبة المركزية المضلّعة (قطر 21 م) وأنصاف القباب المتدرّجة فوق رقبة بنوافذ"
+            },
+            {
+              "n": "C",
+              "en": "Two-tier prayer hall wall fenestration with arched relieving courses & horizontal masonry banding",
+              "ar": "طابقان من النوافذ في بدن بيت الصلاة تعلوهما عقود تخفيف وتخطيط أفقي للمداميك"
+            },
+            {
+              "n": "D",
+              "en": "Symmetrical arcaded entrance portico crowned by shallow cupolas & curved central bay",
+              "ar": "رواق المدخل المتماثل تعلوه قباب ضحلة وتشكيل مقوّس فوق البوابة الوسطى"
+            }
+          ],
+          "credit": {
+            "en": "El-Torky (2018), Alexandria Eng. J. 57(4) — after Ministry of Awqaf (1983)",
+            "ar": "التركي (2018)، مجلة هندسة الإسكندرية 57(4) — عن وزارة الأوقاف (1983)"
           },
-          {
-            "n": "5",
-            "accent": true,
-            "en": "Tomb of Muḥammad ʿAlī Pasha",
-            "ar": "ضريح محمد علي باشا"
-          },
-          {
-            "n": "7",
-            "en": "Eastern side entrance",
-            "ar": "المدخل الجانبي الشرقي"
-          },
-          {
-            "n": "9",
-            "en": "Principal courtyard entrance",
-            "ar": "المدخل الرئيسي إلى الصحن"
-          },
-          {
-            "n": "10",
-            "accent": true,
-            "en": "Ṣaḥn al-Jāmiʿ (arcaded forecourt)",
-            "ar": "صحن الجامع ذو الأروقة"
-          },
-          {
-            "n": "11",
-            "accent": true,
-            "en": "Ḥanafiyya (octagonal ablution pavilion)",
-            "ar": "فسقية الوضوء المثمّنة (الحنفية)"
-          },
-          {
-            "n": "13",
-            "en": "Clock-tower pavilion (gift of Louis Philippe)",
-            "ar": "برج الساعة (هدية لويس فيليب)"
-          },
-          {
-            "n": "14",
-            "en": "Western parapet viewpoint",
-            "ar": "شرفة الإطلالة الغربية"
-          }
-        ],
-        "credit": {
-          "en": "Wikimedia Commons (Baedeker, Egypt and the Sûdân, 1914)",
-          "ar": "ويكيميديا كومنز (بيديكر، مصر والسودان، 1914)"
-        },
-        "creditUrl": "https://commons.wikimedia.org/wiki/File:Egypt_and_the_S%C3%BBd%C3%A2n;_handbook_for_travellers_(IA_egyptsdnhand00karl).pdf"
-      },
+          "creditUrl": "https://doi.org/10.1016/j.aej.2018.11.002"
+        }
+      ],
       "photos": [
         {
           "src": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Muhammad_Ali_Pasha_Mosque_and_Mauseloum_-_Cairo_Citadel_20190604_124942.jpg",
