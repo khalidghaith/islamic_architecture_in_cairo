@@ -99,6 +99,8 @@
       nextChapterLabel: (title) => `Next: ${title}`,
       prevChapterLabel: (title) => `Previous: ${title}`,
       indexPrefix: "Index",
+      locateOnMap: "Map",
+      locateOnMapAria: "Locate this monument on the interactive map",
       loadingTitle: "Loading chapter…",
       footerHtml:
         '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Survey numbers in <code>[ ]</code> refer to the Index of Islamic Monuments in Cairo.<br />' +
@@ -132,6 +134,8 @@
       nextChapterLabel: (title) => `التالي: ${title}`,
       prevChapterLabel: (title) => `السابق: ${title}`,
       indexPrefix: "رقم المسح",
+      locateOnMap: "الخريطة",
+      locateOnMapAria: "تحديد موقع هذا الأثر على الخريطة التفاعلية",
       loadingTitle: "جارٍ تحميل الفصل…",
       footerHtml:
         '<strong>المصدر الأساسي:</strong> بهرنس-أبو سيف، دوريس. <em>العمارة الإسلامية في القاهرة: مقدمة</em> (<em>Islamic Architecture in Cairo: An Introduction</em>). دراسات في الفن والعمارة الإسلامية، ملاحق مجلة <em>مقرنصات</em>، المجلد 3. لايدن ونيويورك: بريل، 1989 (ISBN 90-04-08677-3)؛ القاهرة: دار نشر الجامعة الأمريكية بالقاهرة، 1989 (ISBN 977-424-203-3). الأرقام داخل <code>[ ]</code> تشير إلى فهرس الآثار الإسلامية في القاهرة (هيئة المساحة).<br />' +
@@ -141,6 +145,7 @@
 
   const CHEV_PREV = '<svg class="icon-sm icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
   const CHEV_NEXT = '<svg class="icon-sm icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+  const PIN_SVG = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2.2"></circle></svg>';
 
   window.MONUMENT_CHAPTERS = window.MONUMENT_CHAPTERS || {};
   const inflight = {};
@@ -156,6 +161,7 @@
     callbacks: {
       onSelectChapter: () => {},
       onGoTimeline: () => {},
+      onLocateOnMap: () => {},
       onQueryChange: () => {}
     }
   };
@@ -270,6 +276,7 @@
     ].join("");
     select.value = state.type;
     select.setAttribute("aria-label", ui.typeAria);
+    if (window.CAIRO_DROPDOWN) window.CAIRO_DROPDOWN.sync(select);
   }
 
   function renderPager() {
@@ -434,6 +441,7 @@
             <div class="monument-index-row">
               <span class="monument-index" title="${escapeHtml(ui.indexPrefix)} ${escapeHtml(m.index)}">[${escapeHtml(m.index)}]</span>
               <span class="monument-date">${escapeHtml(dateStr)}</span>
+              <button type="button" class="monument-map-btn" data-locate-map="${escapeHtml(m.id)}" aria-label="${escapeHtml(ui.locateOnMapAria)} — ${escapeHtml(d.title)}" title="${escapeHtml(ui.locateOnMapAria)}">${PIN_SVG}<span>${escapeHtml(ui.locateOnMap)}</span></button>
               <span class="monument-page-ref">${escapeHtml(pageStr)}</span>
             </div>
             <h2 class="monument-title">${escapeHtml(d.title)}</h2>
@@ -479,6 +487,12 @@
 
     container.querySelectorAll("img[data-orig]").forEach(wireImgFallback);
 
+    container.querySelectorAll("[data-locate-map]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.callbacks.onLocateOnMap(btn.getAttribute("data-locate-map"));
+      });
+    });
+
     container.querySelectorAll("[data-lb-monument]").forEach(btn => {
       btn.addEventListener("click", () => {
         openLightbox({
@@ -511,6 +525,7 @@
     const hasFilters = state.type !== "all" || state.query.trim().length > 0;
     document.getElementById("m-reset-btn").classList.toggle("hidden", !hasFilters);
     document.getElementById("m-type-select").value = state.type;
+    if (window.CAIRO_DROPDOWN) window.CAIRO_DROPDOWN.sync(document.getElementById("m-type-select"));
 
     if (list.length === 0) {
       listEl.classList.add("hidden");

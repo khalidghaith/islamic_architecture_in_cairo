@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=21" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./styles.css?v=27" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -27,6 +28,7 @@
           <span class="seg-slider" aria-hidden="true"></span>
           <button id="nav-timeline" class="seg-btn active" type="button" role="tab" aria-selected="true">Timeline</button>
           <button id="nav-monuments" class="seg-btn" type="button" role="tab" aria-selected="false">Monuments</button>
+          <button id="nav-map" class="seg-btn" type="button" role="tab" aria-selected="false">Map</button>
         </nav>
 
         <div class="topbar-right">
@@ -79,6 +81,12 @@
       <nav id="subbar-monuments" class="sticky-chapters subbar-hidden" aria-label="Book chapters navigation" aria-hidden="true">
         <div class="chapter-scroll">
           <div id="chapter-strip" class="chapter-strip"></div>
+        </div>
+      </nav>
+
+      <nav id="subbar-map" class="sticky-chapters subbar-hidden" aria-label="Cairo map sections navigation" aria-hidden="true">
+        <div class="chapter-scroll">
+          <div id="map-section-strip" class="chapter-strip"></div>
         </div>
       </nav>
     </div>
@@ -171,6 +179,91 @@
     </main>
   </div>
 
+  <div id="map-view" class="view-panel hidden">
+    <section class="hero map-hero">
+      <p id="map-hero-eyebrow" class="hero-eyebrow">Interactive Atlas • Inspired by Yasser M. Ayad (AUC Press, 2023)</p>
+      <h1 id="map-hero-title">Islamic Cairo in Maps</h1>
+      <p id="map-hero-subtitle" class="hero-subtitle">Locate and cross-reference all 60 architectural monuments by Survey Index, geographic section, era, and walking route.</p>
+    </section>
+
+    <main class="main map-main">
+      <div id="map-toolbar" class="map-toolbar" role="region" aria-label="Map filters"></div>
+
+      <div class="map-workspace">
+        <aside id="map-sidebar" class="map-sidebar" aria-label="Monument directory and inspector"></aside>
+
+        <div class="map-stage">
+          <div id="cairo-leaflet-map" class="cairo-leaflet-map basemap-survey" dir="ltr" aria-label="Interactive map of Islamic Cairo monuments"></div>
+
+          <div id="map-zoom-hint" class="map-zoom-hint">Zoom in for Survey Index [ # ] plates</div>
+
+          <div id="map-plate-bar" class="map-plate-bar hidden" role="region" aria-label="14th century Cairo vector layer legend">
+            <span id="map-plate-label" class="map-plate-label">Behrens-Abouseif (1989), Fig. 1</span>
+            <div class="map-legend-items">
+              <span class="map-legend-item">
+                <svg class="map-legend-swatch" viewBox="0 0 18 12" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="17" height="11" fill="#FFFFFF" stroke="#111315" stroke-width="1"></rect>
+                  <path d="M0 12 L12 0 M6 12 L18 0 M-4 6 L6 -4 M0 0 L12 12 M6 0 L18 12 M-4 6 L6 16" stroke="#111315" stroke-width="0.9" opacity="0.7"></path>
+                </svg>
+                <span id="map-leg-fatimid">Fatimid City</span>
+              </span>
+              <span class="map-legend-item">
+                <svg class="map-legend-swatch" viewBox="0 0 18 12" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="17" height="11" fill="#FFFFFF" stroke="#686740" stroke-width="1"></rect>
+                  <path d="M-2 10 L8 0 M4 12 L16 0 M11 12 L20 3" stroke="#686740" stroke-width="1.1"></path>
+                </svg>
+                <span id="map-leg-mamluk">Mamluk City</span>
+              </span>
+              <span class="map-legend-item">
+                <svg class="map-legend-swatch" viewBox="0 0 18 12" aria-hidden="true">
+                  <line x1="0" y1="4.5" x2="18" y2="4.5" stroke="#111315" stroke-width="1.3"></line>
+                  <line x1="0" y1="7.5" x2="18" y2="7.5" stroke="#111315" stroke-width="1.3"></line>
+                </svg>
+                <span id="map-leg-roads">Historic Roads</span>
+              </span>
+              <span class="map-legend-item">
+                <svg class="map-legend-swatch" viewBox="0 0 18 12" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="17" height="11" fill="#F2EFE6" stroke="#7D765F" stroke-width="0.9" stroke-dasharray="2 1.5"></rect>
+                  <circle cx="5" cy="4" r="1" fill="#68614D"></circle>
+                  <circle cx="13" cy="4" r="1" fill="#68614D"></circle>
+                  <circle cx="9" cy="8.5" r="1" fill="#68614D"></circle>
+                </svg>
+                <span id="map-leg-cemetery">Cemeteries</span>
+              </span>
+              <span class="map-legend-item">
+                <svg class="map-legend-swatch" viewBox="0 0 18 12" aria-hidden="true">
+                  <line x1="0" y1="6" x2="18" y2="6" stroke="#365F73" stroke-width="2.5"></line>
+                </svg>
+                <span id="map-leg-canals">Canals &amp; Birak</span>
+              </span>
+              <span class="map-legend-item">
+                <svg class="map-legend-swatch" viewBox="0 0 18 12" aria-hidden="true">
+                  <line x1="0" y1="6" x2="18" y2="6" stroke="#365F73" stroke-width="1.8" stroke-dasharray="3 2"></line>
+                </svg>
+                <span id="map-leg-bank">Old Nile Bed</span>
+              </span>
+            </div>
+            <div class="map-plate-btns">
+              <button type="button" id="map-plate-fit" class="map-ctrl-btn map-plate-btn">Frame</button>
+              <button type="button" id="map-plate-inspect" class="map-ctrl-btn map-plate-btn">Source Plate ↗</button>
+            </div>
+          </div>
+
+          <div class="map-floating-controls">
+            <div class="map-basemap-switch" role="group" aria-label="Basemap style">
+              <button type="button" class="map-ctrl-btn active" data-basemap="survey" aria-pressed="true">Survey</button>
+              <button type="button" class="map-ctrl-btn" data-basemap="color" aria-pressed="false">Color</button>
+              <button type="button" class="map-ctrl-btn" data-basemap="satellite" aria-pressed="false">Satellite</button>
+            </div>
+            <button type="button" id="map-walls-toggle" class="map-ctrl-btn active" aria-pressed="true">Walls</button>
+            <button type="button" id="map-plate-toggle" class="map-ctrl-btn" aria-pressed="false">14th c. Cairo</button>
+            <button type="button" id="map-fit-btn" class="map-ctrl-btn">Fit All</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
   <div id="lightbox-backdrop" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Enlarged view">
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">
       <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
@@ -227,7 +320,10 @@
         <h2 id="modal-title" class="modal-title"></h2>
         <p id="modal-text" class="modal-text"></p>
         <div id="modal-note" class="modal-note hidden"></div>
-        <a id="modal-dossier" class="modal-dossier-link hidden" href="#"></a>
+        <div class="modal-links-row">
+          <a id="modal-dossier" class="modal-dossier-link hidden" href="#"></a>
+          <a id="modal-map-link" class="modal-dossier-link modal-map-link hidden" href="#"></a>
+        </div>
         <div id="modal-source" class="modal-source-line"></div>
       </div>
       <div class="modal-nav">
@@ -285,8 +381,12 @@
     <strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.
   </footer>
 
-  <script src="./ar-data.js?v=6"></script>
-  <script src="./monuments/monument-page.js?v=14"></script>
+  <script src="./ar-data.js?v=7"></script>
+  <script src="./dropdown.js?v=1"></script>
+  <script src="./monuments/monument-page.js?v=16"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./map/map-data.js?v=5"></script>
+  <script src="./map/map-view.js?v=8"></script>
   <script src="./qr.js?v=1"></script>
   <script>
     const PLATES = {
@@ -482,6 +582,7 @@
       brandSpan: "632–1914",
       viewTimeline: "Timeline",
       viewMonuments: "Monuments",
+      viewMap: "Map",
       searchPlaceholder: "Search year, monument, ruler…",
       searchAria: "Search timeline events",
       clearSearchAria: "Clear search",
@@ -526,6 +627,7 @@
       details: "Details →",
       openDossier: "Open architectural dossier →",
       openChapter: "Explore chapter monuments →",
+      locateOnMap: "Locate on Map →",
       refPrefix: "Ref:",
       bookmarkAdd: "Bookmark this milestone",
       bookmarkRemove: "Remove bookmark",
@@ -554,16 +656,19 @@
     }
 
     const MON_CTRL = window.CAIRO_MONUMENTS || null;
+    const MAP_CTRL = window.CAIRO_MAP || null;
 
     const state = {
       lang: detectInitialLang(),
       activeTab: "timeline",
       chapterId: "early-islamic",
+      mapSectionId: null,
+      mapMonumentId: null,
       era: "all",
       cat: "all",
       lastDropdownCat: "all",
       query: "",
-      queries: { timeline: "", monuments: "" },
+      queries: { timeline: "", monuments: "", map: "" },
       saved: new Set(),
       modalId: null,
       qrOpen: false,
@@ -708,6 +813,7 @@
     function syncFilterControls() {
       const catSelect = document.getElementById("cat-select");
       catSelect.value = state.cat === "saved" ? state.lastDropdownCat : state.cat;
+      if (window.CAIRO_DROPDOWN) window.CAIRO_DROPDOWN.sync(catSelect);
 
       const savedToggle = document.getElementById("saved-toggle");
       const savedActive = state.cat === "saved";
@@ -727,6 +833,7 @@
       document.getElementById("brand-span").textContent = t.brandSpan;
       document.getElementById("nav-timeline").textContent = t.viewTimeline;
       document.getElementById("nav-monuments").textContent = t.viewMonuments;
+      document.getElementById("nav-map").textContent = t.viewMap;
 
       const langBtn = document.getElementById("lang-toggle");
       langBtn.textContent = t.langSwitchLabel;
@@ -758,6 +865,7 @@
       [...catSelect.options].forEach(opt => {
         if (t.catOptions[opt.value]) opt.textContent = t.catOptions[opt.value];
       });
+      if (window.CAIRO_DROPDOWN) window.CAIRO_DROPDOWN.sync(catSelect);
 
       document.getElementById("saved-toggle").setAttribute("aria-label", t.savedAria);
       document.getElementById("reset-btn").textContent = t.reset;
@@ -771,15 +879,15 @@
       document.getElementById("top-btn").setAttribute("aria-label", t.topBtnAria);
 
       if (MON_CTRL) MON_CTRL.setLang(state.lang);
+      if (MAP_CTRL) MAP_CTRL.setLang(state.lang);
       syncActiveTabChrome();
       if (state.qrOpen) renderQrModal();
     }
 
     function syncActiveTabChrome() {
       const t = ui();
-      const isMon = state.activeTab === "monuments";
       const searchEl = document.getElementById("search-input");
-      if (isMon && MON_CTRL) {
+      if (state.activeTab === "monuments" && MON_CTRL) {
         const meta = MON_CTRL.getSearchMeta(state.lang);
         searchEl.placeholder = meta.placeholder;
         searchEl.setAttribute("aria-label", meta.aria);
@@ -787,6 +895,14 @@
         document.getElementById("search-clear").classList.toggle("visible", state.queries.monuments.length > 0);
         document.getElementById("footer-content").innerHTML = MON_CTRL.getFooterHtml(state.lang);
         document.title = MON_CTRL.getPageTitle();
+      } else if (state.activeTab === "map" && MAP_CTRL) {
+        const meta = MAP_CTRL.getSearchMeta(state.lang);
+        searchEl.placeholder = meta.placeholder;
+        searchEl.setAttribute("aria-label", meta.aria);
+        searchEl.value = state.queries.map;
+        document.getElementById("search-clear").classList.toggle("visible", state.queries.map.length > 0);
+        document.getElementById("footer-content").innerHTML = MAP_CTRL.getFooterHtml(state.lang);
+        document.title = MAP_CTRL.getPageTitle();
       } else {
         searchEl.placeholder = t.searchPlaceholder;
         searchEl.setAttribute("aria-label", t.searchAria);
@@ -805,10 +921,18 @@
         return {
           tab: "monuments",
           chapterId: parts[1] || state.chapterId || "early-islamic",
-          monumentId: parts[2] || null
+          monumentId: parts[2] || null,
+          sectionId: null
         };
       }
-      return { tab: "timeline", chapterId: state.chapterId, monumentId: null };
+      if (raw === "map" || raw.startsWith("map/")) {
+        const parts = raw.split("/").filter(Boolean);
+        if (parts[1] === "section" && parts[2]) {
+          return { tab: "map", chapterId: state.chapterId, monumentId: null, sectionId: parts[2] };
+        }
+        return { tab: "map", chapterId: state.chapterId, monumentId: parts[1] || null, sectionId: null };
+      }
+      return { tab: "timeline", chapterId: state.chapterId, monumentId: null, sectionId: null };
     }
 
     function triggerPanelEnter(el) {
@@ -817,24 +941,41 @@
       el.classList.add("is-entering");
     }
 
+    function updateHashQuietly(targetHash) {
+      if (window.location.hash === targetHash) return;
+      try {
+        history.pushState(null, "", targetHash);
+      } catch (e) {
+        window.location.hash = targetHash;
+      }
+    }
+
     function navigateTo(tab, chapterId, monumentId, options) {
       const opts = options || {};
-      const isMon = tab === "monuments" && Boolean(MON_CTRL);
+      let targetTab = "timeline";
+      if (tab === "monuments" && MON_CTRL) targetTab = "monuments";
+      else if (tab === "map" && MAP_CTRL) targetTab = "map";
+
+      const isMon = targetTab === "monuments";
+      const isMap = targetTab === "map";
       const prevTab = state.activeTab;
-      state.activeTab = isMon ? "monuments" : "timeline";
-      if (chapterId) state.chapterId = chapterId;
+      state.activeTab = targetTab;
+      if (isMon && chapterId) state.chapterId = chapterId;
+      if (isMap) {
+        if ("sectionId" in opts) state.mapSectionId = opts.sectionId || null;
+        if (monumentId !== undefined) state.mapMonumentId = monumentId || null;
+        else if (!("sectionId" in opts)) state.mapMonumentId = null;
+      }
 
       if (opts.updateHash !== false) {
-        const targetHash = isMon
-          ? `#monuments/${state.chapterId}${monumentId ? `/${monumentId}` : ""}`
-          : "#timeline";
-        if (window.location.hash !== targetHash) {
-          try {
-            history.pushState(null, "", targetHash);
-          } catch (e) {
-            window.location.hash = targetHash;
-          }
+        let targetHash = "#timeline";
+        if (isMon) targetHash = `#monuments/${state.chapterId}${monumentId ? `/${monumentId}` : ""}`;
+        else if (isMap) {
+          if (state.mapMonumentId) targetHash = `#map/${state.mapMonumentId}`;
+          else if (state.mapSectionId) targetHash = `#map/section/${state.mapSectionId}`;
+          else targetHash = "#map";
         }
+        updateHashQuietly(targetHash);
       }
 
       // Close overlays cleanly when switching views
@@ -847,36 +988,56 @@
       // Sliding white indicator & tab aria states
       const tabsEl = document.getElementById("primary-tabs");
       tabsEl.classList.toggle("is-monuments", isMon);
+      tabsEl.classList.toggle("is-map", isMap);
       const tlTab = document.getElementById("nav-timeline");
       const monTab = document.getElementById("nav-monuments");
-      tlTab.classList.toggle("active", !isMon);
-      tlTab.setAttribute("aria-selected", String(!isMon));
+      const mapTab = document.getElementById("nav-map");
+      tlTab.classList.toggle("active", !isMon && !isMap);
+      tlTab.setAttribute("aria-selected", String(!isMon && !isMap));
       monTab.classList.toggle("active", isMon);
       monTab.setAttribute("aria-selected", String(isMon));
+      mapTab.classList.toggle("active", isMap);
+      mapTab.setAttribute("aria-selected", String(isMap));
 
       // Cross-fade sub-bars inside locked 78px stage
       const tlBar = document.getElementById("subbar-timeline");
       const monBar = document.getElementById("subbar-monuments");
-      tlBar.classList.toggle("subbar-hidden", isMon);
-      tlBar.setAttribute("aria-hidden", String(isMon));
+      const mapBar = document.getElementById("subbar-map");
+      tlBar.classList.toggle("subbar-hidden", isMon || isMap);
+      tlBar.setAttribute("aria-hidden", String(isMon || isMap));
       monBar.classList.toggle("subbar-hidden", !isMon);
       monBar.setAttribute("aria-hidden", String(!isMon));
+      mapBar.classList.toggle("subbar-hidden", !isMap);
+      mapBar.setAttribute("aria-hidden", String(!isMap));
 
       // Swap view panels smoothly
       const tlView = document.getElementById("timeline-view");
       const monView = document.getElementById("monuments-view");
+      const mapView = document.getElementById("map-view");
+
+      tlView.classList.toggle("hidden", isMon || isMap);
+      monView.classList.toggle("hidden", !isMon);
+      mapView.classList.toggle("hidden", !isMap);
+
       if (isMon) {
-        tlView.classList.add("hidden");
-        monView.classList.remove("hidden");
         if (prevTab !== "monuments") triggerPanelEnter(monView);
         syncActiveTabChrome();
         MON_CTRL.showChapter(state.chapterId, { lang: state.lang, monumentId }).then(() => {
           if (state.activeTab === "monuments") document.title = MON_CTRL.getPageTitle();
         });
         if (!monumentId && !opts.preserveScroll) window.scrollTo({ top: 0, behavior: "auto" });
+      } else if (isMap) {
+        if (prevTab !== "map") triggerPanelEnter(mapView);
+        syncActiveTabChrome();
+        MAP_CTRL.show({
+          lang: state.lang,
+          monumentId: state.mapMonumentId,
+          sectionId: state.mapSectionId
+        }).then(() => {
+          if (state.activeTab === "map") document.title = MAP_CTRL.getPageTitle();
+        });
+        if (!opts.preserveScroll) window.scrollTo({ top: 0, behavior: "auto" });
       } else {
-        monView.classList.add("hidden");
-        tlView.classList.remove("hidden");
         if (prevTab !== "timeline") triggerPanelEnter(tlView);
         syncActiveTabChrome();
         render();
@@ -1046,12 +1207,22 @@
       }
 
       const dossierEl = document.getElementById("modal-dossier");
+      const mapLinkEl = document.getElementById("modal-map-link");
       if (rawEv.monumentHref) {
         dossierEl.href = rawEv.monumentHref;
         dossierEl.textContent = rawEv.type === "period" ? t.openChapter : t.openDossier;
         dossierEl.classList.remove("hidden");
+        const parts = rawEv.monumentHref.replace(/^#/, "").split("/").filter(Boolean);
+        if (parts.length >= 3 && MAP_CTRL) {
+          mapLinkEl.href = `#map/${parts[2]}`;
+          mapLinkEl.textContent = t.locateOnMap;
+          mapLinkEl.classList.remove("hidden");
+        } else {
+          mapLinkEl.classList.add("hidden");
+        }
       } else {
         dossierEl.classList.add("hidden");
+        mapLinkEl.classList.add("hidden");
       }
 
       document.getElementById("modal-prev").disabled = idx === 0;
@@ -1073,6 +1244,8 @@
         } else {
           hash = `#monuments/${state.chapterId || "early-islamic"}`;
         }
+      } else if (state.activeTab === "map" && MAP_CTRL) {
+        hash = MAP_CTRL.getActiveHash();
       }
       const pageUrl = `${CANONICAL_SITE_URL}/${query}${hash}`;
       return {
@@ -1236,6 +1409,9 @@
     document.getElementById("nav-monuments").addEventListener("click", () => {
       navigateTo("monuments", state.chapterId);
     });
+    document.getElementById("nav-map").addEventListener("click", () => {
+      navigateTo("map", null, state.mapMonumentId, { sectionId: state.mapSectionId });
+    });
     if (MON_CTRL) {
       document.getElementById("nav-monuments").addEventListener("pointerenter", () => MON_CTRL.preload(state.chapterId), { once: true });
       document.getElementById("nav-monuments").addEventListener("focus", () => MON_CTRL.preload(state.chapterId), { once: true });
@@ -1244,6 +1420,9 @@
           navigateTo("monuments", chId);
         },
         onGoTimeline: () => navigateTo("timeline"),
+        onLocateOnMap: (monId) => {
+          navigateTo("map", null, monId, { sectionId: null });
+        },
         onQueryChange: (val) => {
           state.queries.monuments = val;
           if (state.activeTab === "monuments") {
@@ -1253,8 +1432,39 @@
         }
       });
     }
+    if (MAP_CTRL) {
+      MAP_CTRL.init({
+        onSelectMonument: (monId) => {
+          state.mapMonumentId = monId || null;
+          if (state.activeTab === "map") {
+            updateHashQuietly(MAP_CTRL.getActiveHash());
+          }
+        },
+        onSelectSection: (secId) => {
+          state.mapSectionId = secId || null;
+          state.mapMonumentId = null;
+          if (state.activeTab === "map") {
+            updateHashQuietly(MAP_CTRL.getActiveHash());
+          }
+        },
+        onOpenMonument: (chId, monId) => {
+          navigateTo("monuments", chId, monId);
+        },
+        onOpenTimelineEvent: (eventId) => {
+          navigateTo("timeline", null, null, { preserveScroll: true });
+          setTimeout(() => openModal(eventId), 40);
+        },
+        onQueryChange: (val) => {
+          state.queries.map = val;
+          if (state.activeTab === "map") {
+            document.getElementById("search-input").value = val;
+            document.getElementById("search-clear").classList.toggle("visible", val.length > 0);
+          }
+        }
+      });
+    }
 
-    // Intercept modal dossier link for seamless in-place transition
+    // Intercept modal dossier & map links for seamless in-place transitions
     document.getElementById("modal-dossier").addEventListener("click", (e) => {
       const href = e.currentTarget.getAttribute("href") || "";
       if (href.startsWith("#monuments")) {
@@ -1264,11 +1474,20 @@
         navigateTo("monuments", parts[1] || "early-islamic", parts[2] || null);
       }
     });
+    document.getElementById("modal-map-link").addEventListener("click", (e) => {
+      const href = e.currentTarget.getAttribute("href") || "";
+      if (href.startsWith("#map/")) {
+        e.preventDefault();
+        const monId = href.slice(5);
+        closeModal();
+        navigateTo("map", null, monId, { sectionId: null });
+      }
+    });
 
     // Browser back / forward hash routing
     window.addEventListener("hashchange", () => {
       const route = parseHashRoute();
-      navigateTo(route.tab, route.chapterId, route.monumentId, { updateHash: false });
+      navigateTo(route.tab, route.chapterId, route.monumentId, { updateHash: false, sectionId: route.sectionId });
     });
 
     // Wire shared controls
@@ -1330,6 +1549,10 @@
         state.queries.monuments = val;
         document.getElementById("search-clear").classList.toggle("visible", val.length > 0);
         MON_CTRL.setQuery(val);
+      } else if (state.activeTab === "map" && MAP_CTRL) {
+        state.queries.map = val;
+        document.getElementById("search-clear").classList.toggle("visible", val.length > 0);
+        MAP_CTRL.setQuery(val);
       } else {
         state.queries.timeline = val;
         state.query = val;
@@ -1343,6 +1566,10 @@
         state.queries.monuments = "";
         document.getElementById("search-clear").classList.remove("visible");
         MON_CTRL.setQuery("");
+      } else if (state.activeTab === "map" && MAP_CTRL) {
+        state.queries.map = "";
+        document.getElementById("search-clear").classList.remove("visible");
+        MAP_CTRL.setQuery("");
       } else {
         state.queries.timeline = "";
         state.query = "";
@@ -1414,6 +1641,8 @@
     const initialRoute = parseHashRoute();
     if (initialRoute.tab === "monuments" && MON_CTRL) {
       navigateTo("monuments", initialRoute.chapterId, initialRoute.monumentId, { updateHash: false, preserveScroll: true });
+    } else if (initialRoute.tab === "map" && MAP_CTRL) {
+      navigateTo("map", null, initialRoute.monumentId, { updateHash: false, preserveScroll: true, sectionId: initialRoute.sectionId });
     } else if (MON_CTRL) {
       // Silently preload first chapter so clicking Monuments is instantaneous
       setTimeout(() => MON_CTRL.preload("early-islamic"), 300);
