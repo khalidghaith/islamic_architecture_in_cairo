@@ -678,47 +678,14 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo_-_Moschee_al-Ashraf_Barsbay_04_Qibla.JPG"
         }
       ],
-      "drawing": {
-        "src": "./monuments/drawings/barsbay-dome-pattern.svg?v=1",
-        "type": {
-          "en": "Dome Star-Pattern Study (Vector Trace)",
-          "ar": "دراسة النجمة الهندسية للقبة (تتبّع متجه)"
-        },
-        "title": {
-          "en": "Mausoleum of Sultan Barsbāy — Carved Stone Dome Pattern",
-          "ar": "قبة السلطان الأشرف برسباي — تخطيط الزخرفة النجمية المحفورة"
-        },
-        "caption": {
-          "en": "Vector trace of the carved-stone geometric star pattern on the main mausoleum dome of Sultan al-Ashraf Barsbāy, from Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 2, p. 22. Traces the transition from eight-pointed stars at the lower drum to seven- and six-pointed stars approaching the apex.",
-          "ar": "تتبّع متجه لنمط الزخرفة النجمية الهندسية المحفورة على القبة الضريحية الرئيسية للسلطان الأشرف برسباي، من كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 2، ص 22، ويُوضّح تدرّج النجوم من ثمانية إلى سباعية فسداسية الرؤوس نحو الذروة."
-        },
-        "legend": [
-          {
-            "n": "1",
-            "accent": true,
-            "en": "Lower zone — interlacing eight-pointed stars rising from the base molding",
-            "ar": "النطاق السفلي — نجوم ثمانية متشابكة تنبثق فوق إفريز القاعدة"
-          },
-          {
-            "n": "2",
-            "en": "Middle-to-apex transition — shifting to seven- and six-pointed stars as curvature tightens",
-            "ar": "الانتقال نحو القمة — التحوّل إلى نجوم سباعية وسداسية مع ضيق محيط القبة"
-          }
-        ],
-        "credit": {
-          "en": "Behrens-Abouseif (1989), Fig. 2, p. 22",
-          "ar": "بيرنس أبو سيف (1989)، شكل 2، ص 22"
-        },
-        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=41"
-      },
       "en": {
         "title": "The Madrasa-Khanqah of Sultan al-Ashraf Barsbāy",
-        "subtitle": "Pioneering geometric star-carved stone dome and jewel-box urban madrasa",
-        "summary": "Occupying a prime commercial corner of al-Muʿizz Street, Barsbāy’s urban madrasa (later complemented by his 1432 desert complex) marks the shift to intimate, jewel-like Circassian proportions—crowned by an exquisite carved stone dome patterned with interlacing geometric stars.",
+        "subtitle": "Jewel-box urban madrasa-khanqah on al-Muʿizz Street",
+        "summary": "Occupying a prime commercial corner of al-Muʿizz Street (al-ʿAnbariyyīn), Barsbāy’s 1425 urban madrasa-khanqah for sixty Sufi students marks the shift to compact, jewel-like Circassian proportions—flanked by a corner sabīl-kuttāb, slender minaret, and a small zigzag-ribbed stone dome (distinct from the star-carved domes of his later 1432 Northern Cemetery complex).",
         "patron": "Sultan al-Ashraf Barsbāy",
         "district": "al-Muʿizz Street (al-Ashrafiyya)",
         "typology": "Compact Urban Madrasa & Mausoleum",
-        "materials": "Dressed limestone, carved star dome, polychrome marble floor, wood ceiling",
+        "materials": "Dressed limestone, zigzag-ribbed stone dome, polychrome marble floor, wood ceiling",
         "features": [
           {
             "title": "Shift to Compact Covered Courts",
@@ -729,8 +696,8 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
             "text": "Its qibla hall preserves one of Cairo’s most dazzling original geometric marble pavement carpets paired with inlaid ivory and ebony minbar panels."
           },
           {
-            "title": "Star-Carved Stone Dome (1432 complex)",
-            "text": "Barsbāy’s funerary patronage pioneered the transition from chevron ribbing to intricate interlacing geometric star networks carved in solid limestone."
+            "title": "Zigzag-Ribbed Stone Dome & Minaret",
+            "text": "Set at an angle to follow the interior qibla orientation, the small zigzag-ribbed stone dome and slender minaret (echoing Faraj ibn Barqūq’s) stand over the corner mausoleum—preceding the interlacing star-carved domes of Barsbāy’s 1432 Northern Cemetery complex."
           },
           {
             "title": "Street-Front Elevation & Ablaq",
@@ -756,8 +723,8 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
             "text": "تحتفظ أرضية إيوان القبلة بواحدة من أبدع سجادات الرخام الهندسي الملوّن في القاهرة مع منبر مطعّم بالعاج والأبنوس."
           },
           {
-            "title": "تطور زخارف القباب الحجرية",
-            "text": "مهّد عصر برسباي للانتقال من التضليع المتعرّج إلى النجوم الهندسية المتشابكة المحفورة في الحجر."
+            "title": "القبة الحجرية ذات التضليع المتعرّج والمئذنة",
+            "text": "تتقدّم القبة الحجرية الصغيرة ذات الزخارف المتعرّجة والمئذنة الرشيقة (المشابهة لمئذنتَي فرج بن برقوق) بزاويةٍ تتبع توجيه القبلة الداخلي، وهي تسبق القباب النجمية المحفورة بمجموعته اللاحقة بالصحراء المملوكية (1432)."
           },
           {
             "title": "واجهة الأبلق والسبيل والكُتّاب",
