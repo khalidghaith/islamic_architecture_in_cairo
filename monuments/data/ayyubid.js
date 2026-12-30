@@ -487,6 +487,50 @@ window.MONUMENT_CHAPTERS["ayyubid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Historisches_Kairo_2016-03-28zc.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/salih-madrasa-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Madrasa & Mausoleum of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb — Plan",
+          "ar": "مدرسة وضريح السلطان الصالح نجم الدين أيوب — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace of Creswell’s reconstructed plan in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 19, p. 90 (metric scale bar 0–30 m). Shows the twin opposing two-īwān wings separated by a public passage, the attached northern mausoleum (left), and the dashed footprint of the earlier Kāmiliyya madrasa across the street.",
+          "ar": "تتبّع متجه بمقياس الرسم لمخطط كريسويل المعاد بناؤه، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 19، ص 90 (مقياس رسم 0–30 م)، ويُظهر الجناحين المتقابلين ذوي الإيوانين يفصل بينهما ممر عام، والضريح الملحق شمالاً (يساراً)، ومحيط مدرسة الملك الكامل المقابلة بخطوط متقطعة."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Northern & southern two-īwān madrasa wings divided by a central vaulted passage",
+            "ar": "جناحا المدرسة ذوا الإيوانين يفصل بينهما ممر عام"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Attached domed mausoleum added by Shajarat al-Durr (1250, lower left)",
+            "ar": "الضريح المقبّب الملحق الذي أقامته شجرة الدر (1250، أسفل اليسار)"
+          },
+          {
+            "n": "C",
+            "en": "Surviving street-aligned façade with central minaret rising over the passage",
+            "ar": "الواجهة المطلة على الشارع والمئذنة القائمة فوق الممر"
+          },
+          {
+            "n": "D",
+            "en": "Dashed outline — earlier Madrasa of al-Malik al-Kāmil opposite the street",
+            "ar": "المخطط المتقطّع — المدرسة الكاملية الأقدم على الجهة المقابلة"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 19, p. 90 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 19، ص 90 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=109"
+      },
       "en": {
         "title": "The Madrasa of Sultan al-Ṣāliḥ Najm al-Dīn Ayyūb",
         "subtitle": "First madrasa in Egypt teaching all four Sunni legal schools",

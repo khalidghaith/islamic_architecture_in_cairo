@@ -393,6 +393,50 @@ window.MONUMENT_CHAPTERS["fatimid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Hakim_Mosque_-_Cairo_2.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/al-hakim-reconstruction.svg?v=1",
+        "type": {
+          "en": "Axonometric Reconstruction (Vector Trace)",
+          "ar": "إعادة بناء منظورية (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mosque of Caliph al-Ḥākim — Reconstruction",
+          "ar": "جامع الخليفة الحاكم بأمر الله — إعادة بناء منظورية"
+        },
+        "caption": {
+          "en": "Vector trace of the axonometric reconstruction after K. A. C. Creswell in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 15, p. 63. Shows the arcaded courtyard, protruding stone façade portal, and twin corner minarets encased in square salients.",
+          "ar": "تتبّع متجه لإعادة البناء المنظورية عن كريسويل، كما وردت في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 15، ص 63، وتُظهر الصحن ذو الأروقة والمدخل الحجري البارز والمئذنتين الركنيتين داخل الدعامتين المربعتين."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Arcaded courtyard (ṣaḥn) surrounded by pointed brick arches on rectangular piers",
+            "ar": "الصحن الأوسط المحاط بأروقة من عقود مدبّبة على دعائم مستطيلة"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Twin corner minarets encased in massive square salients (1010 additions)",
+            "ar": "المئذنتان الركنيتان داخل الكتلتين المربعتين المضافتين عام 1010"
+          },
+          {
+            "n": "C",
+            "en": "Projecting monumental stone portal inspired by al-Mahdiyya",
+            "ar": "المدخل الحجري البارز المستوحى من جامع المهدية"
+          },
+          {
+            "n": "D",
+            "en": "Five-aisle prayer sanctuary with central axial transept and three qibla domes",
+            "ar": "بيت الصلاة من خمس بلاطات مع مجاز قاطع وثلاث قباب على جدار القبلة"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 15, p. 63 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 15، ص 63 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=82"
+      },
       "en": {
         "title": "The Mosque of Caliph al-Ḥākim bi-Amr Allāh",
         "subtitle": "Monumental stone-faced royal mosque echoing Ibn Ṭūlūn",
@@ -520,6 +564,40 @@ window.MONUMENT_CHAPTERS["fatimid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Juyushi_Mosque,Cairo_(1).jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/al-juyushi-plan.svg?v=1",
+        "type": {
+          "en": "Plan & Elevation (Vector Trace)",
+          "ar": "مسقط أفقي وواجهة (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mashhad of al-Juyūshī — Plan & Elevation",
+          "ar": "مشهد الجيوشي — المسقط الأفقي والقطاع"
+        },
+        "caption": {
+          "en": "Paired vector trace of the measured plan (left) and longitudinal elevation/section (right) after K. A. C. Creswell in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 16, p. 66. Highlights the axial minaret over the entrance and the domed sanctuary bay overlooking Cairo from the Muqaṭṭam hill.",
+          "ar": "تتبّع متجه مزدوج للمسقط الأفقي (يساراً) والقطاع/الواجهة الطولية (يميناً) عن كريسويل، كما وردا في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 16، ص 66، ويُبرزان المئذنة المحورية فوق المدخل والقبة القائمة فوق إيوان القبلة."
+        },
+        "legend": [
+          {
+            "n": "L",
+            "accent": true,
+            "en": "Ground plan — small courtyard, flanking rooms, cross-vaulted sanctuary, domed mihrab bay & side shrine",
+            "ar": "المسقط الأفقي (يسار) — صحن صغير، غرف جانبية، رواق مقبّى، قبة المحراب، وقاعة ضريحية جانبية"
+          },
+          {
+            "n": "R",
+            "accent": true,
+            "en": "Longitudinal section/elevation — axial minaret with octagonal lantern rising over the entrance and lobed dome",
+            "ar": "القطاع/الواجهة (يمين) — المئذنة المحورية فوق المدخل والمنظر الرأسي للقبة ذات الرقبة المثمّنة"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 16, p. 66 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 16، ص 66 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=85"
+      },
       "en": {
         "title": "The Mashhad al-Juyūshī",
         "subtitle": "Hilltop victory monument overlooking Cairo from the Muqaṭṭam ridge",
@@ -832,6 +910,50 @@ window.MONUMENT_CHAPTERS["fatimid"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Aqmar_mosque_mihrab.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/al-aqmar-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Al-Aqmar Mosque — Ground Plan",
+          "ar": "الجامع الأقمر — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after K. A. C. Creswell in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 17, p. 73 (metric scale bar 0–10 m). Demonstrates Cairo’s earliest surviving skewed street façade reconciled with the Mecca-oriented interior courtyard and sanctuary.",
+          "ar": "تتبّع متجه بمقياس الرسم عن كريسويل، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 17، ص 73 (مقياس رسم 0–10 م)، ويُوضّح أول واجهة مائلة باقية في القاهرة لتطابق سمت الشارع مع توجيه بيت الصلاة نحو القبلة."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Skewed street façade & projecting tripartite portal — adjusted to the Fatimid avenue",
+            "ar": "الواجهة المائلة والمدخل البارز الثلاثي — متوائمة مع مسار الشارع الفاطمي"
+          },
+          {
+            "n": "B",
+            "en": "Triangular wedge chambers absorbing the angle between street and qibla axes",
+            "ar": "الفراغات المثلثية التي تمتص فرق الزاوية بين محور الشارع ومحور القبلة"
+          },
+          {
+            "n": "C",
+            "accent": true,
+            "en": "Square courtyard (ṣaḥn) with single-aisle lateral arcades & three-aisle sanctuary",
+            "ar": "الصحن المربّع بأروقة جانبية من بلاطة واحدة وبيت صلاة من ثلاث بلاطات"
+          },
+          {
+            "n": "m",
+            "en": "Metric scale bar (0–10 m) preserved from original survey",
+            "ar": "شريط مقياس الرسم الأصلي (0–10 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 17, p. 73 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 17، ص 73 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=92"
+      },
       "en": {
         "title": "The al-Aqmar Mosque",
         "subtitle": "Pioneering street-aligned carved stone façade of Fatimid Cairo",

@@ -289,6 +289,50 @@ window.MONUMENT_CHAPTERS["bahri-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Madrassa_of_Al-Nasir_Muhammad.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/qalawun-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Madrasa & Mausoleum of Sultan Qalāwūn — Ground Plan",
+          "ar": "مدرسة وقبة السلطان المنصور قلاوون — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after K. A. C. Creswell in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 20, p. 97 (metric scale bar 0–20 m). Depicts the monumental complex flanking the central corridor to the hospital, with the octagonal domed mausoleum (left) and three-aisled madrasa sanctuary (right).",
+          "ar": "تتبّع متجه بمقياس الرسم عن كريسويل، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 20، ص 97 (مقياس رسم 0–20 م)، ويُبيّن المجاز الفاصل المؤدي إلى البيمارستان، والقبة الضريحية المثمّنة (يساراً)، وإيوان المدرسة ذي البلاطات الثلاث (يميناً)."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Octagonal-pier mausoleum chamber framed by four piers and four granite columns",
+            "ar": "قاعة الضريح ذات المخطط المثمّن على أربع دعائم وأربعة أعمدة غرانيتية"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Three-aisled basilical madrasa sanctuary facing the rectangular courtyard",
+            "ar": "إيوان القبلة بالمدرسة بثلاث بلاطات تطل على الصحن المستطيل"
+          },
+          {
+            "n": "C",
+            "en": "Central vaulted passage connecting the street portal toward the rear bīmāristān",
+            "ar": "الممر الأوسط المؤدي من البوابة الرئيسية نحو البيمارستان بالخلف"
+          },
+          {
+            "n": "m",
+            "en": "Metric scale bar (0–20 m) preserved from Creswell’s survey",
+            "ar": "شريط مقياس الرسم الأصلي (0–20 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 20, p. 97 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 20، ص 97 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=116"
+      },
       "en": {
         "title": "The Mausoleum-Madrasa and Hospital of Sultan al-Manṣūr Qalāwūn",
         "subtitle": "Cairo’s supreme Bahri Mamluk royal complex on Bayn al-Qaṣrayn",
@@ -567,6 +611,49 @@ window.MONUMENT_CHAPTERS["bahri-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Cairo_38.JPG"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/sanjar-al-jawli-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Khanqah-Madrasa & Double Mausoleum of Amīr Sanjar al-Jāwlī — Plan",
+          "ar": "خانقاه ومدرسة وضريحا الأمير سنجر الجاولي وسلار — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after K. A. C. Creswell in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 21, p. 102 (metric scale bar 0–10 m, with north arrow). Built into the rock of Jabal Yashkur, pairing the skewed khānqāh-madrasa courtyard with the twin unequal ribbed tomb domes of Salār and Sanjar.",
+          "ar": "تتبّع متجه بمقياس الرسم عن كريسويل، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 21، ص 102 (مقياس رسم 0–10 م وسهم الشمال)، ويُظهر اندماج المبنى بصخر جبل يشكر والجمع بين الصحن والضريحين المتجاورين لسلار وسنجر."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Double domed mausoleums of amirs Salār (larger) and Sanjar (smaller), aligned side by side",
+            "ar": "الضريحان المتجاوران للأميرين سلار (الأكبر) وسنجر (الأصغر)"
+          },
+          {
+            "n": "B",
+            "en": "Vaulted corridor separating the prayer hall from the twin tomb chambers",
+            "ar": "الرواق المغطّى الفاصل بين قاعة الصلاة والضريحين"
+          },
+          {
+            "n": "C",
+            "en": "Khanqah-madrasa courtyard and flanking cells fitted to the angled cliff site",
+            "ar": "صحن الخانقاه والمدرسة وخلاوي الصوفية المتكيفة مع انحدار الصخر"
+          },
+          {
+            "n": "N",
+            "en": "Original north compass arrow and 0–10 m scale bar",
+            "ar": "سهم الشمال الأصلي وشريط المقياس (0–10 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 21, p. 102 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 21، ص 102 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=121"
+      },
       "en": {
         "title": "The Khanqah-Madrasa of Amir Sanjar al-Jāwlī",
         "subtitle": "Twin-domed cliffside masterpiece of early Bahri Mamluk geometry",
@@ -706,6 +793,50 @@ window.MONUMENT_CHAPTERS["bahri-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Khanqah_Baybars_Al_Jashankir,_photo_by_Hatem_Moushir_35.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/baybars-jashankir-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Khanqah & Mausoleum of Sultan Baybars al-Jāshankīr — Plan",
+          "ar": "خانقاه وضريح السلطان بيبرس الجاشنكير — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after K. A. C. Creswell in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 22, p. 106 (metric scale bar 0–20 m). Shows Cairo’s oldest surviving khānqāh with its cruciform four-īwān courtyard, three-tier Sufi cells, bent entrance, and attached domed mausoleum.",
+          "ar": "تتبّع متجه بمقياس الرسم عن كريسويل، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 22، ص 106 (مقياس رسم 0–20 م)، ويُظهر أقدم خانقاه باقية بالقاهرة بتخطيطها المتعامد وخلاوي الصوفية والمدخل المنكسر والضريح الملحق."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Cruciform courtyard with vaulted qibla īwān and opposing smaller īwāns",
+            "ar": "الصحن المتعامد ذو إيوان القبلة المقبّى والإيوانات المقابلة"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Domed mausoleum (lower left) entered via its own vestibule off the street",
+            "ar": "الضريح المقبّب (أسفل اليسار) ودهليزه المطل على الشارع"
+          },
+          {
+            "n": "C",
+            "en": "Bent entrance corridor leading from the monumental portal to the courtyard",
+            "ar": "الدركاه والمدخل المنكسر المؤدي من البوابة إلى الصحن"
+          },
+          {
+            "n": "m",
+            "en": "Metric scale bar (0–20 m) preserved from Creswell’s survey",
+            "ar": "شريط مقياس الرسم الأصلي (0–20 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 22, p. 106 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 22، ص 106 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=125"
+      },
       "en": {
         "title": "The Khanqah-Mausoleum of Sultan Baybars al-Jāshankīr",
         "subtitle": "Oldest surviving Sufi khanqah in Cairo",
@@ -1087,6 +1218,50 @@ window.MONUMENT_CHAPTERS["bahri-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Zawiya_of_Shaykh_Zayn_ad-Din.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/zayn-al-din-yusuf-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Zāwiya of Shaykh Zayn al-Dīn Yūsuf — Ground Plan",
+          "ar": "زاوية الشيخ زين الدين يوسف — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after K. A. C. Creswell in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 23, p. 111 (scale bar 0–25 m, with north arrow). Illustrates the only surviving Bahri Mamluk foundation inscribed as a zāwiya, complete with its detached eastern portal (lower right, 1336).",
+          "ar": "تتبّع متجه بمقياس الرسم عن كريسويل، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 23، ص 111 (مقياس رسم 0–25 م وسهم الشمال)، ويُبيّن الزاوية المملوكية البحرية الوحيدة الباقية مع بوابتها المنفصلة شرقاً (أسفل اليمين، 1336)."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Central four-īwān courtyard surrounded by residential dependencies",
+            "ar": "الصحن الأوسط ذو الإيوانات الأربعة والملحقات السكنية"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Domed mausoleum of Shaykh Zayn al-Dīn Yūsuf (left wing)",
+            "ar": "القبة الضريحية للشيخ زين الدين يوسف (الجانب الأيسر)"
+          },
+          {
+            "n": "C",
+            "en": "Detached eastern entrance portal (dated 1336, plotted below right)",
+            "ar": "البوابة الشرقية المنفصلة المؤرخة بعام 1336 (أسفل اليمين)"
+          },
+          {
+            "n": "N",
+            "en": "Original north arrow and 0–25 m metric scale bar",
+            "ar": "سهم الشمال الأصلي وشريط المقياس (0–25 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 23, p. 111 (after Creswell)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 23، ص 111 (عن كريسويل)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=130"
+      },
       "en": {
         "title": "The Zawiya of Shaykh Zayn al-Dīn Yūsuf",
         "subtitle": "Unique early Sufi zawiya built for an influential Kurdish shaykh",
@@ -1594,6 +1769,40 @@ window.MONUMENT_CHAPTERS["bahri-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Cairo115.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/shaykhu-plans.svg?v=1",
+        "type": {
+          "en": "Paired Measured Plans (Vector Trace)",
+          "ar": "مسقطان أفقيان بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mosque & Khānqāh of Amīr Shaykhū — Facing Plans",
+          "ar": "مسجد وخانقاه الأمير شيخو — المسقطان المتقابلان"
+        },
+        "caption": {
+          "en": "Paired vector trace of the two opposing foundations on Ṣalība Street after the Egyptian Department of Antiquities, reproduced in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989): Mosque & Mausoleum [147] (Fig. 24, p. 117, 0–10 m scale) and Khānqāh [152] (Fig. 25, p. 118).",
+          "ar": "تتبّع متجه مزدوج للمنشأتين المتقابلتين بشارع الصليبة عن مصلحة الآثار المصرية، كما وردتا في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989): المسجد والضريح [147] (شكل 24، ص 117، مقياس 0–10 م) والخانقاه [152] (شكل 25، ص 118)."
+        },
+        "legend": [
+          {
+            "n": "24",
+            "accent": true,
+            "en": "Mosque & Mausoleum (1349, left) — hybrid two-riwāq hypostyle plan with octagonal courtyard fountain & tomb dome",
+            "ar": "المسجد والضريح (1349، يساراً) — تخطيط معمد برواقين، وفسقية مثمّنة، وقبة ضريحية"
+          },
+          {
+            "n": "25",
+            "accent": true,
+            "en": "Khānqāh (1355, right) — trapezoidal hypostyle sanctuary & multi-story Sufi cells wrapped around the courtyard",
+            "ar": "الخانقاه (1355، يميناً) — بيت صلاة شبه منحرف وخلاوٍ سكنية متعددة الطوابق حول الصحن"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Figs. 24–25, pp. 117–118 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكلان 24–25، ص 117–118 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=136"
+      },
       "en": {
         "title": "The Mosque and Khanqah of Amir Shaykhū",
         "subtitle": "Symmetrical twin urban façades framing al-Ṣalība Street",

@@ -470,6 +470,49 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Sinan_Pasha_Mosque_Cairo_interior_05_minbar.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/sinan-pasha-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mosque of Sinān Pasha at Būlāq — Ground Plan",
+          "ar": "جامع سنان باشا ببولاق — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 33, p. 162 (metric scale bar 0–10 m). Depicts Cairo’s great single-domed Ottoman sanctuary embraced on three sides by a shallow-domed arcade (riwāq).",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 33، ص 162 (مقياس رسم 0–10 م)، ويُوضّح قاعة الصلاة العثمانية ذات القبة المركزية الواسعة يحيط بها رواق مغطّى بقباب ضحلة من ثلاث جهات."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Central stone-domed sanctuary square (15 m span) with trilobed corner squinches",
+            "ar": "القاعة المركزية ذات القبة الحجرية الواسعة والمقرنصات الركنية"
+          },
+          {
+            "n": "B",
+            "en": "Three-sided U-shaped portico (riwāq) roofed with shallow brick domes",
+            "ar": "الرواق المحيط بثلاث جهات والمسقّف بقباب آجُرّية ضحلة"
+          },
+          {
+            "n": "C",
+            "en": "Corner pencil minaret (upper right) & marble mihrab centered on the qibla wall",
+            "ar": "المئذنة القلمية الركنية (أعلى اليمين) والمحراب الرخامي بجدار القبلة"
+          },
+          {
+            "n": "m",
+            "en": "Metric scale bar (0–10 m) preserved from original survey",
+            "ar": "شريط مقياس الرسم الأصلي (0–10 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 33, p. 162 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 33، ص 162 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=181"
+      },
       "en": {
         "title": "The Mosque of Sinān Pasha",
         "subtitle": "Grand domed Ottoman waterfront landmark in historic Būlāq",
@@ -561,6 +604,45 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Al_Malika_Safiyya_Mosque_2.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/malika-safiyya-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mosque of Malika Ṣafiyya — Ground Plan",
+          "ar": "جامع الملكة صفية — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 34, p. 162. Illustrates the elevated Ottoman sanctuary with its central dome flanked by smaller domes, protruding mihrab dome, domed courtyard arcades, and dramatic semicircular exterior stairs.",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 34، ص 162، ويُبيّن بيت الصلاة المرتفع ذا القبة المركزية المحاطة بقباب أصغر، وقبة المحراب البارزة، والدرج الدائري الخارجي المهيب."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Central sanctuary dome flanked by smaller satellite domes on arcaded columns",
+            "ar": "القبة المركزية لبيت الصلاة تحيط بها قباب أصغر على أعمدة"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Protruding square dome bay above the mihrab on the rear qibla wall",
+            "ar": "القبة البارزة فوق المحراب على الجدار الخلفي للقبلة"
+          },
+          {
+            "n": "C",
+            "en": "Domed square courtyard preceded by semicircular flights of entrance steps",
+            "ar": "الصحن المربّع ذو الأروقة المقبّاة والسلالم الدائرية المؤدية للمداخل"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 34, p. 162 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 34، ص 162 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=181"
+      },
       "en": {
         "title": "The Mosque of Malika Ṣafiyya",
         "subtitle": "Elevated imperial courtyard mosque with monumental grand staircases",
@@ -809,6 +891,44 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Kekhia_mosque.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/uthman-katkhuda-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mosque of Amīr ʿUthmān Katkhudā — Ground Plan",
+          "ar": "جامع الأمير عثمان كتخدا — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 35, p. 165. Shows Cairo’s rare Ottoman-period hypostyle mosque reverting to a flat-roofed wooden sanctuary and open courtyard, with the minaret labeled at the northwest corner.",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 35، ص 165، ويُظهر المسجد العثماني الفريد بتخطيطه المعمد التقليدي ذي السقف الخشبي المسطح والصحن المكشوف والمئذنة بالركن الشمالي الغربي."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Archaic hypostyle sanctuary supported by marble columns under a painted wooden ceiling",
+            "ar": "بيت الصلاة المعمد على أعمدة رخامية وسقف خشبي مزخرف بالألوان"
+          },
+          {
+            "n": "B",
+            "en": "Central open courtyard flanked by western stepped entrance portal",
+            "ar": "الصحن المكشوف والمدخل الغربي ذو الدرج"
+          },
+          {
+            "n": "C",
+            "en": "Turkish-style pencil minaret labeled at the northwest corner (MINARET)",
+            "ar": "المئذنة القلمية التركية في الركن الشمالي الغربي (MINARET)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 35, p. 165 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 35، ص 165 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=184"
+      },
       "en": {
         "title": "The Mosque of Amir ʿUthmān Katkhudā",
         "subtitle": "Eighteenth-century hypostyle revival anchoring historic Azbakiyya",

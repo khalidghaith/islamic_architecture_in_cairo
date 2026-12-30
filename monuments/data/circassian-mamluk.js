@@ -150,6 +150,50 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:29-1_201_8_copy.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/barquq-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Religious-Funerary Complex of Sultan Barqūq — Plan",
+          "ar": "مجموعة السلطان الظاهر برقوق — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 27, p. 134. Depicts the cruciform four-īwān complex along al-Muʿizz Street with its tripartite flat-roofed sanctuary, central octagonal fountain, bent entrance corridor, and corner mausoleum.",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 27، ص 134، ويُبيّن التخطيط المتعامد ذا الإيوانات الأربعة، وإيوان القبلة المثلث الأروقة، والفسقية المثمّنة، والضريح في الركن."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Tripartite columned sanctuary īwān with flat gilded ceiling",
+            "ar": "إيوان القبلة المثلث الأروقة بأعمدة غرانيتية وسقف خشبي مذهّب"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Domed mausoleum of Sultan Barqūq flanking the sanctuary (upper left)",
+            "ar": "القبة الضريحية للسلطان برقوق بجانب بيت الصلاة (أعلى اليسار)"
+          },
+          {
+            "n": "C",
+            "en": "Open four-īwān courtyard with central octagonal ablution pavilion",
+            "ar": "الصحن المكشوف ذو الإيوانات الأربعة والفسقية المثمّنة"
+          },
+          {
+            "n": "D",
+            "en": "Bent entrance vestibule leading off the al-Muʿizz street façade",
+            "ar": "المدخل المنكسر والدركاه من واجهة شارع المعز"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 27, p. 134 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 27، ص 134 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=153"
+      },
       "en": {
         "title": "The Madrasa-Khanqah of Sultan al-Ẓāhir Barqūq",
         "subtitle": "First Circassian royal monument completing the Bayn al-Qaṣrayn ensemble",
@@ -289,6 +333,49 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Khanqah_of_Farag_ibn_Barquq,_photo_by_Hatem_Moushir_3.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/faraj-barquq-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Khanqah & Mausoleum of Sultan Faraj Ibn Barqūq — Plan",
+          "ar": "خانقاه وضريح السلطان فرج بن برقوق — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 28, p. 137 (metric scale bar 0–15 m). Shows the symmetrical Northern Cemetery plan uniting shallow-domed arcades, twin monumental mausoleum domes, twin sabīl-kuttābs, and flanking Sufi living quarters.",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 28، ص 137 (مقياس رسم 0–15 م)، ويُظهر التخطيط المتماثل بالصحراء المملوكية، والأروقة ذات القباب الضحلة، والقبتين الضريحيتين التوأمين، وخلاوي الصوفية."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Twin monumental mausoleum domes flanking the three-aisle domed sanctuary",
+            "ar": "القبتان الضريحيتان التوأمان على جانبي بيت الصلاة ذي البلاطات الثلاث"
+          },
+          {
+            "n": "B",
+            "en": "Shallow brick-domed arcades wrapping the symmetrical central courtyard",
+            "ar": "الأروقة المغطّاة بقباب آجُرّية ضحلة حول الصحن المركزي المتماثل"
+          },
+          {
+            "n": "C",
+            "en": "Lateral rows of Sufi residential cells & dependencies",
+            "ar": "صفوف خلاوي الصوفية والملحقات السكنية على الجانبين"
+          },
+          {
+            "n": "m",
+            "en": "Metric scale bar (0–15 m) preserved from original survey",
+            "ar": "شريط مقياس الرسم الأصلي (0–15 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 28, p. 137 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 28، ص 137 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=156"
+      },
       "en": {
         "title": "The Khanqah of Sultan Faraj Ibn Barqūq",
         "subtitle": "Symmetrical twin-domed masterpiece anchoring the Northern Cemetery",
@@ -591,6 +678,39 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo_-_Moschee_al-Ashraf_Barsbay_04_Qibla.JPG"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/barsbay-dome-pattern.svg?v=1",
+        "type": {
+          "en": "Dome Star-Pattern Study (Vector Trace)",
+          "ar": "دراسة النجمة الهندسية للقبة (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mausoleum of Sultan Barsbāy — Carved Stone Dome Pattern",
+          "ar": "قبة السلطان الأشرف برسباي — تخطيط الزخرفة النجمية المحفورة"
+        },
+        "caption": {
+          "en": "Vector trace of the carved-stone geometric star pattern on the main mausoleum dome of Sultan al-Ashraf Barsbāy, from Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 2, p. 22. Traces the transition from eight-pointed stars at the lower drum to seven- and six-pointed stars approaching the apex.",
+          "ar": "تتبّع متجه لنمط الزخرفة النجمية الهندسية المحفورة على القبة الضريحية الرئيسية للسلطان الأشرف برسباي، من كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 2، ص 22، ويُوضّح تدرّج النجوم من ثمانية إلى سباعية فسداسية الرؤوس نحو الذروة."
+        },
+        "legend": [
+          {
+            "n": "1",
+            "accent": true,
+            "en": "Lower zone — interlacing eight-pointed stars rising from the base molding",
+            "ar": "النطاق السفلي — نجوم ثمانية متشابكة تنبثق فوق إفريز القاعدة"
+          },
+          {
+            "n": "2",
+            "en": "Middle-to-apex transition — shifting to seven- and six-pointed stars as curvature tightens",
+            "ar": "الانتقال نحو القمة — التحوّل إلى نجوم سباعية وسداسية مع ضيق محيط القبة"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 2, p. 22",
+          "ar": "بيرنس أبو سيف (1989)، شكل 2، ص 22"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=41"
+      },
       "en": {
         "title": "The Madrasa-Khanqah of Sultan al-Ashraf Barsbāy",
         "subtitle": "Pioneering geometric star-carved stone dome and jewel-box urban madrasa",
@@ -694,6 +814,50 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Inal_complex,_photo_by_Hatem_Moushir_5.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/inal-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Religious-Funerary Complex of Sultan Īnāl — Plan",
+          "ar": "مجموعة السلطان الأشرف إينال — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 29, p. 143. Preserves the numbered key (1–4) illustrating the phased Northern Cemetery assembly built between 1451 and 1456.",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 29، ص 143، مع الأرقام التوضيحية (1–4) التي ترصد مراحل بناء المجموعة بين 1451 و1456."
+        },
+        "legend": [
+          {
+            "n": "1",
+            "en": "Sabīl-kuttāb wing aligned along the eastern street façade",
+            "ar": "السبيل والكتّاب على امتداد الواجهة الشرقية"
+          },
+          {
+            "n": "2",
+            "accent": true,
+            "en": "Mosque / madrasa hall with groin-vaulted portal",
+            "ar": "المسجد والمدرسة بمدخله ذي القبو المتقاطع"
+          },
+          {
+            "n": "3",
+            "accent": true,
+            "en": "Domed mausoleum built first (1451) while Īnāl was an amir",
+            "ar": "القبة الضريحية (1451) التي شُيّدت أولاً زمن إمارة إينال"
+          },
+          {
+            "n": "4",
+            "en": "Khānqāh residential complex of duplex Sufi units (1454)",
+            "ar": "الخانقاه ذات الخلاوي السكنية المزدوجة (1454)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 29, p. 143 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 29، ص 143 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=162"
+      },
       "en": {
         "title": "The Religious-Funerary Complex of Sultan al-Ashraf Īnāl",
         "subtitle": "Picturesque multi-stage ensemble in the Northern Cemetery",
@@ -1485,6 +1649,45 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_moschea_di_Akjmas_Ishaqi,_ingresso_01.JPG"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/qijmas-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Mosque of Amīr Qijmās al-Isḥāqī — Ground Plan",
+          "ar": "مسجد الأمير قجماس الإسحاقي — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 30, p. 152. Illustrates the ingenious wedge-shaped plan adapting a compact qāʿa-style mosque and domed tomb to a sharp corner in al-Darb al-Aḥmar.",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 30، ص 152، ويُوضّح المخطط المثلثي المبتكر الذي يوائم جامعاً على طراز القاعة وضريحاً مقبباً مع زاوية حادة بالدرب الأحمر."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Compact covered courtyard (ṣaḥn / durqāʿa) flanked by unequal īwāns",
+            "ar": "الصحن المغطّى الصغير (الدرقاعة) تحيط به إيوانات متقابلة"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Domed mausoleum tucked alongside the skewed street façade (upper right)",
+            "ar": "القبة الضريحية المدمجة بمحاذاة الواجهة المائلة (أعلى اليمين)"
+          },
+          {
+            "n": "C",
+            "en": "Angular street façade & raised entry stairs reconciling the fork in the road",
+            "ar": "الواجهة المنحرفة ودرج المدخل المتكيف مع تفرّع الشارع"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 30, p. 152 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 30، ص 152 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=171"
+      },
       "en": {
         "title": "The Mosque of Amir Qijmās al-Isḥāqī",
         "subtitle": "Architectural gem perched gracefully over street-level shops at al-Darb al-Aḥmar",
@@ -1890,6 +2093,50 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Inal_and_Qurqumas_complexes_DSCF0342.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/qurqumas-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Religious-Funerary Complex of Amīr Qurqumās — Plan",
+          "ar": "مجموعة الأمير قرقماس الدينية والجنائزية — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 31, p. 155 (metric scale bar 0–30 m). Preserves the numbered key (1–4) spanning the mosque, domed mausoleum, funerary qaṣr reception hall, and adjacent rabʿ apartments.",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 31، ص 155 (مقياس رسم 0–30 م)، مع الأرقام التوضيحية (1–4) التي تشمل الجامع والقبة الضريحية والقصر الجنائزي والربع السكني."
+        },
+        "legend": [
+          {
+            "n": "1",
+            "accent": true,
+            "en": "Mosque / qāʿa-plan covered courtyard and prayer hall",
+            "ar": "الجامع وصحنه المغطّى على طراز القاعة"
+          },
+          {
+            "n": "2",
+            "accent": true,
+            "en": "Carved-stone domed mausoleum at the southeast corner",
+            "ar": "القبة الضريحية الحجرية المنحوتة في الركن الجنوبي الشرقي"
+          },
+          {
+            "n": "3",
+            "en": "Qaṣr — attached funerary reception hall overlooking the cemetery",
+            "ar": "القصر — قاعة الاستقبال الجنائزية الملحقة المطلّة على الجبانة"
+          },
+          {
+            "n": "4",
+            "en": "Rabʿ — two-story residential apartment wing with metric scale (0–30 m)",
+            "ar": "الربع — جناح الوحدات السكنية من طابقين مع مقياس الرسم (0–30 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 31, p. 155 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 31، ص 155 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=174"
+      },
       "en": {
         "title": "The Religious-Funerary Complex of Amir Qurqumās",
         "subtitle": "Grand late-Mamluk desert estate in the Northern Cemetery",
@@ -2029,6 +2276,50 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Vittore_Carpaccio_021.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/khayrbak-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Madrasa & Mausoleum of Amīr Khayrbak — Ground Plan",
+          "ar": "مسجد ومدرسة وضريح الأمير خاير بك — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Real-scale vector trace after the Egyptian Department of Antiquities in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 32, p. 156 (metric scale bar 0–5 m). Shows the three cross-vaulted bays of the narrow prayer hall wedged between the irregular street entrance (left) and the earlier mausoleum (right).",
+          "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 32، ص 156 (مقياس رسم 0–5 م)، ويُظهر الباكيات الثلاث المقبّاة بقبوات متقاطعة المحصورة بين المدخل غير المنتظم (يساراً) والضريح (يميناً)."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Three cross-vaulted sanctuary bays (central bay with octagonal lantern opening)",
+            "ar": "باكيات بيت الصلاة الثلاث ذات القبوات المتقاطعة ومنور مثمّن بالوسط"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Angled stone-domed mausoleum chamber (right, oriented off the main qibla)",
+            "ar": "قاعة الضريح المقبّبة ذات التوجيه المنحرف (يميناً)"
+          },
+          {
+            "n": "C",
+            "en": "Trilobed portal, vestibule corridor & adjacent sabīl-kuttāb (left)",
+            "ar": "البوابة المثلثة والدهليز والسبيل والكتّاب المجاور (يساراً)"
+          },
+          {
+            "n": "m",
+            "en": "Metric scale bar (0–5 m) preserved from original survey",
+            "ar": "شريط مقياس الرسم الأصلي (0–5 م)"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 32, p. 156 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 32، ص 156 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=175"
+      },
       "en": {
         "title": "The Madrasa of Amir Khayrbak",
         "subtitle": "Last Mamluk-style monument built under early Ottoman rule",
