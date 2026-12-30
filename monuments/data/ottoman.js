@@ -271,18 +271,6 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Mahmoudiya_Mosque.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/Kurkcu_han_DSCF1362.jpg",
-          "caption": {
-            "en": "Mosque of Maḥmūd Pasha (al-Maḥmūdiyya) — Courtyard & arcades",
-            "ar": "جامع محمود باشا (جامع المحمودية) — الصحن والأروقة"
-          },
-          "credit": {
-            "en": "Wikimedia Commons (Kurkcu han DSCF1362)",
-            "ar": "ويكيميديا كومنز (Kurkcu han DSCF1362)"
-          },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Kurkcu_han_DSCF1362.jpg"
-        },
-        {
           "src": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Flickr_-_HuTect_ShOts_-_Bottom_of_the_Dome_of_Masjid_Al_Mahmoudia_%D8%A3%D8%B3%D9%81%D9%84_%D9%82%D8%A8%D8%A9_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D8%AF%D9%8A%D8%A9_-_Cairo_-_Egypt_-_08_05_2010.jpg",
           "caption": {
             "en": "Mosque of Maḥmūd Pasha (al-Maḥmūdiyya) — Dome & vaulting",

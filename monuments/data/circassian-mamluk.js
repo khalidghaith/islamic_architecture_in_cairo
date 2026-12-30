@@ -1990,6 +1990,50 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Ghuri_Complex_2022.jpg"
         }
       ],
+      "drawing": {
+        "src": "./monuments/drawings/al-ghuri-plan.svg?v=1",
+        "type": {
+          "en": "Measured Plan (Vector Trace)",
+          "ar": "مسقط أفقي بمقياس رسم (تتبّع متجه)"
+        },
+        "title": {
+          "en": "Complex of Sultan Qānṣūh al-Ghūrī — Paired Ground Plan",
+          "ar": "مجموعة السلطان قانصوه الغوري — المسقط الأفقي المزدوج"
+        },
+        "caption": {
+          "en": "Cleaned vector trace of the measured ground plan of Sultan Qānṣūh al-Ghūrī’s twin complex (Archnet, media 44570, via Arabic Wikipedia), showing the unadjusted street façades framing the widening al-Muʿizz Street plaza: the eastern Mausoleum, Khānqāh, projecting Sabīl-Kuttāb, and Maqʿad courtyard (left) facing the western Mosque-Madrasa and corner minaret base (right).",
+          "ar": "تتبّع متجه منقّى للمسقط الأفقي المقاس لمجموعة السلطان قانصوه الغوري المزدوجة (أركنت 44570 عبر ويكيبيديا العربية)، ويُظهر تقابل الواجهتين المائلتين على جانبَي ساحة شارع المعز: القبة الضريحية والخانقاه والسبيل والكتّاب البارز والمقعد شرقاً (يساراً) في مواجهة المسجد والمدرسة وقاعدة المئذنة غرباً (يميناً)."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Western Mosque-Madrasa (right) — four-īwān qāʿa plan & massive corner base of the four-finial minaret",
+            "ar": "المسجد والمدرسة غرباً (يميناً) — تخطيط القاعة ذو الإيوانات الأربعة وقاعدة المئذنة الركنية الضخمة"
+          },
+          {
+            "n": "B",
+            "accent": true,
+            "en": "Eastern Domed Mausoleum (upper left) — square chamber with dashed dome circle, originally green-tiled",
+            "ar": "القبة الضريحية شرقاً (أعلى اليسار) — الحجرة المربعة ومحيط القبة المتقطع التي كانت مكسوّة بالقاشاني الأخضر"
+          },
+          {
+            "n": "C",
+            "en": "Khānqāh qāʿa & projecting three-façade Sabīl-Kuttāb (lower center-left) facing al-Muʿizz Street",
+            "ar": "قاعة الخانقاه والسبيل والكتّاب البارز بثلاث واجهات (أسفل وسط اليسار) المطلة على شارع المعز"
+          },
+          {
+            "n": "D",
+            "en": "Maqʿad loggia courtyard (far left) & widening bazaar square between the two angled façades (center)",
+            "ar": "فناء المقعد والمنزل (أقصى اليسار) وساحة السوق المتسعة بين الواجهتين المائلتين (الوسط)"
+          }
+        ],
+        "credit": {
+          "en": "Archnet (44570) via Arabic Wikipedia",
+          "ar": "أركنت (Archnet 44570) عبر ويكيبيديا العربية"
+        },
+        "creditUrl": "https://ar.wikipedia.org/wiki/File:Plan_of_Sultan_Al-Ghuri_Complex.jpg"
+      },
       "en": {
         "title": "The Madrasa and Khanqah of Sultan al-Ghūrī",
         "subtitle": "Grand theatrical street-flanking swansong of the Mamluk Empire",

@@ -373,7 +373,7 @@
             yearNum: parseYear(m.date),
             pageRef: m.pageRef,
             photos,
-            drawing: m.drawing || null,
+            drawing: m.drawing || (Array.isArray(m.drawings) && m.drawings[0]) || null,
             en: m.en,
             ar: m.ar
           };

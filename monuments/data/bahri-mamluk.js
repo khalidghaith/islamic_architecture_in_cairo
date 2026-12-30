@@ -1697,112 +1697,192 @@ window.MONUMENT_CHAPTERS["bahri-mamluk"] = {
       "typeId": "complex",
       "photos": [
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/1/14/Shaykhu_Mosque_and_khanqah-_%D9%85%D8%B3%D8%AC%D8%AF_%D9%88_%D8%AE%D8%A7%D9%86%D9%82%D8%A7%D9%87_%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D8%B4%D9%8A%D8%AE%D9%88-EWUG_03.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Mosque_and_Khanqah_of_Shaykhu_DSCF3348.jpg",
           "caption": {
-            "en": "Mosque and Khanqah of Amir Shaykhū — Exterior & façade",
-            "ar": "مسجد وخانقاه الأمير شيخو — الواجهة الخارجية"
+            "en": "Mosque [147] (left) and Khānqāh [152] (right) of Amīr Shaykhū framing al-Ṣalība Street",
+            "ar": "مسجد الأمير شيخو [147] (يساراً) وخانقاهه [152] (يميناً) على جانبَي شارع الصليبة"
           },
           "credit": {
-            "en": "Wikimedia Commons (Shaykhu Mosque and khanqah- مسجد و خانقاه الأمير شيخو-EWUG 03)",
-            "ar": "ويكيميديا كومنز (Shaykhu Mosque and khanqah- مسجد و خانقاه الأمير شيخو-EWUG 03)"
+            "en": "Wikimedia Commons (Mosque and Khanqah of Shaykhu DSCF3348)",
+            "ar": "ويكيميديا كومنز (Mosque and Khanqah of Shaykhu DSCF3348)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Shaykhu_Mosque_and_khanqah-_مسجد_و_خانقاه_الأمير_شيخو-EWUG_03.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_and_Khanqah_of_Shaykhu_DSCF3348.jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/7/76/Flickr_-_HuTect_ShOts_-_Minarites_of_Masjid_and_Khanqah_of_Seif_El_Din_Shaykhu_El_Amry_El_Nasery_%D9%85%D8%A2%D8%B0%D9%86_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D8%B3%D9%8A%D9%81_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B4%D9%8A%D8%AE%D9%88_-_Cairo_-_Egypt_-_21_05_2010.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Mosque_of_Amir_Shaykhu%2C_Cairo%2C_1349-57_%2852088782914%29.jpg",
           "caption": {
-            "en": "Mosque and Khanqah of Amir Shaykhū — Minaret",
-            "ar": "مسجد وخانقاه الأمير شيخو — المئذنة"
+            "en": "Mosque of Amīr Shaykhū (1349, [147]) — Street façade, portal, ribbed mausoleum dome & minaret",
+            "ar": "مسجد الأمير شيخو (1349، أثر [147]) — الواجهة والمدخل والقبة المضلّعة والمئذنة"
           },
           "credit": {
-            "en": "Wikimedia Commons (Flickr - HuTect ShOts - Minarites of Masjid and Khanqah of Seif El Din…)",
-            "ar": "ويكيميديا كومنز (Flickr - HuTect ShOts - Minarites of Masjid and Khanqah of Seif El Din…)"
+            "en": "Wikimedia Commons (Mosque of Amir Shaykhu, Cairo, 1349-57)",
+            "ar": "ويكيميديا كومنز (Mosque of Amir Shaykhu, Cairo, 1349-57)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_HuTect_ShOts_-_Minarites_of_Masjid_and_Khanqah_of_Seif_El_Din_Shaykhu_El_Amry_El_Nasery_مآذن_مسجد_الأمير_سيف_الدين_شيخو_-_Cairo_-_Egypt_-_21_05_2010.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_Amir_Shaykhu,_Cairo,_1349-57_(52088782914).jpg"
         },
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Mosque_of_Shaykhu_DSCF3282.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/13/Khanqah_of_Shaykhu_DSCF3384.jpg",
           "caption": {
-            "en": "Mosque and Khanqah of Amir Shaykhū — Entrance portal",
-            "ar": "مسجد وخانقاه الأمير شيخو — المدخل الرئيسي"
+            "en": "Khānqāh of Amīr Shaykhū (1355, [152]) — Street façade along al-Ṣalība with mausoleum dome (left) & minaret (right)",
+            "ar": "خانقاه الأمير شيخو (1355، أثر [152]) — الواجهة بشارع الصليبة وقبة الضريح (يساراً) والمئذنة (يميناً)"
           },
           "credit": {
-            "en": "Wikimedia Commons (Mosque of Shaykhu DSCF3282)",
-            "ar": "ويكيميديا كومنز (Mosque of Shaykhu DSCF3282)"
+            "en": "Wikimedia Commons (Khanqah of Shaykhu DSCF3384)",
+            "ar": "ويكيميديا كومنز (Khanqah of Shaykhu DSCF3384)"
           },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_Shaykhu_DSCF3282.jpg"
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Khanqah_of_Shaykhu_DSCF3384.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Mosque_of_Shaykhu_DSCF3366.jpg",
+          "caption": {
+            "en": "Mosque of Amīr Shaykhū [147] — Carved stone muqarnas portal hood and ablaq inlay",
+            "ar": "مسجد الأمير شيخو [147] — طاقية المدخل المقرنصة وزخارف الأبلق الرخامية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Mosque of Shaykhu DSCF3366)",
+            "ar": "ويكيميديا كومنز (Mosque of Shaykhu DSCF3366)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_Shaykhu_DSCF3366.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Mosque_of_Shaykhu_DSCF4137.jpg",
+          "caption": {
+            "en": "Khānqāh of Amīr Shaykhū [152] — Entrance portal with reused ancient Egyptian stone lintel",
+            "ar": "خانقاه الأمير شيخو [152] — مدخل الخانقاه والعتب الفرعوني الحجري المعاد استخدامه"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Mosque of Shaykhu DSCF4137)",
+            "ar": "ويكيميديا كومنز (Mosque of Shaykhu DSCF4137)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_Shaykhu_DSCF4137.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Islamic_Cairo125.jpg",
+          "caption": {
+            "en": "Khānqāh of Amīr Shaykhū [152] — Interior courtyard, octagonal ablution pavilion & sanctuary arch",
+            "ar": "خانقاه الأمير شيخو [152] — الصحن الداخلي والفسقية المثمّنة وعقد بيت الصلاة"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Islamic Cairo125)",
+            "ar": "ويكيميديا كومنز (Islamic Cairo125)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Cairo125.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Islamic_Cairo98.jpg",
+          "caption": {
+            "en": "Khānqāh of Amīr Shaykhū [152] — Multi-story Sufi living cell windows overlooking the courtyard",
+            "ar": "خانقاه الأمير شيخو [152] — نوافذ خلاوي الصوفية متعددة الطوابق المطلة على الصحن"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Islamic Cairo98)",
+            "ar": "ويكيميديا كومنز (Islamic Cairo98)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Cairo98.jpg"
         },
         {
           "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Islamic_Cairo113.jpg",
           "caption": {
-            "en": "Mosque and Khanqah of Amir Shaykhū — Architectural view",
-            "ar": "مسجد وخانقاه الأمير شيخو — لقطة معمارية"
+            "en": "Twin octagonal minarets of the Mosque and Khānqāh across al-Ṣalība Street",
+            "ar": "المئذنتان المثمّنتان المتماثلتان للمسجد والخانقاه عبر شارع الصليبة"
           },
           "credit": {
             "en": "Wikimedia Commons (Islamic Cairo113)",
             "ar": "ويكيميديا كومنز (Islamic Cairo113)"
           },
           "creditUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Cairo113.jpg"
-        },
-        {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/0/08/Islamic_Cairo114.jpg",
-          "caption": {
-            "en": "Mosque and Khanqah of Amir Shaykhū — Architectural view",
-            "ar": "مسجد وخانقاه الأمير شيخو — لقطة معمارية"
-          },
-          "credit": {
-            "en": "Wikimedia Commons (Islamic Cairo114)",
-            "ar": "ويكيميديا كومنز (Islamic Cairo114)"
-          },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Cairo114.jpg"
-        },
-        {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Islamic_Cairo115.jpg",
-          "caption": {
-            "en": "Mosque and Khanqah of Amir Shaykhū — Architectural view",
-            "ar": "مسجد وخانقاه الأمير شيخو — لقطة معمارية"
-          },
-          "credit": {
-            "en": "Wikimedia Commons (Islamic Cairo115)",
-            "ar": "ويكيميديا كومنز (Islamic Cairo115)"
-          },
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Cairo115.jpg"
         }
       ],
-      "drawing": {
-        "src": "./monuments/drawings/shaykhu-plans.svg?v=1",
-        "type": {
-          "en": "Paired Measured Plans (Vector Trace)",
-          "ar": "مسقطان أفقيان بمقياس رسم (تتبّع متجه)"
-        },
-        "title": {
-          "en": "Mosque & Khānqāh of Amīr Shaykhū — Facing Plans",
-          "ar": "مسجد وخانقاه الأمير شيخو — المسقطان المتقابلان"
-        },
-        "caption": {
-          "en": "Paired vector trace of the two opposing foundations on Ṣalība Street after the Egyptian Department of Antiquities, reproduced in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989): Mosque & Mausoleum [147] (Fig. 24, p. 117, 0–10 m scale) and Khānqāh [152] (Fig. 25, p. 118).",
-          "ar": "تتبّع متجه مزدوج للمنشأتين المتقابلتين بشارع الصليبة عن مصلحة الآثار المصرية، كما وردتا في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989): المسجد والضريح [147] (شكل 24، ص 117، مقياس 0–10 م) والخانقاه [152] (شكل 25، ص 118)."
-        },
-        "legend": [
-          {
-            "n": "24",
-            "accent": true,
-            "en": "Mosque & Mausoleum (1349, left) — hybrid two-riwāq hypostyle plan with octagonal courtyard fountain & tomb dome",
-            "ar": "المسجد والضريح (1349، يساراً) — تخطيط معمد برواقين، وفسقية مثمّنة، وقبة ضريحية"
+      "drawings": [
+        {
+          "src": "./monuments/drawings/shaykhu-mosque-plan.svg?v=1",
+          "type": {
+            "en": "Measured Plan — Mosque [147] (Vector Trace)",
+            "ar": "مسقط أفقي — المسجد [147] (تتبّع متجه)"
           },
-          {
-            "n": "25",
-            "accent": true,
-            "en": "Khānqāh (1355, right) — trapezoidal hypostyle sanctuary & multi-story Sufi cells wrapped around the courtyard",
-            "ar": "الخانقاه (1355، يميناً) — بيت صلاة شبه منحرف وخلاوٍ سكنية متعددة الطوابق حول الصحن"
-          }
-        ],
-        "credit": {
-          "en": "Behrens-Abouseif (1989), Figs. 24–25, pp. 117–118 (Dept. of Antiquities)",
-          "ar": "بيرنس أبو سيف (1989)، شكلان 24–25، ص 117–118 (مصلحة الآثار)"
+          "title": {
+            "en": "Mosque & Mausoleum of Amīr Shaykhū (1349, [147]) — Ground Plan",
+            "ar": "مسجد وضريح الأمير شيخو (1349، أثر [147]) — المسقط الأفقي"
+          },
+          "caption": {
+            "en": "Real-scale vector trace after the Egyptian Department of Antiquities, reproduced in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 24, p. 117 (metric scale bar 0–10 m). Shows the northern foundation on al-Ṣalība Street uniting a two-riwāq hypostyle mosque, octagonal courtyard fountain, and corner mausoleum.",
+            "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 24، ص 117 (مقياس رسم 0–10 م)، ويُظهر المنشأة الشمالية بشارع الصليبة التي تجمع بين مسجد معمد برواقين وفسقية مثمّنة وضريح ركني."
+          },
+          "legend": [
+            {
+              "n": "A",
+              "accent": true,
+              "en": "Hybrid two-riwāq hypostyle sanctuary fitted to the irregular street plot",
+              "ar": "بيت الصلاة المعمد برواقين متكيف مع عدم انتظام قطعة الأرض"
+            },
+            {
+              "n": "B",
+              "accent": true,
+              "en": "Small ribbed mausoleum dome beside the vestibule and minaret (lower left)",
+              "ar": "القبة الضريحية المضلّعة الصغيرة بجوار الدهليز والمئذنة (أسفل اليسار)"
+            },
+            {
+              "n": "C",
+              "en": "Open courtyard with central octagonal ablution pavilion",
+              "ar": "الصحن المكشوف وتتوسطه فسقية الوضوء المثمّنة"
+            },
+            {
+              "n": "m",
+              "en": "Metric scale bar (0–10 m) preserved from original survey",
+              "ar": "شريط مقياس الرسم الأصلي (0–10 م)"
+            }
+          ],
+          "credit": {
+            "en": "Behrens-Abouseif (1989), Fig. 24, p. 117 (Dept. of Antiquities)",
+            "ar": "بيرنس أبو سيف (1989)، شكل 24، ص 117 (مصلحة الآثار)"
+          },
+          "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=136"
         },
-        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=136"
-      },
+        {
+          "src": "./monuments/drawings/shaykhu-khanqah-plan.svg?v=1",
+          "type": {
+            "en": "Measured Plan — Khānqāh [152] (Vector Trace)",
+            "ar": "مسقط أفقي — الخانقاه [152] (تتبّع متجه)"
+          },
+          "title": {
+            "en": "Khānqāh of Amīr Shaykhū (1355, [152]) — Ground Plan",
+            "ar": "خانقاه الأمير شيخو (1355، أثر [152]) — المسقط الأفقي"
+          },
+          "caption": {
+            "en": "Real-scale vector trace after the Egyptian Department of Antiquities, reproduced in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 25, p. 118. Shows the opposing southern Sufi foundation on al-Ṣalība Street, featuring a trapezoidal hypostyle sanctuary, central octagonal fountain, and multi-story residential cells.",
+            "ar": "تتبّع متجه بمقياس الرسم عن مصلحة الآثار المصرية، كما ورد في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (بريل / مطبعة الجامعة الأمريكية بالقاهرة، 1989)، شكل 25، ص 118، ويُظهر المنشأة الصوفية الجنوبية المقابلة بشارع الصليبة ببيت صلاة شبه منحرف وفسقية مثمّنة وخلاوٍ سكنية متعددة الطوابق."
+          },
+          "legend": [
+            {
+              "n": "A",
+              "accent": true,
+              "en": "Trapezoidal hypostyle prayer hall aligned to the street frontage",
+              "ar": "بيت الصلاة المعمد شبه المنحرف المتوائم مع خط الشارع"
+            },
+            {
+              "n": "B",
+              "accent": true,
+              "en": "Multi-story Sufi living cells wrapped around three sides of the courtyard",
+              "ar": "خلاوي الصوفية متعددة الطوابق المحيطة بثلاث جهات من الصحن"
+            },
+            {
+              "n": "C",
+              "en": "Central open courtyard with octagonal ablution pavilion",
+              "ar": "الصحن المكشوف الأوسط وفسقية الوضوء المثمّنة"
+            },
+            {
+              "n": "D",
+              "en": "Bent entrance vestibule & street portal opposite the 1349 mosque",
+              "ar": "الدهليز والمدخل المنكسر المقابل لمسجد عام 1349"
+            }
+          ],
+          "credit": {
+            "en": "Behrens-Abouseif (1989), Fig. 25, p. 118 (Dept. of Antiquities)",
+            "ar": "بيرنس أبو سيف (1989)، شكل 25، ص 118 (مصلحة الآثار)"
+          },
+          "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=137"
+        }
+      ],
       "en": {
         "title": "The Mosque and Khanqah of Amir Shaykhū",
         "subtitle": "Symmetrical twin urban façades framing al-Ṣalība Street",

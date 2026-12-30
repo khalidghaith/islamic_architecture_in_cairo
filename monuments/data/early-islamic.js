@@ -572,15 +572,15 @@ window.MONUMENT_CHAPTERS["early-islamic"] = {
           },
           {
             "title": "Triple Ziyāda & Paper-Cut Crenellations",
-            "text": "Outer walled buffer courts (ziyādas) surround the mosque on three sides to buffer prayer from street noise. Crowning the outer walls are delicate open-work stucco crenellations shaped like linked human silhouettes."
+            "text": "Outer walled buffer courts (ziyādas) surround the mosque on three sides to buffer prayer from street noise—and originally housed the ablution facilities, latrines, and a clinic outside the prayer precinct for hygiene. Crowning the outer walls are delicate open-work brickwork crenellations shaped like linked human silhouettes."
           },
           {
             "title": "Carved Stucco & Kufic Wooden Frieze",
-            "text": "More than 128 geometric stucco window grilles admit filtered light, arch soffits display intricate floral reliefs, and a carved sycamore-wood band running ~2 km beneath the ceiling carries Qurʾānic verses in angular Kufic."
+            "text": "128 geometric stucco window grilles (four attributed to the original Tulunid phase, the rest Fatimid and Mamluk) admit filtered light, arch soffits display intricate floral reliefs, and a carved sycamore-wood band running ~2 km beneath the ceiling carries Qurʾānic verses in angular Kufic."
           },
           {
-            "title": "Spiral Minaret & 1296 Ablution Pavilion",
-            "text": "The iconic exterior-staircase minaret echoes Samarra’s Malwiya, though its dressed-stone body and Mamluk upper pavilion were rebuilt by Sultan Lājīn (1296–97), who also erected the central domed ablution fountain."
+            "title": "Spiral Minaret & Central Courtyard Pavilion",
+            "text": "The exterior-staircase stone minaret echoes Samarra’s Malwiya; scholars debate whether its shaft survives from Ibn Ṭūlūn’s era (as 10th-century geographer al-Muqaddasī noted a stone tower) or was rebuilt by Sultan Lājīn (1296–97), who unmistakably added the mabkhara summit and bridge. At the courtyard’s center, Ibn Ṭūlūn’s original 879 fawwāra was a decorative fountain (not for wuḍūʾ) that burned in 986; Lājīn’s 1296 domed pavilion converted it into a covered ablution fountain, proven by carved stucco inscriptions of Qurʾān 4:43 and the Verse of Ablution (5:6) inside its dome."
           }
         ]
       },
@@ -599,15 +599,15 @@ window.MONUMENT_CHAPTERS["early-islamic"] = {
           },
           {
             "title": "الزيادة الثلاثية والشرفات المفرّغة",
-            "text": "تحيط بالمسجد من ثلاث جهات أفنية خارجية مسوّرة تُعرف بـ«الزيادة» لعزل المصلين عن ضوضاء الأسواق. وتتوّج الأسوار شرفات جصية مفرّغة ذات إيقاع بصري رشيق."
+            "text": "تحيط بالمسجد من ثلاث جهات أفنية خارجية مسوّرة تُعرف بـ«الزيادة» لعزل المصلين عن ضوضاء الأسواق، وقد احتضنت في الأصل الميضأة ودورات المياه وعيادة للمرضى خارج الحرم صونًا للنظافة. وتتوّج الأسوار شرفات آجُرّية مفرّغة ذات إيقاع بصري رشيق."
           },
           {
             "title": "الجص المنحوت وشريط الخشب الكوفي",
-            "text": "تنفذ الإضاءة عبر 128 نافذة جصية مخرّمة بأشكال هندسية متنوعة، وتغطي بواطن العقود زخارف نباتية بارزة، كما يمتد تحت السقف إفريز خشبي من الجمّيز بطول يقارب كيلومترين نقشت عليه آيات قرآنية بالخط الكوفي."
+            "text": "تنفذ الإضاءة عبر 128 نافذة جصية مخرّمة بأشكال هندسية متنوعة (منها أربع نوافذ طولونية أصلية والباقي فاطمي ومملوكي)، وتغطي بواطن العقود زخارف نباتية بارزة، كما يمتد تحت السقف إفريز خشبي من الجمّيز بطول يقارب كيلومترين نقشت عليه آيات قرآنية بالخط الكوفي."
           },
           {
-            "title": "المئذنة الحلزونية وقبة الفسقية (1296)",
-            "text": "تستحضر المئذنة ذات السلّم الخارجي صورة «ملوية» سامراء، غير أن بدنها الحجري المهذّب وطابقها العلوي المملوكي جُدّدا في عهد السلطان لاجين (1296–1297) الذي شيّد أيضًا قبة الفسقية المركزية."
+            "title": "المئذنة الحلزونية وقبة الفوّارة والفسقية",
+            "text": "تستحضر المئذنة الحجرية ذات السلّم الخارجي صورة «ملوية» سامراء، ويختلف المؤرخون بين بقاء بدنها الحجري من عصر ابن طولون (كما أشار المقدسي في القرن العاشر) أو تجديده في عهد السلطان لاجين (1296–1297) الذي أضاف الجسر والتتويج المملوكي «المبخرة». أما في وسط الصحن، فكانت «الفوّارة» الطولونية الأصلية (879) نافورةً زخرفيةً لا للوضوء واحترقت عام 986، بينما حوّلها السلطان لاجين عام 1296 إلى قبة وضوء مركزية نُقش داخل قبتها بالجص آية الطهارة (النساء 43) وآية الوضوء (المائدة 6)."
           }
         ]
       }

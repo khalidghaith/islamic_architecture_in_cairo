@@ -219,7 +219,7 @@
 
     inflight[id] = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = `./monuments/data/${id}.js?v=5`;
+      s.src = `./monuments/data/${id}.js?v=6`;
       s.async = true;
       s.onload = () => {
         delete inflight[id];
@@ -348,6 +348,12 @@
     return [];
   }
 
+  function getDrawings(m) {
+    if (Array.isArray(m.drawings) && m.drawings.length) return m.drawings;
+    if (m.drawing) return [m.drawing];
+    return [];
+  }
+
   function galleryCols(n) {
     if (n <= 1) return 1;
     if (n === 2) return 2;
@@ -363,12 +369,12 @@
       if (state.type !== "all" && m.typeId !== state.type) return false;
       if (q) {
         const pageText = typeof m.pageRef === "object" ? `${m.pageRef.en} ${m.pageRef.ar}` : m.pageRef;
-        const drawingParts = m.drawing ? [
-          m.drawing.type.en, m.drawing.type.ar,
-          m.drawing.title.en, m.drawing.title.ar,
-          m.drawing.caption.en, m.drawing.caption.ar,
-          m.drawing.legend.map(item => `${item.en} ${item.ar}`).join(" ")
-        ] : [];
+        const drawingParts = getDrawings(m).flatMap(dr => [
+          dr.type.en, dr.type.ar,
+          dr.title.en, dr.title.ar,
+          dr.caption.en, dr.caption.ar,
+          dr.legend.map(item => `${item.en} ${item.ar}`).join(" ")
+        ]);
         const parts = [
           m.index, m.date, pageText,
           m.en.title, m.en.subtitle || "", m.en.summary,
@@ -396,6 +402,7 @@
       const pageStr = typeof m.pageRef === "object" ? loc(m.pageRef) : m.pageRef;
       const delay = Math.min(idx * 28, 180);
       const photos = getPhotos(m);
+      const drawings = getDrawings(m);
 
       const galleryHtml = photos.length ? `
           <div class="monument-gallery">
@@ -412,28 +419,28 @@
             </div>
           </div>` : "";
 
-      const drawingHtml = m.drawing ? `
+      const drawingHtml = drawings.map((dr, dIdx) => `
           <div class="monument-drawing-stage">
-            <button type="button" class="drawing-canvas" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="drawing" aria-label="${escapeHtml(ui.enlargeDrawingAria)} — ${escapeHtml(loc(m.drawing.title))}">
-              <img src="${m.drawing.src}" alt="${escapeHtml(loc(m.drawing.title))}" ${idx === 0 ? "" : 'loading="lazy"'} decoding="async" />
+            <button type="button" class="drawing-canvas" data-lb-monument="${escapeHtml(m.id)}" data-lb-type="drawing" data-lb-index="${dIdx}" aria-label="${escapeHtml(ui.enlargeDrawingAria)} — ${escapeHtml(loc(dr.title))}">
+              <img src="${dr.src}" alt="${escapeHtml(loc(dr.title))}" ${idx === 0 && dIdx === 0 ? "" : 'loading="lazy"'} decoding="async" />
             </button>
             <div class="drawing-meta">
               <div class="drawing-meta-head">
                 <div class="drawing-title-group">
-                  <div class="drawing-eyebrow">${escapeHtml(loc(m.drawing.type) || ui.drawingHeading)}</div>
-                  <h3 class="drawing-title">${escapeHtml(loc(m.drawing.title))}</h3>
+                  <div class="drawing-eyebrow">${escapeHtml(loc(dr.type) || ui.drawingHeading)}</div>
+                  <h3 class="drawing-title">${escapeHtml(loc(dr.title))}</h3>
                 </div>
-                <a class="drawing-credit" href="${m.drawing.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.drawingSourcePrefix)} ${escapeHtml(loc(m.drawing.credit))} &nearr;</a>
+                <a class="drawing-credit" href="${dr.creditUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.drawingSourcePrefix)} ${escapeHtml(loc(dr.credit))} &nearr;</a>
               </div>
               <ol class="drawing-legend">
-                ${m.drawing.legend.map(item => `
+                ${dr.legend.map(item => `
                   <li>
                     <span class="legend-num ${item.accent ? "is-accent" : ""}" aria-hidden="true">${escapeHtml(item.n)}</span>
                     <span>${escapeHtml(loc(item))}</span>
                   </li>`).join("")}
               </ol>
             </div>
-          </div>` : "";
+          </div>`).join("");
 
       return `
         <article class="monument-card" id="monument-${escapeHtml(m.id)}" style="--era-color:${activeChapter.color};--era-ink:${activeChapter.ink};--era-text:${activeChapter.text};animation-delay:${delay}ms;">
@@ -470,7 +477,7 @@
 
           ${galleryHtml}
           ${drawingHtml}
-          ${photos.length === 0 && !m.drawing ? `<div class="monument-archival-note">${escapeHtml(ui.noPhotosNote)}</div>` : ""}
+          ${photos.length === 0 && drawings.length === 0 ? `<div class="monument-archival-note">${escapeHtml(ui.noPhotosNote)}</div>` : ""}
 
           <div class="monument-features">
             <div class="monument-features-heading">${escapeHtml(ui.featuresHeading)}</div>
@@ -545,9 +552,11 @@
 
     const ui = t();
     const d = m[state.lang] || m.en;
-    const isDrawing = type === "drawing" && Boolean(m.drawing);
+    const drawings = getDrawings(m);
+    const isDrawing = type === "drawing" && drawings.length > 0;
     const photos = getPhotos(m);
-    const safeIdx = photos.length ? ((photoIndex % photos.length) + photos.length) % photos.length : 0;
+    const activeList = isDrawing ? drawings : photos;
+    const safeIdx = activeList.length ? ((photoIndex % activeList.length) + activeList.length) % activeList.length : 0;
 
     state.lightbox = { monumentId, type: isDrawing ? "drawing" : "photo", photoIndex: safeIdx };
 
@@ -563,17 +572,20 @@
     stage.classList.toggle("is-drawing", isDrawing);
 
     if (isDrawing) {
+      const dr = drawings[safeIdx];
+      if (!dr) return;
       delete imgEl.dataset.orig;
       imgEl.decoding = "async";
-      imgEl.src = m.drawing.src;
-      imgEl.alt = loc(m.drawing.title);
-      captionEl.textContent = `${loc(m.drawing.title)} — ${loc(m.drawing.caption)}`;
-      counterEl.textContent = "";
-      counterEl.classList.add("hidden");
-      creditEl.textContent = `${ui.drawingSourcePrefix} ${loc(m.drawing.credit)} ↗`;
-      creditEl.href = m.drawing.creditUrl;
-      prevBtn.classList.add("hidden");
-      nextBtn.classList.add("hidden");
+      imgEl.src = dr.src;
+      imgEl.alt = loc(dr.title);
+      captionEl.textContent = `${loc(dr.title)} — ${loc(dr.caption)}`;
+      const showNav = drawings.length > 1;
+      counterEl.textContent = showNav ? `${safeIdx + 1} / ${drawings.length}` : "";
+      counterEl.classList.toggle("hidden", !showNav);
+      creditEl.textContent = `${ui.drawingSourcePrefix} ${loc(dr.credit)} ↗`;
+      creditEl.href = dr.creditUrl;
+      prevBtn.classList.toggle("hidden", !showNav);
+      nextBtn.classList.toggle("hidden", !showNav);
     } else {
       const p = photos[safeIdx];
       if (!p) return;
@@ -604,14 +616,14 @@
   }
 
   function stepLightbox(delta) {
-    if (!state.lightbox || state.lightbox.type !== "photo" || !state.chapter) return;
+    if (!state.lightbox || !state.chapter) return;
     const m = state.chapter.monuments.find(item => item.id === state.lightbox.monumentId);
     if (!m) return;
-    const photos = getPhotos(m);
-    if (photos.length <= 1) return;
+    const list = state.lightbox.type === "drawing" ? getDrawings(m) : getPhotos(m);
+    if (list.length <= 1) return;
     openLightbox({
       monumentId: m.id,
-      type: "photo",
+      type: state.lightbox.type,
       photoIndex: state.lightbox.photoIndex + delta
     });
   }
