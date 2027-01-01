@@ -52,7 +52,7 @@
       ink: "#111315",
       inkSoft: "rgba(17, 19, 21, 0.76)",
       text: "#965127",
-      count: 15,
+      count: 17,
       en: { num: "Ch. VIII", title: "Circassian Mamluk" },
       ar: { num: "الفصل 8", title: "المماليك الجراكسة" }
     },
@@ -62,7 +62,7 @@
       ink: "#FFFFFF",
       inkSoft: "rgba(255, 255, 255, 0.86)",
       text: "#A8431D",
-      count: 12,
+      count: 15,
       en: { num: "Ch. IX", title: "Ottoman" },
       ar: { num: "الفصل 9", title: "العثمانيون" }
     }
@@ -219,7 +219,7 @@
 
     inflight[id] = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = `./monuments/data/${id}.js?v=10`;
+      s.src = `./monuments/data/${id}.js?v=12`;
       s.async = true;
       s.onload = () => {
         delete inflight[id];

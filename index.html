@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Important Events in the History of Cairo (632–1914)</title>
-  <meta name="description" content="An interactive architectural chronology and plate gallery tracing the history of Cairo from 632 to 1914, based on Doris Behrens-Abouseif's Islamic Architecture in Cairo." />
+  <title>Important Events in the History of Cairo (632–1952)</title>
+  <meta name="description" content="An interactive architectural chronology and plate gallery tracing the history of Cairo from 632 to 1952, based on Doris Behrens-Abouseif's Islamic Architecture in Cairo and extended through the Khedival and Royal eras." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%23111315'/%3E%3Cpath d='M16 7a7 7 0 0 0-7 7v11h14V14a7 7 0 0 0-7-7zm0 3a4 4 0 0 1 4 4v8h-8v-8a4 4 0 0 1 4-4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./styles.css?v=29" />
+  <link rel="stylesheet" href="./styles.css?v=30" />
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -19,9 +19,9 @@
   <div class="sticky-header">
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" id="brand-link" href="#timeline" aria-label="Cairo 632–1914 top">
+        <a class="brand" id="brand-link" href="#timeline" aria-label="Cairo 632–1952 top">
           <span id="brand-name" class="brand-name">Cairo</span>
-          <span id="brand-span" class="brand-span">632–1914</span>
+          <span id="brand-span" class="brand-span">632–1952</span>
         </a>
 
         <nav class="segmented" id="primary-tabs" role="tablist" aria-label="Primary navigation">
@@ -67,13 +67,13 @@
           <div class="ruler-lanes" id="ruler-lanes"></div>
           <div class="ruler-ticks">
             <span class="tick-start">632</span>
-            <span style="inset-inline-start:13.10%">800</span>
-            <span style="inset-inline-start:28.71%">1000</span>
-            <span style="inset-inline-start:44.31%">1200</span>
-            <span style="inset-inline-start:59.91%">1400</span>
-            <span style="inset-inline-start:75.51%">1600</span>
-            <span style="inset-inline-start:91.11%">1800</span>
-            <span class="tick-end">1914</span>
+            <span style="inset-inline-start:12.73%">800</span>
+            <span style="inset-inline-start:27.88%">1000</span>
+            <span style="inset-inline-start:43.03%">1200</span>
+            <span style="inset-inline-start:58.18%">1400</span>
+            <span style="inset-inline-start:73.33%">1600</span>
+            <span style="inset-inline-start:88.48%">1800</span>
+            <span class="tick-end">1952</span>
           </div>
         </div>
       </nav>
@@ -94,17 +94,17 @@
 
   <div id="timeline-view" class="view-panel">
     <section id="top" class="hero">
-      <p id="hero-eyebrow" class="hero-eyebrow">Illustrated Chronology &bull; 632–1914</p>
+      <p id="hero-eyebrow" class="hero-eyebrow">Illustrated Chronology &bull; 632–1952</p>
       <h1 id="hero-title">Important Events in the History of Cairo</h1>
       <p id="hero-subtitle" class="hero-subtitle">
-        An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.
+        An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), extended through the Khedival period (1867–1914) and Sultanate &amp; Kingdom of Egypt (1914–1952).
       </p>
     </section>
 
     <main class="main">
       <div id="utility-bar" class="utility-bar" role="region" aria-label="Timeline filters">
         <div class="utility-status">
-          <span id="results-count">Showing <strong>45</strong> of 45</span><span id="active-filter-note" class="utility-note"></span>
+          <span id="results-count">Showing <strong>54</strong> of 54</span><span id="active-filter-note" class="utility-note"></span>
         </div>
 
         <div class="utility-controls">
@@ -138,7 +138,7 @@
       <div id="empty-state" class="empty-state hidden">
         <h3 id="empty-title">No matching milestones</h3>
         <p id="empty-desc">Try clearing your search or broadening your era or type filter.</p>
-        <button id="empty-reset" class="nav-btn" type="button">Show all 45 entries</button>
+        <button id="empty-reset" class="nav-btn" type="button">Show all 54 entries</button>
       </div>
     </main>
   </div>
@@ -183,7 +183,7 @@
     <section class="hero map-hero">
       <p id="map-hero-eyebrow" class="hero-eyebrow">Interactive Atlas • Inspired by Yasser M. Ayad (AUC Press, 2023)</p>
       <h1 id="map-hero-title">Islamic Cairo in Maps</h1>
-      <p id="map-hero-subtitle" class="hero-subtitle">Locate and cross-reference all 60 architectural monuments by Survey Index, geographic section, era, and walking route.</p>
+      <p id="map-hero-subtitle" class="hero-subtitle">Locate and cross-reference all 65 architectural monuments by Survey Index, geographic section, era, and walking route.</p>
     </section>
 
     <main class="main map-main">
@@ -361,7 +361,7 @@
         </svg>
       </button>
       <p id="qr-eyebrow" class="qr-eyebrow">Share Website</p>
-      <h2 id="qr-title" class="qr-title">Cairo (632–1914)</h2>
+      <h2 id="qr-title" class="qr-title">Cairo (632–1952)</h2>
       <div id="qr-scope" class="qr-scope hidden" role="group" aria-label="QR link target">
         <button id="qr-scope-site" class="qr-scope-btn active" type="button" aria-pressed="true">Website</button>
         <button id="qr-scope-page" class="qr-scope-btn" type="button" aria-pressed="false">Current View</button>
@@ -385,16 +385,16 @@
   </button>
 
   <footer id="footer-content">
-    <strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Chronology transcribed from pp. xvii–xviii.<br />
+    <strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Entries 1–45 transcribed from pp. xvii–xviii; entries 46–54 extend through 1952.<br />
     <strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.
   </footer>
 
-  <script src="./ar-data.js?v=7"></script>
+  <script src="./ar-data.js?v=10"></script>
   <script src="./dropdown.js?v=1"></script>
-  <script src="./monuments/monument-page.js?v=23"></script>
+  <script src="./monuments/monument-page.js?v=25"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./map/map-data.js?v=5"></script>
-  <script src="./map/map-view.js?v=10"></script>
+  <script src="./map/map-data.js?v=6"></script>
+  <script src="./map/map-view.js?v=12"></script>
   <script src="./qr.js?v=1"></script>
   <script>
     const PLATES = {
@@ -515,14 +515,16 @@
       { id: "ayyubid", label: "Ayyubid", color: "#CFCEA2", ink: "#111315", inkSoft: "rgba(17, 19, 21, 0.74)", text: "#686740", range: [1169, 1250] },
       { id: "bahri", label: "Bahri Mamluk", color: "#F1CF9F", ink: "#111315", inkSoft: "rgba(17, 19, 21, 0.74)", text: "#84602E", range: [1250, 1382] },
       { id: "circassian", label: "Circassian Mamluk", color: "#E39565", ink: "#111315", inkSoft: "rgba(17, 19, 21, 0.76)", text: "#965127", range: [1382, 1517] },
-      { id: "ottoman", label: "Ottoman (1517–1914)", color: "#CA572B", ink: "#FFFFFF", inkSoft: "rgba(255, 255, 255, 0.86)", text: "#A8431D", range: [1517, 1914] }
+      { id: "ottoman", label: "Ottoman (1517–1914)", color: "#CA572B", ink: "#FFFFFF", inkSoft: "rgba(255, 255, 255, 0.86)", text: "#A8431D", range: [1517, 1914] },
+      { id: "khedival", label: "Khedival & Royal (1867–1952)", color: "#3A5A6B", ink: "#FFFFFF", inkSoft: "rgba(255, 255, 255, 0.86)", text: "#2B4654", range: [1867, 1952] }
     ];
 
-    // Proportional ruler spans across 632–1914
+    // Proportional ruler spans across 632–1952
     const RULER_LANES = [
       [
         { eraId: "early", label: "Umayyad", tip: "Umayyad Dynasty, Damascus (661–750)", start: 661, end: 750, color: "#2C4030", ink: "#FFFFFF" },
-        { eraId: "tulunid", label: "Abbasid Caliphate — Baghdad/Samarra (750–1258)", tip: "Abbasid Dynasty, Baghdad/Samarra (750–1258)", start: 750, end: 1258, color: "#596157", ink: "#FFFFFF" }
+        { eraId: "tulunid", label: "Abbasid Caliphate — Baghdad/Samarra (750–1258)", tip: "Abbasid Dynasty, Baghdad/Samarra (750–1258)", start: 750, end: 1258, color: "#596157", ink: "#FFFFFF" },
+        { eraId: "khedival", label: "Kh.", tip: "Khedivate of Egypt (1867–1914)", start: 1867, end: 1914, color: "#3A5A6B", ink: "#FFFFFF" }
       ],
       [
         { eraId: "tulunid", label: "Tul.", tip: "Tulunid Period (868–905)", start: 868, end: 905, color: "#3E5A43", ink: "#FFFFFF" },
@@ -531,7 +533,8 @@
         { eraId: "ayyubid", label: "Ayyubid", tip: "Ayyubid Period (1171–1250)", start: 1171, end: 1250, color: "#CFCEA2", ink: "#111315" },
         { eraId: "bahri", label: "Bahri Mamluk", tip: "Bahri Mamluk Period (1250–1382)", start: 1250, end: 1382, color: "#F1CF9F", ink: "#111315" },
         { eraId: "circassian", label: "Circassian Mamluk", tip: "Circassian Mamluk Period (1382–1517)", start: 1382, end: 1517, color: "#E39565", ink: "#111315" },
-        { eraId: "ottoman", label: "Ottoman (1517–1914)", tip: "Ottoman Period (1517–1914)", start: 1517, end: 1914, color: "#CA572B", ink: "#FFFFFF" }
+        { eraId: "ottoman", label: "Ottoman (1517–1914)", tip: "Ottoman Period (1517–1914)", start: 1517, end: 1914, color: "#CA572B", ink: "#FFFFFF" },
+        { eraId: "khedival", label: "Roy.", tip: "Sultanate & Kingdom of Egypt (1914–1952)", start: 1914, end: 1952, color: "#26414F", ink: "#FFFFFF" }
       ]
     ];
 
@@ -550,7 +553,7 @@
       { id: 12, date: "879", title: "Mosque of Ibn Ṭūlūn completed", era: "tulunid", type: "event", cats: ["arch"], plate: "tulun", monumentHref: "#monuments/early-islamic/ibn-tulun", page: "p. xvii", desc: "Built of baked brick coated in carved stucco on Gebel Yashkur, it remains Cairo's oldest intact mosque in its original form." },
       { id: 13, date: "934-969", title: "Ikhshidid period", era: "tulunid", type: "period", cats: ["mil"], plate: null, page: "p. xvii", desc: "A second autonomous Turkish dynasty ruling Egypt on behalf of the Abbasids before the Fatimid conquest from North Africa." },
       { id: 14, date: "969-1169", title: "Fatimid period", era: "fatimid", type: "period", cats: ["arch", "mil"], plate: null, monumentHref: "#monuments/fatimid", page: "p. xvii", desc: "Two centuries under the Ismaili Shia Fatimid Caliphate transform Cairo into a radiant imperial capital, university center, and Mediterranean trading power." },
-      { id: 15, date: "969", title: "Fatimid armies from North Africa take al-Fusṭāṭ; foundation of the walled city of al-Qāhira", era: "fatimid", type: "event", cats: ["arch", "mil"], plate: null, page: "p. xvii", desc: "General Jawhar al-Ṣiqillī establishes the rectangular walled royal enclosure north of al-Fusṭāṭ—named al-Qāhira ('the Victorious'), giving modern Cairo its name." },
+      { id: 15, date: "969", title: "Fatimid armies take al-Fusṭāṭ; foundation of the walled city of al-Qāhira (Cairo) by Jawhar al-Ṣiqillī", era: "fatimid", type: "event", cats: ["arch", "mil"], plate: null, page: "p. xvii", desc: "Acting for Caliph al-Muʿizz li-Dīn Allāh, General Jawhar al-Ṣiqillī establishes the rectangular walled royal enclosure north of al-Fusṭāṭ—initially called al-Manṣūriyya and soon renamed al-Qāhira ('the Victorious'), giving modern Cairo its name." },
       { id: 16, date: "972", title: "Al-Azhar mosque dedicated", era: "fatimid", type: "event", cats: ["arch"], plate: "azhar", monumentHref: "#monuments/fatimid/al-azhar", page: "p. xvii", desc: "Founded as the congregational mosque of the new Fatimid capital, al-Azhar evolved into one of the world's oldest continuously operating centers of Islamic learning." },
       { id: 17, date: "1012", title: "Al-Ḥākim mosque completed", era: "fatimid", type: "event", cats: ["arch"], plate: "hakim", monumentHref: "#monuments/fatimid/al-hakim", page: "p. xvii", desc: "Begun outside the original northern wall of al-Qāhira, its massive stone minarets and expansive courtyard were later enclosed by Badr al-Jamālī's fortifications." },
       { id: 18, date: "1066-72", title: "Catastrophes of drought and pestilence", era: "fatimid", type: "event", cats: ["mil"], plate: null, page: "p. xvii", desc: "Successive low Nile floods triggered famine, plague, and political turmoil (al-Shidda al-Mustanṣiriyya), deeply weakening the Fatimid state." },
@@ -580,14 +583,23 @@
       { id: 42, date: "1772", title: "Revolt of ʿAlī Bey put down", era: "ottoman", type: "event", cats: ["mil"], plate: null, page: "p. xviii", desc: "Internal betrayal by his own commander Muḥammad Bey Abū al-Dhahab ends ʿAlī Bey's bid for independence from Istanbul." },
       { id: 43, date: "1798", title: "Napoleon defeats Egyptian forces at the Battle of the Pyramids", era: "ottoman", type: "event", cats: ["mil"], plate: "pyramids", page: "p. xviii", desc: "On the western Nile plain facing Giza, French infantry squares overcome Mamluk cavalry, opening three years of French occupation and European scholarly documentation of Egypt." },
       { id: 44, date: "1801", title: "French evacuate Egypt; control restored to Ottomans", era: "ottoman", type: "event", cats: ["mil"], plate: null, page: "p. xviii", desc: "Joint British and Ottoman military pressure forces the French army to withdraw, briefly returning formal control to Istanbul." },
-      { id: 45, date: "1805", title: "Muḥammad ʿAlī expels the Ottoman governor and massacres the last Mamluks", era: "ottoman", type: "event", cats: ["mil"], plate: null, monumentHref: "#monuments/ottoman/muhammad-ali", page: "p. xviii", desc: "Rising to power as wali of Egypt, Muḥammad ʿAlī inaugurates Egypt's modernizing dynasty and reshapes Cairo's Citadel skyline with his Ottoman-style mosque." }
+      { id: 45, date: "1805", title: "Muḥammad ʿAlī expels the Ottoman governor and massacres the last Mamluks", era: "ottoman", type: "event", cats: ["mil"], plate: null, monumentHref: "#monuments/ottoman/muhammad-ali", page: "p. xviii", desc: "Rising to power as wali of Egypt, Muḥammad ʿAlī inaugurates Egypt's modernizing dynasty and reshapes Cairo's Citadel skyline with his Ottoman-style mosque." },
+      { id: 46, date: "1867-1914", title: "Khedival period", era: "khedival", type: "period", cats: ["arch", "mil"], plate: null, page: "ext.", desc: "Ottoman Sultan ʿAbdülazīz grants Ismāʿīl Pasha the hereditary title of Khedive in 1867, launching Haussmann-inspired Khedival Cairo (Downtown, Abdeen Palace, Opera House) alongside neo-Mamluk revival monuments.", note: "Extension beyond book: Behrens-Abouseif's chronology (1989, pp. xvii–xviii) ends at 1805. Entries 46–54 extend the timeline through the Khedivate (1867–1914), Sultanate (1914–1922), and Kingdom of Egypt (1922–1952)." },
+      { id: 47, date: "1869", title: "Opening of the Suez Canal and inauguration of Khedival Cairo", era: "khedival", type: "event", cats: ["arch", "mil"], plate: null, page: "ext.", desc: "Khedive Ismāʿīl inaugurates the Suez Canal alongside the Khedivial Opera House and newly laid European-style boulevards west of historic al-Qāhira." },
+      { id: 48, date: "1881", title: "Establishment of the Comité de Conservation des Monuments de l'Art Arabe", era: "khedival", type: "event", cats: ["arch"], plate: null, page: "ext.", desc: "Khedive Tawfīq decrees the preservation committee responsible for surveying, numbering ([ ]), and restoring Cairo's historic Islamic and Coptic monuments." },
+      { id: 49, date: "1882", title: "British military occupation of Egypt", era: "khedival", type: "event", cats: ["mil"], plate: null, page: "ext.", desc: "Following the ʿUrābī Revolt and the Battle of Tell el-Kebir, British forces occupy Egypt while it nominally remains an Ottoman Khedivate." },
+      { id: 50, date: "1912", title: "Completion of al-Rifāʿī Mosque beside Sultan Ḥasan", era: "khedival", type: "event", cats: ["arch"], plate: null, page: "ext.", desc: "Designed by Ḥusayn Fahmī Pasha and completed by Max Herz Pasha, the neo-Mamluk royal mausoleum rises across from the 14th-century Mosque-Madrasa of Sultan Ḥasan." },
+      { id: 51, date: "1914-1922", title: "Sultanate of Egypt (British Protectorate)", era: "khedival", type: "period", cats: ["mil"], plate: null, page: "ext.", desc: "At the outbreak of World War I, Britain ends nominal Ottoman suzerainty, deposes Khedive ʿAbbās Ḥilmī II, and proclaims the Sultanate of Egypt under Ḥusayn Kāmil and Fuʾād I." },
+      { id: 52, date: "1919", title: "Egyptian Revolution of 1919", era: "khedival", type: "event", cats: ["mil"], plate: null, page: "ext.", desc: "Nationwide demonstrations led by Saʿd Zaghlūl and the Wafd demand full independence from British rule, uniting Egyptians across urban, rural, and sectarian lines." },
+      { id: 53, date: "1922-1952", title: "Kingdom of Egypt", era: "khedival", type: "period", cats: ["arch", "mil"], plate: null, page: "ext.", desc: "Following Britain's Unilateral Declaration of Independence (February 1922), Egypt becomes a constitutional monarchy under Kings Fuʾād I and Fārūq I, marked by neo-Islamic, Art Deco, and modernist architecture." },
+      { id: 54, date: "1952", title: "July 23 Revolution ends the monarchy", era: "khedival", type: "event", cats: ["mil"], plate: null, page: "ext.", desc: "The Free Officers movement overthrows King Fārūq I on July 23, 1952, ending the Muḥammad ʿAlī dynasty (1805–1952) and opening the path to the Egyptian republic (1953)." }
     ];
 
     const ERA_MAP = Object.fromEntries(ERAS.map(e => [e.id, e]));
     const EN_UI = {
-      pageTitle: "Important Events in the History of Cairo (632–1914)",
+      pageTitle: "Important Events in the History of Cairo (632–1952)",
       brandName: "Cairo",
-      brandSpan: "632–1914",
+      brandSpan: "632–1952",
       viewTimeline: "Timeline",
       viewMonuments: "Monuments",
       viewMap: "Map",
@@ -598,7 +610,7 @@
       langSwitchAria: "Switch language to Arabic",
       qrBtnAria: "Share via QR code",
       qrEyebrow: "Share Website",
-      qrTitle: "Cairo (632–1914)",
+      qrTitle: "Cairo (632–1952)",
       qrCloseAria: "Close QR share dialog",
       qrScopeSite: "Website",
       qrScopePage: "Current View",
@@ -607,10 +619,10 @@
       qrDownload: "Download PNG",
       qrNativeShare: "Share",
       qrHint: "Point any phone camera at the code to open the site directly.",
-      heroEyebrow: "Illustrated Chronology • 632–1914",
+      heroEyebrow: "Illustrated Chronology • 632–1952",
       heroTitle: "Important Events in the History of Cairo",
       heroSubtitleHtml:
-        'An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), paired with 1-to-1 reference plates for key monuments and historical moments.',
+        'An interactive architectural chronology based on Doris Behrens-Abouseif’s <em>Islamic Architecture in Cairo: An Introduction</em> (1989, pp. xvii–xviii), extended through the Khedival period (1867–1914) and Sultanate &amp; Kingdom of Egypt (1914–1952).',
       showing: (count, total) => `Showing <strong>${count}</strong> of ${total}`,
       catSelectAria: "Filter by entry type",
       catOptions: {
@@ -626,7 +638,7 @@
       reset: "Reset",
       emptyTitle: "No matching milestones",
       emptyDesc: "Try clearing your search or broadening your era or type filter.",
-      emptyReset: "Show all 45 entries",
+      emptyReset: "Show all 54 entries",
       dynasticSpan: "Dynastic Span",
       tagArch: "Architecture",
       tagMil: "Politics & War",
@@ -647,7 +659,7 @@
       imageRefPrefix: "Image reference:",
       topBtnAria: "Back to top",
       footerHtml:
-        '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Chronology transcribed from pp. xvii–xviii.<br />' +
+        '<strong>Primary Source:</strong> Behrens-Abouseif, Doris. <em>Islamic Architecture in Cairo: An Introduction</em>. Studies in Islamic Art and Architecture, Supplements to <em>Muqarnas</em>, Vol. 3. Leiden &amp; New York: E.J. Brill, 1989 (ISBN 90-04-08677-3); Cairo: The American University in Cairo Press, 1989 (ISBN 977-424-203-3). Entries 1–45 transcribed from pp. xvii–xviii; entries 46–54 extend through 1952.<br />' +
         '<strong>Image Credits:</strong> Verified photographs and historical paintings sourced from Wikimedia Commons, the Egyptian Ministry of Tourism and Antiquities, and World History Encyclopedia.'
     };
 
@@ -791,7 +803,7 @@
 
     function renderRuler() {
       const lanesEl = document.getElementById("ruler-lanes");
-      const MIN = 632, MAX = 1914, TOTAL = MAX - MIN;
+      const MIN = 632, MAX = 1952, TOTAL = MAX - MIN;
       const isAr = state.lang === "ar" && AR_DATA;
       lanesEl.innerHTML = RULER_LANES.map((lane, laneIdx) => {
         const buttons = lane.map((span, spanIdx) => {

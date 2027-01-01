@@ -15,8 +15,8 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
     "ar": "العمارة في العصر العثماني"
   },
   "subtitleHtml": {
-    "en": "Twelve defining monuments (1528–1848) surveyed in Behrens-Abouseif’s <em>Islamic Architecture in Cairo</em>, illustrating how imperial Istanbul dome-and-pencil-minaret idioms fused with Cairo’s enduring Mamluk marblework and stonecraft through the reign of Muḥammad ʿAlī.",
-    "ar": "اثنا عشر معلمًا رئيسيًا (1528–1848) في الفصل التاسع من كتاب بهرنس-أبو سيف <em>العمارة الإسلامية في القاهرة</em>، تُبيّن كيف امتزج الطراز العثماني ذو القبة المركزية والمئذنة القلمية بالتقاليد المملوكية القاهرية حتى عصر محمد علي."
+    "en": "Fifteen defining monuments (1528–1848) surveyed in Behrens-Abouseif’s <em>Islamic Architecture in Cairo</em> and companion heritage records, illustrating how Ottoman dome-and-pencil-minaret mosques, Sufi takiyyas, and courtyard houses fused with Cairo’s enduring Mamluk stonecraft.",
+    "ar": "خمسة عشر معلمًا رئيسيًا (1528–1848) في الفصل التاسع من كتاب بهرنس-أبو سيف <em>العمارة الإسلامية في القاهرة</em> ومراجع التوثيق التراثي، تُبيّن كيف امتزجت المساجد المقبّبة والمآذن القلمية والتكايا الصوفية والبيوت ذات الأفنية بالتقاليد المملوكية القاهرية."
   },
   "types": [
     {
@@ -38,6 +38,13 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
       "label": {
         "en": "Takiyyas",
         "ar": "تكايا"
+      }
+    },
+    {
+      "id": "domestic",
+      "label": {
+        "en": "Historic Houses",
+        "ar": "بيوت تاريخية"
       }
     }
   ],
@@ -1654,6 +1661,447 @@ window.MONUMENT_CHAPTERS["ottoman"] = {
           {
             "title": "برج الساعة الفرنسي (1845)",
             "text": "يتوسط الرواق الشمالي الغربي برج الساعة النحاسي الذي أهداه الملك الفرنسي لويس فيليب مقابل مسلة الأقصر بميدان الكونكورد."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayt-al-suhaymi",
+      "index": "339",
+      "date": "1648; ext. 1796–97",
+      "pageRef": {
+        "en": "pp. 29, 38–39",
+        "ar": "ص 29، 38–39"
+      },
+      "eraColor": "#CA572B",
+      "typeId": "domestic",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/e7/El_Suheimi_House_04.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Wide view across the landscaped central courtyard and rear elevations",
+            "ar": "بيت السحيمي — مشهد بانورامي للصحن الأوسط المزروع وواجهات الدار"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (El Suheimi House 04.jpg)",
+            "ar": "ويكيميديا كومنز (El Suheimi House 04.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:El_Suheimi_House_04.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/69/Flickr_-_Gaspa_-_Cairo%2C_Bayt_es-Suhaimi.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Courtyard façade with projecting mashrabiyyas and marble-columned maqʿad loggia",
+            "ar": "بيت السحيمي — واجهة الصحن وتبرز فيها المشربيات والمقعد ذو الأعمدة الرخامية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Flickr - Gaspa - Cairo, Bayt es-Suhaimi.jpg)",
+            "ar": "ويكيميديا كومنز (Flickr - Gaspa - Cairo, Bayt es-Suhaimi.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_Gaspa_-_Cairo,_Bayt_es-Suhaimi.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Flickr_-_HuTect_ShOts_-_Bayt_Al-Suhaymi_Elevation_%D9%88%D8%A7%D8%AC%D9%87%D8%A9_%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AD%D9%8A%D9%85%D9%8A_%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9_-_Cairo_-_Egypt_-_29_05_2010.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Restored inner courtyard elevations along al-Darb al-Aṣfar",
+            "ar": "بيت السحيمي — الواجهات الداخلية المرمّمة المطلة على صحن الدار بالدرب الأصفر"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Flickr - HuTect ShOts - Bayt Al-Suhaymi Elevation واجهة بيت السحيمي الداخلية - Cairo - Egypt - 29 05 2010.jpg)",
+            "ar": "ويكيميديا كومنز (Flickr - HuTect ShOts - Bayt Al-Suhaymi Elevation واجهة بيت السحيمي الداخلية - Cairo - Egypt - 29 05 2010.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_HuTect_ShOts_-_Bayt_Al-Suhaymi_Elevation_%D9%88%D8%A7%D8%AC%D9%87%D8%A9_%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AD%D9%8A%D9%85%D9%8A_%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9_-_Cairo_-_Egypt_-_29_05_2010.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flickr_-_HuTect_ShOts_-_Ceiling_of_hall_-_Bayt_Al-Suhaymi_%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AD%D9%8A%D9%85%D9%8A_-_Cairo_-_Egypt_-_29_05_2010.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Painted coffered timber ceiling and octagonal skylight lantern (shukhshēkha)",
+            "ar": "بيت السحيمي — السقف الخشبي المزخرف والشخشيخة المثمّنة في قاعة الاستقبال"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Flickr - HuTect ShOts - Ceiling of hall - Bayt Al-Suhaymi بيت السحيمي - Cairo - Egypt - 29 05 2010.jpg)",
+            "ar": "ويكيميديا كومنز (Flickr - HuTect ShOts - Ceiling of hall - Bayt Al-Suhaymi بيت السحيمي - Cairo - Egypt - 29 05 2010.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_HuTect_ShOts_-_Ceiling_of_hall_-_Bayt_Al-Suhaymi_%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AD%D9%8A%D9%85%D9%8A_-_Cairo_-_Egypt_-_29_05_2010.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/2/22/Flickr_-_HuTect_ShOts_-_Ceiling_of_hall_-_Bayt_Al-Suhaymi_%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AD%D9%8A%D9%85%D9%8A_-_Cairo_-_Egypt_-_29_05_2010_%281%29.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Symmetrical upward view of the carved wood lantern (shukhshēkha)",
+            "ar": "بيت السحيمي — لقطة متناظرة من الأسفل لقبو الشخشيخة الخشبية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Flickr - HuTect ShOts - Ceiling of hall - Bayt Al-Suhaymi بيت السحيمي - Cairo - Egypt - 29 05 2010 (1).jpg)",
+            "ar": "ويكيميديا كومنز (Flickr - HuTect ShOts - Ceiling of hall - Bayt Al-Suhaymi بيت السحيمي - Cairo - Egypt - 29 05 2010 (1).jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_HuTect_ShOts_-_Ceiling_of_hall_-_Bayt_Al-Suhaymi_%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AD%D9%8A%D9%85%D9%8A_-_Cairo_-_Egypt_-_29_05_2010_(1).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Bayt_Al-Suhaymi.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Reception hall (qāʿa) interior with mashrabiyya screen and inlaid cupboards",
+            "ar": "بيت السحيمي — قاعة الاستقبال (القاعة) بشباك المشربية ودواليب الحائط المطعّمة"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Bayt Al-Suhaymi.jpg)",
+            "ar": "ويكيميديا كومنز (Bayt Al-Suhaymi.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Bayt_Al-Suhaymi.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/El_Cairo%2C_Bayt_al-Suhaymi_1999_06.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Filtered daylight through turned-wood mashrabiyya latticework",
+            "ar": "بيت السحيمي — نفاذ الضوء الهادئ عبر خِرَاطة خشب المشربية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (El Cairo, Bayt al-Suhaymi 1999 06.jpg)",
+            "ar": "ويكيميديا كومنز (El Cairo, Bayt al-Suhaymi 1999 06.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:El_Cairo,_Bayt_al-Suhaymi_1999_06.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/9b/El_Cairo%2C_Bayt_al-Suhaymi_1999_11.jpg",
+          "caption": {
+            "en": "Bayt al-Suḥaymī — Preserved wooden waterwheel (sāqiya) gear that irrigated the garden",
+            "ar": "بيت السحيمي — الترس الخشبي الباقي للساقية التي كانت تروي حديقة الدار"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (El Cairo, Bayt al-Suhaymi 1999 11.jpg)",
+            "ar": "ويكيميديا كومنز (El Cairo, Bayt al-Suhaymi 1999 11.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:El_Cairo,_Bayt_al-Suhaymi_1999_11.jpg"
+        }
+      ],
+      "en": {
+        "title": "Bayt al-Suḥaymī",
+        "subtitle": "Cairo’s best-preserved Ottoman courtyard mansion along al-Darb al-Aṣfar",
+        "summary": "Founded in 1648 by Shaykh ʿAbd al-Wahhāb al-Ṭablāwī and doubled in 1796–97 when Ḥājj Ismāʿīl ibn Ismāʿīl Shalabī incorporated an adjacent northern house, Bayt al-Suḥaymī takes its name from its final resident, Shaykh Muḥammad Amīn al-Suḥaymī of al-Azhar. Organized around a tranquil planted courtyard with separate men’s (salāmlik) and family (ḥarāmlik) quarters, it showcases Cairene domestic craft at its peak—mashrabiyya screens, marble floors, painted ceilings, a bathhouse, a grain mill, and a garden sāqiya.",
+        "patron": "Shaykh ʿAbd al-Wahhāb al-Ṭablāwī (1648); Ismāʿīl Shalabī (1796–97)",
+        "district": "al-Darb al-Aṣfar, al-Jamāliyya (off al-Muʿizz St.)",
+        "typology": "Ottoman Courtyard Mansion (Bayt)",
+        "materials": "Limestone lower story, brick & plaster upper walls, carved timber mashrabiyyas, marble, glazed tiles",
+        "features": [
+          {
+            "title": "Salāmlik & Ḥarāmlik Courtyard Plan",
+            "text": "A bent entrance shields a planted central courtyard surrounded by the public men’s reception wing (maqʿad and ground qāʿa) and secluded upper family apartments."
+          },
+          {
+            "title": "Climatic Mashrabiyya & Maqʿad Design",
+            "text": "The north-facing columned maqʿad captures cool prevailing breezes, while projecting turned-wood mashrabiyyas soften sunlight and ensure privacy."
+          },
+          {
+            "title": "Opulent Reception Qāʿas",
+            "text": "Grand halls feature marble-inlaid fountains, sunken floor zones (dūrqāʿa), Quranic wall inscriptions noted by Behrens-Abouseif, and gilded skylight lanterns (shukhshēkha)."
+          },
+          {
+            "title": "Self-Contained Urban Estate",
+            "text": "Retains original domestic infrastructure including a private bathhouse (ḥammām), multiple wells, a wooden waterwheel (sāqiya), and a bull-driven flour mill."
+          }
+        ]
+      },
+      "ar": {
+        "title": "بيت السحيمي",
+        "subtitle": "أكمل نموذج باقٍ للقصور السكنية العثمانية ذات الأفنية في القاهرة",
+        "summary": "شُيّد قسمه الجنوبي عام 1648م على يد الشيخ عبد الوهاب الطبلاوي، ووسّعه الحاج إسماعيل بن إسماعيل شلبي عام 1796–1797م بضم منزل مجاور في القسم الشمالي، وعُرف باسم آخر سكّانه الشيخ محمد أمين السحيمي من علماء الأزهر. يلتف البيت حول صحن مزروع هادئ يفصل بين جناح الرجال (السلاملك) وجناح الأسرة (الحرملك)، ويحفظ أبدع المشربيات والأسقف الملوّنة والمقعد والساقية والحمام.",
+        "patron": "الشيخ عبد الوهاب الطبلاوي (1648م)؛ إسماعيل شلبي (1796–1797م)",
+        "district": "حارة الدرب الأصفر، الجمالية (متفرع من شارع المعز)",
+        "typology": "منزل عثماني ذو صحن وحديقة",
+        "materials": "حجر جيري بالطابق الأرضي، آجر وملاط بالطوابق العليا، مشربيات خشبية، رخام، بلاطات قاشاني",
+        "features": [
+          {
+            "title": "توزيع السلاملك والحرملك حول الصحن",
+            "text": "يحجب المدخل المنكسر الصحن المزروع الذي تحيط به قاعات استقبال الرجال والمقعد وأجنحة الأسرة العلوية الخاصة."
+          },
+          {
+            "title": "عبقرية التكييف الطبيعي والمشربيات",
+            "text": "يتجه المقعد نحو الشمال لالتقاط النسيم العليل، بينما تلطف المشربيات الخشبية الضوء وتحافظ على الخصوصية."
+          },
+          {
+            "title": "القاعات المذهّبة والشخشيخة",
+            "text": "تزدان القاعات الكبرى بفسقيات الرخام والأسقف الخشبية المزخرفة بالكتابات القرآنية والشخشيخة المثمّنة العلوية."
+          },
+          {
+            "title": "مرافق معيشية متكاملة",
+            "text": "يحتفظ البيت بحمام خاص وآبار وساقية خشبية لري الحديقة وطاحونة حبوب منزلية."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayt-al-kritliyya",
+      "index": "321, 559",
+      "date": "1540; 1631–32",
+      "pageRef": {
+        "en": "CULTNAT [321, 559]",
+        "ar": "توثيق التراث [321، 559]"
+      },
+      "eraColor": "#CA572B",
+      "typeId": "domestic",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/3/32/Bayt_al-Kritiliyya_%28Gayer-Anderson_Museum%29%2C_16th-17th_cents.%2C_Cairo_%284%29.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya (Gayer-Anderson Museum) — Exterior view of the twin houses beside Ibn Ṭūlūn Mosque",
+            "ar": "بيت الكريتلية (متحف جاير أندرسون) — الواجهة الخارجية للبيتين الملاصقين لجامع ابن طولون"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (4).jpg)",
+            "ar": "ويكيميديا كومنز (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (4).jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Bayt_al-Kritiliyya_(Gayer-Anderson_Museum),_16th-17th_cents.,_Cairo_(4).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Bayt_al-Kritiliyya_%28Gayer-Anderson_Museum%29%2C_16th-17th_cents.%2C_Cairo_%282%29.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya — The elevated third-floor bridge (sābāṭ) linking the two Ottoman houses",
+            "ar": "بيت الكريتلية — القنطرة العلوية (الساباط) التي تربط بين البيتين في الطابق الثالث"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (2).jpg)",
+            "ar": "ويكيميديا كومنز (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (2).jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Bayt_al-Kritiliyya_(Gayer-Anderson_Museum),_16th-17th_cents.,_Cairo_(2).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Bayt_al-Kritiliyya_%28Gayer-Anderson_Museum%29%2C_16th-17th_cents.%2C_Cairo_%281%29.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya — Stone courtyard façade, ground arches, and projecting mashrabiyya bays",
+            "ar": "بيت الكريتلية — واجهة الصحن الحجرية والعقود السفلية والمشربيات البارزة"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (1).jpg)",
+            "ar": "ويكيميديا كومنز (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (1).jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Bayt_al-Kritiliyya_(Gayer-Anderson_Museum),_16th-17th_cents.,_Cairo_(1).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Bayt_al-Kritiliyya_%28Gayer-Anderson_Museum%29%2C_16th-17th_cents.%2C_Cairo_%283%29.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya — Elevated two-arched maqʿad loggia resting on marble columns",
+            "ar": "بيت الكريتلية — المقعد العلوي ذو العقدين المحمول على أعمدة رخامية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (3).jpg)",
+            "ar": "ويكيميديا كومنز (Bayt al-Kritiliyya (Gayer-Anderson Museum), 16th-17th cents., Cairo (3).jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Bayt_al-Kritiliyya_(Gayer-Anderson_Museum),_16th-17th_cents.,_Cairo_(3).jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Central_Courtyard_of_the_Gayer-Anderson_Museum.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya — High-angle view down into the paved courtyard and maqʿad",
+            "ar": "بيت الكريتلية — لقطة علوية للصحن الأوسط المرصوف والمقعد"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Central Courtyard of the Gayer-Anderson Museum.jpg)",
+            "ar": "ويكيميديا كومنز (Central Courtyard of the Gayer-Anderson Museum.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Central_Courtyard_of_the_Gayer-Anderson_Museum.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/9f/CairoGayerRoofTerrace.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya — Roof terrace enclosed by pierced wooden mashrabiyya privacy screens",
+            "ar": "بيت الكريتلية — حديقة السطح المحاطة بحواجز المشربية الخشبية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (CairoGayerRoofTerrace.jpg)",
+            "ar": "ويكيميديا كومنز (CairoGayerRoofTerrace.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:CairoGayerRoofTerrace.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/11/CairoGayerDamascusRoom.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya — The ornate late seventeenth-century wooden Damascus Room",
+            "ar": "بيت الكريتلية — القاعة الدمشقية الخشبية الملوّنة (أواخر القرن 17)"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (CairoGayerDamascusRoom.jpg)",
+            "ar": "ويكيميديا كومنز (CairoGayerDamascusRoom.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:CairoGayerDamascusRoom.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/5/53/CairoGayerMohammadAliRoom.jpg",
+          "caption": {
+            "en": "Bayt al-Kritliyya — The gilded nineteenth-century Muḥammad ʿAlī reception chamber",
+            "ar": "بيت الكريتلية — قاعة محمد علي المزخرفة (القرن التاسع عشر)"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (CairoGayerMohammadAliRoom.jpg)",
+            "ar": "ويكيميديا كومنز (CairoGayerMohammadAliRoom.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:CairoGayerMohammadAliRoom.jpg"
+        }
+      ],
+      "en": {
+        "title": "Bayt al-Kritliyya (Gayer-Anderson Museum)",
+        "subtitle": "Twin sixteenth- and seventeenth-century courtyard houses abutting the Mosque of Ibn Ṭūlūn",
+        "summary": "Known today as the Gayer-Anderson Museum, this remarkable ensemble fuses two Ottoman-era houses built directly against the outer wall of the Mosque of Ibn Ṭūlūn: the House of Āmina bint Sālim (1540, Index [559]) by ʿAbd al-Qādir al-Ḥaddād, and the larger Bayt al-Kritliyya (1631–32, Index [321]) by Ḥājj Muḥammad ibn Sālim ibn Jilmām al-Jazzār. Saved from demolition in 1928 and restored in the 1930s when Major R. G. Gayer-Anderson furnished it with his Islamic and Oriental collections, the complex opened as a museum after his departure.",
+        "patron": "ʿAbd al-Qādir al-Ḥaddād (1540) & Muḥammad ibn Sālim al-Jazzār (1631–32)",
+        "district": "Sayyida Zaynab (east wall of Ibn Ṭūlūn Mosque)",
+        "typology": "Twin Ottoman Courtyard Houses / House Museum",
+        "materials": "Dressed limestone, carved wood mashrabiyyas, marble columns & pavements, gilded painted ceilings",
+        "features": [
+          {
+            "title": "Two Houses Linked by a Sābāṭ Bridge",
+            "text": "An elevated third-floor bridge chamber (the Byzantine Room) spans the narrow alley connecting the 1540 western house [559] with the 1631–32 eastern mansion [321]."
+          },
+          {
+            "title": "Roof Terrace & Pierced Mashrabiyyas",
+            "text": "The flat rooftop terrace overlooking Ibn Ṭūlūn is screened by antique turned-wood lattice panels allowing breezes and panoramic views without sacrificing privacy."
+          },
+          {
+            "title": "Courtyard Maqʿad & Legendary Well",
+            "text": "Features a marble-paved central court with a classic raised maqʿad loggia, attached corner sabīl, and the deep courtyard well celebrated in Cairene folklore (Biʾr al-Waṭāwīṭ)."
+          },
+          {
+            "title": "Museum of Historic Interiors",
+            "text": "Includes a complete 17th-century painted Damascus Room installed in 1937 alongside the Persian, Ancient Egyptian, and Muḥammad ʿAlī salons."
+          }
+        ]
+      },
+      "ar": {
+        "title": "بيت الكريتلية (متحف جاير أندرسون)",
+        "subtitle": "منزلان عثمانيان مترابطان بقنطرة علوية بجوار جامع أحمد بن طولون",
+        "summary": "يجمع هذا المتحف الفريد بين منزلين تاريخيين من العصر العثماني أُقيما ملاصقَين للجدار الخارجي لجامع ابن طولون: منزل آمنة بنت سالم (1540م، رقم [559]) من إنشاء المعلم عبد القادر الحداد، وبيت الكريتلية الأكبر (1631–1632م، رقم [321]) من إنشاء الحاج محمد بن سالم بن جلمام الجزار. أُنقذ المنزلان من الإزالة عام 1928م ورُمّما في الثلاثينيات حين أقام فيهما الضابط الإنجليزي جاير أندرسون وزوّدهما بمقتنياته النادرة قبل إهدائها لمصر.",
+        "patron": "المعلم عبد القادر الحداد (1540م) ومحمد بن سالم الجزار (1631–1632م)",
+        "district": "السيدة زينب (بجوار جامع أحمد بن طولون)",
+        "typology": "منزلان عثمانيان مترابطان / متحف",
+        "materials": "حجر جيري، مشربيات خشبية، أعمدة وأرضيات رخامية، أسقف خشبية مذهّبة",
+        "features": [
+          {
+            "title": "ربط البيتين بساباط (قنطرة) في الطابق الثالث",
+            "text": "تصل الحجرة البيزنطية أعلى الممر بين منزل آمنة بنت سالم [559] وبيت الكريتلية [321] لتشكّل وحدة سكنية واحدة."
+          },
+          {
+            "title": "حديقة السطح وحواجز المشربية",
+            "text": "يحيط بالسطح المطلّ على جامع ابن طولون سياج نادر من المشربيات الخشبية المخرّمة يحفظ الخصوصية ويسمح بمرور الهواء."
+          },
+          {
+            "title": "المقعد المطلّ على الصحن وبئر الوطاويط",
+            "text": "يتضمّن الصحن الرخامي مقعدًا علويًا بعقدين على أعمدة رخامية، وسبيلًا ملحقًا، والبئر العميقة الشهيرة في الأساطير القاهرية."
+          },
+          {
+            "title": "قاعات أثرية ومقتنيات نادرة",
+            "text": "يضم القاعة الدمشقية الخشبية (أُحضرت عام 1937م) وقاعات فارس ومحمد علي والفن المصري القديم."
+          }
+        ]
+      }
+    },
+    {
+      "id": "abul-dhahab-takiyya",
+      "index": "98",
+      "date": "1773–74",
+      "pageRef": {
+        "en": "pp. 165–166 (complex)",
+        "ar": "ص 165–166 (المجموعة)"
+      },
+      "eraColor": "#CA572B",
+      "typeId": "takiyya",
+      "photos": [
+        {
+          "src": "./monuments/photos/abul-dhahab-takiyya/southern-facade.jpg?v=1",
+          "caption": {
+            "en": "Takiyya of Muḥammad Bey Abūʾl-Dhahab — Southern façade on al-Tablīṭa Street with watering-trough archway, tile-linteled window, and Wikālat al-Ghūrī opposite (left)",
+            "ar": "تكية محمد بك أبو الذهب — الواجهة الجنوبية بشارع التبليطة وحوض الدواب وشباك القاشاني، وتبدو وكالة الغوري في المقابل يسارًا"
+          },
+          "credit": {
+            "en": "Naguib Mahfouz Museum, Egypt Ministry of Culture",
+            "ar": "متحف نجيب محفوظ، وزارة الثقافة المصرية"
+          },
+          "creditUrl": "https://www.mahfouzmuseum.gov.eg/?q=node/2711"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Muhammad_Bek_Abu_El_Dahab_Complex.jpg",
+          "caption": {
+            "en": "Takiyya of Muḥammad Bey Abūʾl-Dhahab — Multi-tiered timber galleries and geometric fretwork around the interior courtyard",
+            "ar": "تكية محمد بك أبو الذهب — الأروقة الخشبية متعددة الطوابق والشرفات الهندسية حول الفناء الداخلي"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Muhammad Bek Abu El Dahab Complex.jpg)",
+            "ar": "ويكيميديا كومنز (Muhammad Bek Abu El Dahab Complex.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Muhammad_Bek_Abu_El_Dahab_Complex.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Al-Ghuri_Complex.jpg",
+          "caption": {
+            "en": "Street lane between Wikālat al-Ghūrī (left) and the western wing of the Abūʾl-Dhahab complex & Takiyya (right)",
+            "ar": "الممر الفاصل بين وكالة الغوري (يسارًا) والواجهة الغربية لمجموعة وتكية أبو الذهب (يمينًا)"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Al-Ghuri Complex.jpg)",
+            "ar": "ويكيميديا كومنز (Al-Ghuri Complex.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Ghuri_Complex.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Mosque_of_abu_dhahab_DSCF5480.jpg",
+          "caption": {
+            "en": "Rooftop view from al-Azhar — The Takiyya courtyard and timber galleries nestle directly behind the Mosque’s five-bulb minaret (left)",
+            "ar": "مشهد علوي من الأزهر — فناء التكية وأروقتها الخشبية خلف مئذنة الجامع ذات الرؤوس الخمسة (يسارًا)"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Mosque of abu dhahab DSCF5480)",
+            "ar": "ويكيميديا كومنز (Mosque of abu dhahab DSCF5480)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_abu_dhahab_DSCF5480.jpg"
+        }
+      ],
+      "en": {
+        "title": "Takiyya of Muḥammad Bey Abūʾl-Dhahab",
+        "subtitle": "Eighteenth-century Sufi residential lodge, built beside Khān al-Zarākisha (now Naguib Mahfouz Museum)",
+        "summary": "Constructed in 1773–74 as part of the great Mosque-Madrasa complex of Muḥammad Bey Abūʾl-Dhahab opposite al-Azhar (Index [98]), the takiyya served as a residential hostel for Turkish Sufis and visiting scholars. Erected partly on land purchased from the adjacent Khān al-Zarākisha—whose western portal was preserved—the three-story structure encloses two open courtyards ringed by wooden-balustraded galleries, attached to a charitable sabīl and animal watering trough (ḥawḍ). Following restoration, it reopened in 2019 as the Naguib Mahfouz Museum.",
+        "patron": "Amir Muḥammad Bey Abūʾl-Dhahab",
+        "district": "al-Azhar / al-Tablīṭa Street (adjacent to Khān al-Zarākisha & Mosque [98])",
+        "typology": "Ottoman Takiyya (Sufi Lodge) & Cultural Museum",
+        "materials": "Dressed limestone, timber galleries & mashrabiyyas, cast-bronze grilles, glazed Ottoman tiles",
+        "features": [
+          {
+            "title": "Built on Part of Khān al-Zarākisha’s Plot",
+            "text": "Sits tightly between the Mosque [98] and Khān al-Zarākisha [351], sharing a narrow lane opposite Wikālat al-Ghūrī [64]—forming one of Cairo’s densest architectural triangles."
+          },
+          {
+            "title": "Twin Courtyards & Timber Galleries",
+            "text": "Three residential floors of cells open onto a main courtyard and secondary court via crisp wooden colonnades and geometric fretwork balustrades."
+          },
+          {
+            "title": "Integrated Water Infrastructure",
+            "text": "Equipped with an interior waterwheel (sāqiya) in its northeast corner, an underground cistern, a domed ablution fountain, and a street-side watering trough (ḥawḍ)."
+          },
+          {
+            "title": "Adaptive Reuse as Naguib Mahfouz Museum",
+            "text": "Restored by Egypt’s Ministry of Culture and Antiquities, the historic takiyya reopened on July 14, 2019 honoring Cairo’s Nobel Prize–winning novelist."
+          }
+        ]
+      },
+      "ar": {
+        "title": "تكية محمد بك أبو الذهب",
+        "subtitle": "نُزُل صوفي عثماني بجوار خان الزراكشة (متحف نجيب محفوظ حاليًا)",
+        "summary": "شُيّدت عام 1773–1774م ضمن مجموعة جامع ومدرسة محمد بك أبو الذهب المواجهة للأزهر (رقم [98]) لتكون مقرًا لإقامة المتصوفة الأتراك وطلبة العلم. أُقيمت التكية على قسم كبير من أرض خان الزراكشة المجاور مع الإبقاء على مدخله الغربي قائمًا، وتتألّف من ثلاثة طوابق تلتف فيها حجرات السكن بأروقة وشرفات خشبية حول فناءَين مكشوفَين، وتلحق بها ميضأة وساقية وحوض لسقي الدواب. وقد افتُتحت عام 2019م بعد ترميمها مقرًا لمتحف الأديب نجيب محفوظ.",
+        "patron": "الأمير محمد بك أبو الذهب",
+        "district": "الأزهر / شارع التبليطة (ملاصقة لخان الزراكشة والجامع [98])",
+        "typology": "تكية عثمانية / متحف ثقافي",
+        "materials": "حجر جيري، أروقة وشرفات ومشربيات خشبية، مصبعات برونزية، بلاطات قاشاني",
+        "features": [
+          {
+            "title": "على جزء من أرض خان الزراكشة",
+            "text": "تحتل موقعًا محوريًا بين جامع أبي الذهب [98] وخان الزراكشة [351]، في مواجهة وكالة الغوري [64] عبر ممر ضيق."
+          },
+          {
+            "title": "فناءان مكشوفان وأروقة خشبية متعددة",
+            "text": "تفتح حجرات الطوابق الثلاثة على فناء رئيسي وآخر فرعي عبر ممرات وشرفات خشبية مخرّمة بأشكال هندسية."
+          },
+          {
+            "title": "منظومة مياه متكاملة",
+            "text": "ضمّت التكية ساقية لرفع المياه وصهريجًا أرضيًا وميضأة مقبّبة وحوضًا لسقي الدواب يطل على شارع التبليطة."
+          },
+          {
+            "title": "متحف نجيب محفوظ (2019م)",
+            "text": "أُعيد توظيفها بعد الترميم لتحتضن مكتبة ومقتنيات الأديب العالمي نجيب محفوظ، ابن القاهرة التاريخية."
           }
         ]
       }

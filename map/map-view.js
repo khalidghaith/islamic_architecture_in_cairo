@@ -11,7 +11,7 @@
       pageTitle: "Islamic Cairo in Maps — Finding the Monuments",
       eyebrow: "Interactive Atlas • Inspired by Yasser M. Ayad (AUC Press, 2023)",
       title: "Islamic Cairo in Maps",
-      subtitle: "Locate and cross-reference all 60 architectural monuments by Survey Index, geographic section, era, and walking route.",
+      subtitle: "Locate and cross-reference all 65 architectural monuments by Survey Index, geographic section, era, and walking route.",
       searchPlaceholder: "Search index [133], monument, street, section…",
       searchAria: "Search monuments on the map",
       showing: (n, total) => `Showing <strong>${n}</strong> of ${total}`,
@@ -47,7 +47,7 @@
       noPhotosLabel: "Archival record — no open-licensed photograph",
       emptyTitle: "No matching monuments",
       emptyDesc: "Try clearing your search or broadening the section, era, or typology filter.",
-      emptyReset: "Show all 60 monuments",
+      emptyReset: "Show all 65 monuments",
       basemapSurvey: "Survey",
       basemapColor: "Color",
       basemapSatellite: "Satellite",
@@ -68,7 +68,7 @@
       fitAllLabel: "Fit All",
       fitAllTitle: "Zoom to show all matching monuments",
       offlineTitle: "Interactive basemap unavailable offline",
-      offlineDesc: "You can still browse, filter, sort, and cross-reference all 60 monuments in the Index beside this panel.",
+      offlineDesc: "You can still browse, filter, sort, and cross-reference all 65 monuments in the Index beside this panel.",
       loading: "Loading spatial atlas…",
       allSectionsTip: "Click active section again to show all Cairo",
       northernWallTip: "Surviving Northern Wall (Fatimid 1087–91 & Ayyubid ext.)",
@@ -90,7 +90,7 @@
       pageTitle: "القاهرة الإسلامية في خرائط — دليل الآثار",
       eyebrow: "أطلس تفاعلي • مستلهم من كتاب ياسر عياد (دار نشر الجامعة الأمريكية، 2023)",
       title: "القاهرة الإسلامية في خرائط",
-      subtitle: "حدّد مواقع الآثار الستين واربطها مباشرةً برقم المسح والقسم الجغرافي والعصر ومسارات المشي.",
+      subtitle: "حدّد مواقع الآثار الخمسة والستين واربطها مباشرةً برقم المسح والقسم الجغرافي والعصر ومسارات المشي.",
       searchPlaceholder: "ابحث برقم المسح [133] أو الأثر أو الحي…",
       searchAria: "ابحث في آثار الخريطة",
       showing: (n, total) => `عرض <strong>${n}</strong> من ${total}`,
@@ -126,7 +126,7 @@
       noPhotosLabel: "سجل أرشيفي — لا توجد صورة مفتوحة الترخيص",
       emptyTitle: "لا توجد آثار مطابقة",
       emptyDesc: "جرّب مسح البحث أو توسيع نطاق القسم أو العصر أو النمط.",
-      emptyReset: "عرض جميع الآثار (60)",
+      emptyReset: "عرض جميع الآثار (65)",
       basemapSurvey: "مساحية",
       basemapColor: "ملوّنة",
       basemapSatellite: "فضائية",
@@ -147,7 +147,7 @@
       fitAllLabel: "عرض الكل",
       fitAllTitle: "إظهار جميع الآثار المطابقة",
       offlineTitle: "الخريطة التفاعلية غير متاحة دون اتصال",
-      offlineDesc: "يمكنك مع ذلك تصفّح جميع الآثار الستين وتصفيتها وربطها بالملفات المعمارية والخط الزمني من الفهرس.",
+      offlineDesc: "يمكنك مع ذلك تصفّح جميع الآثار الخمسة والستين وتصفيتها وربطها بالملفات المعمارية والخط الزمني من الفهرس.",
       loading: "جارٍ تحميل الأطلس الجغرافي…",
       allSectionsTip: "انقر القسم النشط مجددًا لإظهار القاهرة كاملة",
       northernWallTip: "السور الشمالي الباقي (فاطمي 1087–91 وامتداد أيوبي)",
@@ -704,7 +704,7 @@
           value: "",
           label: ui.noWalkOption,
           sub: ui.noWalkSub,
-          count: state.items.length || 60,
+          count: state.items.length || 65,
           selected: !activeWalk
         },
         ...data().WALKS.map(w => {
@@ -730,7 +730,7 @@
         {
           value: "all",
           label: ui.allTypes,
-          count: state.loaded ? baseForCounts.length : 60,
+          count: state.loaded ? baseForCounts.length : 65,
           selected: state.typeId === "all"
         },
         ...data().TYPOLOGIES.map(tp => ({
@@ -745,7 +745,7 @@
     bar.innerHTML = `
       <div class="map-toolbar-top">
         <div class="utility-status">
-          <span>${ui.showing(filtered.length, state.items.length || 60)}</span>${notes.length ? `<span class="utility-note"> · ${escapeHtml(notes.join(" · "))}</span>` : ""}
+          <span>${ui.showing(filtered.length, state.items.length || 65)}</span>${notes.length ? `<span class="utility-note"> · ${escapeHtml(notes.join(" · "))}</span>` : ""}
         </div>
         <div class="map-toolbar-controls">
           ${walkDdHtml}

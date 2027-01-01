@@ -15,8 +15,8 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
     "ar": "العمارة في عصر المماليك الجراكسة"
   },
   "subtitleHtml": {
-    "en": "Fifteen masterworks (1382–1517/21) surveyed in Behrens-Abouseif’s <em>Islamic Architecture in Cairo</em>, celebrating the golden age of carved stone domes, gilded lantern-lit madrasas, Northern Cemetery complexes, and Sultan Qāytbāy’s perfection of proportion.",
-    "ar": "خمسة عشر معلمًا بديعًا (1382–1521) يتناولها الفصل الثامن من كتاب بهرنس-أبو سيف <em>العمارة الإسلامية في القاهرة</em>، وتحتفي بعصر القباب الحجرية المنحوتة والمدارس المسقّفة المذهّبة ومجمّعات قرافة المماليك وكمال نسب عصر قايتباي."
+    "en": "Seventeen masterworks (1382–1517/21) surveyed in Behrens-Abouseif’s <em>Islamic Architecture in Cairo</em> and companion heritage records, celebrating carved stone domes, gilded lantern-lit madrasas, Northern Cemetery complexes, and late Mamluk commercial architecture.",
+    "ar": "سبعة عشر معلمًا بديعًا (1382–1521) يتناولها الفصل الثامن من كتاب بهرنس-أبو سيف <em>العمارة الإسلامية في القاهرة</em> ومراجع التوثيق التراثي المرافقة، وتحتفي بعصر القباب الحجرية المنحوتة والمدارس المسقّفة المذهّبة ومجمّعات قرافة المماليك وعمارة الوكالات والخانات المملوكية المتأخرة."
   },
   "types": [
     {
@@ -38,6 +38,13 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
       "label": {
         "en": "Sabils & Domes",
         "ar": "أسبلة وقباب"
+      }
+    },
+    {
+      "id": "commercial",
+      "label": {
+        "en": "Wikālas & Khāns",
+        "ar": "وكالات وخانات"
       }
     }
   ],
@@ -2382,6 +2389,315 @@ window.MONUMENT_CHAPTERS["circassian-mamluk"] = {
           {
             "title": "جماليات شارع باب الوزير",
             "text": "يربط موقعه المميز بين جامع أقسنقر والقلعة، وقد أُعيد ترميم مئذنته الرشيقة عام 2003."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wikala-al-ghuri",
+      "index": "64",
+      "date": "1504–05",
+      "pageRef": {
+        "en": "pp. 39–40",
+        "ar": "ص 39–40"
+      },
+      "eraColor": "#E39565",
+      "typeId": "commercial",
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/7/79/Wikala_al-Ghuri_street_facade.jpg",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Monumental street façade along Muḥammad ʿAbduh Street",
+            "ar": "وكالة السلطان قانصوه الغوري — الواجهة الرئيسية بشارع محمد عبده"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Wikala al-Ghuri street facade.jpg)",
+            "ar": "ويكيميديا كومنز (Wikala al-Ghuri street facade.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Wikala_al-Ghuri_street_facade.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Wikala_al-Ghuri_portal.jpg",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Ablaq stone portal with trilobed groin vault and carved muqarnas",
+            "ar": "وكالة الغوري — المدخل التذكاري الأبلق ذو العقد المفصّص والمقرنصات"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Wikala al-Ghuri portal.jpg)",
+            "ar": "ويكيميديا كومنز (Wikala al-Ghuri portal.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Wikala_al-Ghuri_portal.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Cairo%2C_wikala_di_al-ghouri_02.jpg",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Central rectangular courtyard with stone arcades and upper rabʿ apartments",
+            "ar": "وكالة الغوري — الصحن الأوسط المستطيل والأروقة الحجرية وطوابق الربع السكنية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, wikala di al-ghouri 02.jpg)",
+            "ar": "ويكيميديا كومنز (Cairo, wikala di al-ghouri 02.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_wikala_di_al-ghouri_02.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cairo%2C_wikala_di_al-ghouri_03.JPG",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Five-story courtyard elevation rising from stone vaults to brick rabʿ stories",
+            "ar": "وكالة الغوري — الارتفاع ذو الطوابق الخمسة حول الصحن الأوسط"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, wikala di al-ghouri 03.JPG)",
+            "ar": "ويكيميديا كومنز (Cairo, wikala di al-ghouri 03.JPG)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_wikala_di_al-ghouri_03.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cairo%2C_wikala_di_al-ghouri_08.JPG",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Octagonal marble mosaic fountain at the heart of the courtyard",
+            "ar": "وكالة الغوري — الفسقية المثمّنة المطعّمة بفسيفساء الرخام وسط الصحن"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, wikala di al-ghouri 08.JPG)",
+            "ar": "ويكيميديا كومنز (Cairo, wikala di al-ghouri 08.JPG)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_wikala_di_al-ghouri_08.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cairo%2C_wikala_di_al-ghouri_05.JPG",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Rhythmic rabʿ apartment windows crowned by projecting wooden mashrabiyyas",
+            "ar": "وكالة الغوري — نوافذ وحدات الربع السكنية وتعلوها المشربيات الخشبية البارزة"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, wikala di al-ghouri 05.JPG)",
+            "ar": "ويكيميديا كومنز (Cairo, wikala di al-ghouri 05.JPG)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_wikala_di_al-ghouri_05.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/98/Cairo%2C_wikala_di_al-ghouri_07.JPG",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Upper vaulted stone gallery serving the merchant rooms",
+            "ar": "وكالة الغوري — الرواق العلوي المقبّب المؤدي إلى حجرات التجار"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, wikala di al-ghouri 07.JPG)",
+            "ar": "ويكيميديا كومنز (Cairo, wikala di al-ghouri 07.JPG)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_wikala_di_al-ghouri_07.JPG"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/da/Cairo%2C_wikala_di_al-ghouri_12_portale_intarsiato.JPG",
+          "caption": {
+            "en": "Wikālat al-Ghūrī — Geometric star-strapwork panel on a carved timber door",
+            "ar": "وكالة الغوري — لوحة خشبية منقوشة بأطباق نجمية هندسية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Cairo, wikala di al-ghouri 12 portale intarsiato.JPG)",
+            "ar": "ويكيميديا كومنز (Cairo, wikala di al-ghouri 12 portale intarsiato.JPG)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairo,_wikala_di_al-ghouri_12_portale_intarsiato.JPG"
+        }
+      ],
+      "drawing": {
+        "src": "./monuments/drawings/wikala-al-ghuri-plan.png?v=1",
+        "type": {
+          "en": "Measured Ground Plan (Restored Plate)",
+          "ar": "مسقط أفقي مقاس (لوحة مرمّمة)"
+        },
+        "title": {
+          "en": "Wikālat Sultan al-Ghūrī near al-Azhar — Ground Plan",
+          "ar": "وكالة السلطان الغوري قرب الأزهر — المسقط الأفقي"
+        },
+        "caption": {
+          "en": "Cleaned measured ground plan from the Egyptian Department of Antiquities, reproduced in Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (Brill / AUC Press, 1989), Fig. 7, p. 40. Shows the axial entrance passage (right arrow), rectangular courtyard with octagonal central fountain, and surrounding ground-floor vaulted storerooms (ḥawāṣil).",
+          "ar": "مسقط أفقي مقاس ومنقّى عن مصلحة الآثار المصرية، منشور في كتاب دوريس بيرنس أبو سيف «العمارة الإسلامية في القاهرة: مقدمة» (1989)، شكل 7، ص 40. يُظهر المدخل المحوري (السهم يمينًا)، والصحن المستطيل ذي الفسقية المثمّنة، والحواصل المقبّبة المحيطة بالطابق الأرضي."
+        },
+        "legend": [
+          {
+            "n": "A",
+            "accent": true,
+            "en": "Axial street entrance passage leading from Muḥammad ʿAbduh Street (right)",
+            "ar": "المجاز المحوري للمدخل من شارع محمد عبده (يمينًا)"
+          },
+          {
+            "n": "B",
+            "en": "Open rectangular courtyard paved in stone with octagonal marble fountain",
+            "ar": "الصحن المستطيل المكشوف تتوسطه الفسقية المثمّنة الرخامية"
+          },
+          {
+            "n": "C",
+            "en": "Vaulted ground-floor storerooms and merchant stalls (ḥawāṣil)",
+            "ar": "الحواصل والمخازن المقبّبة في الطابق الأرضي لتجارة الجملة"
+          },
+          {
+            "n": "D",
+            "en": "Stairways rising to the upper merchant quarters and three-level rabʿ apartments",
+            "ar": "السلالم المؤدية إلى غرف التجار ووحدات الربع السكنية العليا"
+          }
+        ],
+        "credit": {
+          "en": "Behrens-Abouseif (1989), Fig. 7, p. 40 (Dept. of Antiquities)",
+          "ar": "بيرنس أبو سيف (1989)، شكل 7، ص 40 (مصلحة الآثار)"
+        },
+        "creditUrl": "https://ghayb.com/wp-content/uploads/2021/01/ISLAMIC_ARCHITECTURE_IN_CAIRO.pdf#page=59"
+      },
+      "en": {
+        "title": "Wikālat Sultan al-Ghūrī",
+        "subtitle": "Cairo’s finest surviving late Mamluk urban caravanserai and rabʿ",
+        "summary": "Built in 1504–05 just east of Sultan al-Ghūrī’s religious complex to endow its operations via waqf revenue, this five-story caravanserai exemplifies late Mamluk commercial urbanism. Two massive stone levels of vaulted storerooms and merchant lodgings support three brick stories of duplex residential apartments (rabʿ) framed by crisp mashrabiyya windows.",
+        "patron": "Sultan al-Ashraf Qānṣūh al-Ghūrī",
+        "district": "al-Azhar / Muḥammad ʿAbduh St. (al-Ghūriyya)",
+        "typology": "Urban Caravanserai (Wikāla) & Rabʿ Apartments",
+        "materials": "Dressed limestone lower levels, brick upper floors, marble mosaic, mashrabiyya timber",
+        "features": [
+          {
+            "title": "Dual Commercial & Residential Plan",
+            "text": "Combines ground-floor vaulted storerooms (ḥawāṣil) and second-floor merchant rooms with a three-story vertical rabʿ rental housing block above."
+          },
+          {
+            "title": "Monumental Ablaq Entrance Portal",
+            "text": "Rarely lavished on commercial buildings, its tall street portal boasts striped ablaq masonry, a trilobed groin vault, carved muqarnas, and marble inlay."
+          },
+          {
+            "title": "Five-Story Courtyard Elevation",
+            "text": "Around the rectangular court and octagonal marble fountain, stone arcades transition cleanly into rhythmic brick façades studded with mashrabiyyas."
+          },
+          {
+            "title": "Waqf Revenue Engine",
+            "text": "Restored in 2004 (today an arts and heritage center), the wikāla exemplifies how Mamluk sultans funded mosques and madrasas through urban trade."
+          }
+        ]
+      },
+      "ar": {
+        "title": "وكالة السلطان قانصوه الغوري",
+        "subtitle": "أكمل نموذج باقٍ للوكالات التجارية والربع السكني في أواخر العصر المملوكي",
+        "summary": "شُيّدت عام 1504–1505م شرق مجموعة السلطان الغوري لتوفير ريع وقفي يموّل أنشطتها الدينية والتعليمية، وتُعد أروع مثال باقٍ للعمارة التجارية المملوكية بالقاهرة. ترتفع فوق طابقي الحواصل والغرف الحجريين ثلاثة طوابق من الآجر تضم وحدات سكنية مزدوجة (الربع) مزينة بمشربيات خشبية متناسقة.",
+        "patron": "السلطان الأشرف قانصوه الغوري",
+        "district": "الأزهر / شارع محمد عبده (الغورية)",
+        "typology": "وكالة تجارية (خان) وربع سكني",
+        "materials": "حجر جيري بالطابقين السفليين، آجر بالطوابق العليا، فسيفساء رخامية، مشربيات خشبية",
+        "features": [
+          {
+            "title": "تخطيط يجمع التجارة بالسكن",
+            "text": "يضم الطابق الأرضي حواصل مقبّبة للتخزين والبيع، والأول غرفًا للتجار، وتعلوها ثلاثة طوابق تمثّل وحدات سكنية للإيجار (ربع)."
+          },
+          {
+            "title": "مدخل تذكاري أبلق فاخر",
+            "text": "يتميّز بمدخل حجري ضخم نادر في المنشآت التجارية، تعلوه طاقية مفصّصة ومقرنصات منحوتة وزخارف رخامية."
+          },
+          {
+            "title": "واجهة الصحن ذات الطوابق الخمسة",
+            "text": "تحيط بالصحن المستطيل ذي الفسقية المثمّنة أروقة حجرية تعلوها طوابق آجُرّية منتظمة الفتحات والمشربيات."
+          },
+          {
+            "title": "دور اقتصادي وقفي متكامل",
+            "text": "رُممت عام 2004م وتُستخدم اليوم مركزًا للإبداع الثقافي والحرف التراثية، وتجسّد نظام الأوقاف المملوكي."
+          }
+        ]
+      }
+    },
+    {
+      "id": "khan-al-zarakisha",
+      "index": "351",
+      "date": "early 16th c.",
+      "pageRef": {
+        "en": "CULTNAT [351] / Survey Index",
+        "ar": "توثيق التراث [351] / فهرس الآثار"
+      },
+      "eraColor": "#E39565",
+      "typeId": "commercial",
+      "photos": [
+        {
+          "src": "https://islamic.cultnat.org/Images/lg/AAAC_8851.jpg",
+          "caption": {
+            "en": "Khān al-Zarākisha — Straight-on elevation showing the ablaq trilobed portal and upper mashrabiyya bays",
+            "ar": "خان الزراكشة — الواجهة الأمامية كاملةً ببوابتها الحجرية الأبلق ومشربياتها الخشبية"
+          },
+          "credit": {
+            "en": "CULTNAT, Bibliotheca Alexandrina (Islamic Cairo Archive AAAC_8851)",
+            "ar": "مركز توثيق التراث الحضاري والطبيعي، مكتبة الإسكندرية (AAAC_8851)"
+          },
+          "creditUrl": "https://islamic.cultnat.org/Object?ID=347&Src=Mon"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Al-Ghouryia_2.jpg",
+          "caption": {
+            "en": "Khān al-Zarākisha — Detail of the stone entrance portal, ground-floor shops, and wooden lattice screens",
+            "ar": "خان الزراكشة — تفاصيل المدخل الحجري والحوانيت السفلية وشبابيك المشربية"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Al-Ghouryia 2.jpg)",
+            "ar": "ويكيميديا كومنز (Al-Ghouryia 2.jpg)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Al-Ghouryia_2.jpg"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Mosque_of_abu_dhahab_DSCF4031.jpg",
+          "caption": {
+            "en": "Urban context — Khān al-Zarākisha (right) standing immediately beside the Mosque of Muḥammad Bey Abūʾl-Dhahab (left)",
+            "ar": "السياق العمراني — خان الزراكشة (يمينًا) ملاصقًا مباشرةً لمسجد محمد بك أبو الذهب (يسارًا)"
+          },
+          "credit": {
+            "en": "Wikimedia Commons (Mosque of abu dhahab DSCF4031)",
+            "ar": "ويكيميديا كومنز (Mosque of abu dhahab DSCF4031)"
+          },
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_abu_dhahab_DSCF4031.jpg"
+        }
+      ],
+      "en": {
+        "title": "Khān al-Zarākisha",
+        "subtitle": "Historic merchant khān surviving alongside the Mosque-Takiyya of Abūʾl-Dhahab",
+        "summary": "Named after the gold-thread embroiderers (zarākisha) who once traded nearby, Khān al-Zarākisha stands on al-Azhar Street directly adjoining the Mosque-Takiyya of Muḥammad Bey Abūʾl-Dhahab. Egypt’s CULTNAT archive attributes the khān to Sultan al-Ashraf Qāytbāy in the early 10th century AH / 16th century (Circassian Mamluk period), though later Ottoman rebuilding reshaped its upper floors. In 1773–74 Abūʾl-Dhahab purchased much of the khān’s land to erect his takiyya, preserving its striking western-facing portal and front façade.",
+        "patron": "Attributed to Sultan al-Ashraf Qāytbāy (CULTNAT; later altered in Ottoman period)",
+        "district": "al-Azhar / al-Tablīṭa Street (beside Abūʾl-Dhahab)",
+        "typology": "Commercial Khān (Caravanserai)",
+        "materials": "Dressed limestone, ablaq masonry, turned-wood mashrabiyya bays, timber lintels",
+        "features": [
+          {
+            "title": "Ablaq Trilobed Stone Portal",
+            "text": "Features alternating light and dark stone voussoirs framing a recessed trilobed entrance arch opening to ground-floor market passages."
+          },
+          {
+            "title": "Multi-Story Mashrabiyya Façade",
+            "text": "Projecting carved wooden lattice windows and stacked casements ventilate the upper commercial and lodging rooms above the street shops."
+          },
+          {
+            "title": "Historic Link to Abūʾl-Dhahab Complex",
+            "text": "When Muḥammad Bey Abūʾl-Dhahab built his mosque and takiyya (1773–74), he absorbed part of the khān’s rear plot while keeping this iconic front elevation intact."
+          },
+          {
+            "title": "Living Book & Textile District",
+            "text": "Flanked by the bustling bookshops of al-Azhar Square, the monument preserves a rare fragment of Cairo’s late Mamluk–Ottoman trade network."
+          }
+        ]
+      },
+      "ar": {
+        "title": "خان الزراكشة",
+        "subtitle": "خان تجاري تاريخي باقٍ ملاصق لمجموعة محمد بك أبو الذهب بالأزهر",
+        "summary": "سُمّي نسبةً إلى حرفيي «الزركشة» والتطريز بخيوط الذهب، ويقع في شارع الأزهر ملاصقًا مباشرةً لجامع وتكية محمد بك أبو الذهب. ينسب مركز توثيق التراث (CULTNAT) تأسيسه إلى السلطان الأشرف قايتباي في أوائل القرن العاشر الهجري / السادس عشر الميلادي (العصر المملوكي الجركسي)، مع تجديدات عثمانية في طوابقه العليا. وفي عام 1773–1774م اشترى محمد بك أبو الذهب جانبًا كبيرًا من أرضه لبناء تكيته، مع إبقاء مدخله وواجهته الغربية قائمة حتى اليوم.",
+        "patron": "يُنسب إلى السلطان الأشرف قايتباي (توثيق التراث؛ مع تعديلات عثمانية لاحقة)",
+        "district": "الأزهر / شارع التبليطة (بجوار أبي الذهب)",
+        "typology": "خان تجاري (وكالة)",
+        "materials": "حجر جيري مشذّب، مداميك أبلق، مشربيات خشبية، أعتاب خشبية",
+        "features": [
+          {
+            "title": "مدخل حجري أبلق مفصّص",
+            "text": "يتوسط الواجهة مدخل غائر بعقد مفصّص ومداميك حجرية متناوبة (أبلق) يقود إلى داخل الخان."
+          },
+          {
+            "title": "مشربيات خشبية متعددة الطوابق",
+            "text": "تبرز من الواجهة شبابيك مشربية وكوى خشبية منتظمة تمنح التهوية والإضاءة للغرف العليا فوق الحوانيت."
+          },
+          {
+            "title": "الارتباط المكاني بتكية أبو الذهب",
+            "text": "أُقيمت تكية محمد بك أبو الذهب (1773–1774م) على جزء من أرض الخان الخلفية، مع الحفاظ على واجهته ومدخله القائمين."
+          },
+          {
+            "title": "استمرارية النشاط التجاري",
+            "text": "لا تزال حوانيته السفلية جزءًا حيًا من سوق الكتب والتجارة التاريخي بمحيط ميدان الأزهر."
           }
         ]
       }

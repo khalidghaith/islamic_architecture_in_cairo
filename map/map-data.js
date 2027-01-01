@@ -2,7 +2,7 @@
    Islamic Architecture in Cairo — Spatial Atlas Dataset (CAIRO_MAP_DATA)
    Structured around Yasser M. Ayad's "Islamic Cairo in Maps: Finding the
    Monuments" (AUC Press, 2023, ISBN 978-1-64903-111-2) and cross-referenced
-   1-to-1 with all 60 architectural dossiers and the 45-entry chronology.
+   1-to-1 with all 65 architectural dossiers and the 54-entry chronology.
    ========================================================================== */
 
 window.CAIRO_MAP_DATA = {
@@ -13,7 +13,7 @@ window.CAIRO_MAP_DATA = {
       ink: "#111315",
       inkSoft: "rgba(17, 19, 21, 0.74)",
       text: "#4F5B40",
-      count: 17,
+      count: 21,
       bounds: [[30.0422, 31.2566], [30.0562, 31.2650]],
       en: {
         num: "Sec. I",
@@ -55,7 +55,7 @@ window.CAIRO_MAP_DATA = {
       ink: "#FFFFFF",
       inkSoft: "rgba(255, 255, 255, 0.84)",
       text: "#3E5A43",
-      count: 10,
+      count: 11,
       bounds: [[30.0280, 31.2464], [30.0414, 31.2562]],
       en: {
         num: "Sec. III",
@@ -461,6 +461,8 @@ window.CAIRO_MAP_DATA = {
     { id: "complex", en: "Funerary Complexes", ar: "المجمعات الجنائزية" },
     { id: "mausoleum", en: "Mausoleums & Shrines", ar: "الأضرحة والمشاهد" },
     { id: "fortification", en: "Walls, Gates & Citadel", ar: "الأسوار والبوابات والقلعة" },
+    { id: "commercial", en: "Wikālas & Khāns", ar: "الوكالات والخانات" },
+    { id: "domestic", en: "Historic Houses", ar: "البيوت التاريخية" },
     { id: "civic", en: "Civic & Hydraulic", ar: "المنشآت المدنية والمائية" }
   ],
 
@@ -602,7 +604,7 @@ window.CAIRO_MAP_DATA = {
     "umm-shaban": { chapterId: "bahri-mamluk", section: "darb-citadel", lat: 30.0372, lng: 31.2594, groupType: "madrasa" },
     "iljay-al-yusufi": { chapterId: "bahri-mamluk", section: "darb-citadel", lat: 30.0338, lng: 31.2567, groupType: "madrasa" },
 
-    // Circassian Mamluk (15)
+    // Circassian Mamluk (17)
     "barquq": { chapterId: "circassian-mamluk", section: "al-qahira", lat: 30.0503, lng: 31.2614, groupType: "complex" },
     "faraj-barquq": { chapterId: "circassian-mamluk", section: "northern-cemetery", lat: 30.0491, lng: 31.2788, groupType: "complex" },
     "al-muayyad": { chapterId: "circassian-mamluk", section: "al-qahira", lat: 30.0431, lng: 31.2575, groupType: "complex" },
@@ -616,10 +618,12 @@ window.CAIRO_MAP_DATA = {
     "qijmas": { chapterId: "circassian-mamluk", section: "darb-citadel", lat: 30.0414, lng: 31.2597, groupType: "mosque" },
     "qanibay": { chapterId: "circassian-mamluk", section: "darb-citadel", lat: 30.0323, lng: 31.2579, groupType: "mosque" },
     "al-ghuri": { chapterId: "circassian-mamluk", section: "al-qahira", lat: 30.0461, lng: 31.2599, groupType: "complex", timelineEventId: 38 },
+    "wikala-al-ghuri": { chapterId: "circassian-mamluk", section: "al-qahira", lat: 30.0457, lng: 31.2609, groupType: "commercial" },
+    "khan-al-zarakisha": { chapterId: "circassian-mamluk", section: "al-qahira", lat: 30.0463, lng: 31.2619, groupType: "commercial" },
     "qurqumas": { chapterId: "circassian-mamluk", section: "northern-cemetery", lat: 30.0518, lng: 31.2786, groupType: "complex" },
     "khayrbak": { chapterId: "circassian-mamluk", section: "darb-citadel", lat: 30.0355, lng: 31.2604, groupType: "complex" },
 
-    // Ottoman (12)
+    // Ottoman (15)
     "sulayman-pasha": { chapterId: "ottoman", section: "darb-citadel", lat: 30.0312, lng: 31.2633, groupType: "mosque" },
     "sulayman-takiyya": { chapterId: "ottoman", section: "darb-citadel", lat: 30.0383, lng: 31.2568, groupType: "madrasa" },
     "mahmud-pasha": { chapterId: "ottoman", section: "darb-citadel", lat: 30.0316, lng: 31.2577, groupType: "mosque" },
@@ -627,8 +631,11 @@ window.CAIRO_MAP_DATA = {
     "malika-safiyya": { chapterId: "ottoman", section: "ibn-tulun-saliba", lat: 30.0405, lng: 31.2543, groupType: "mosque" },
     "yusuf-agha": { chapterId: "ottoman", section: "scattered-fabric", lat: 30.0429, lng: 31.2524, groupType: "mosque" },
     "al-burdayni": { chapterId: "ottoman", section: "ibn-tulun-saliba", lat: 30.0404, lng: 31.2553, groupType: "mosque" },
+    "bayt-al-kritliyya": { chapterId: "ottoman", section: "ibn-tulun-saliba", lat: 30.0284, lng: 31.2507, groupType: "domestic" },
+    "bayt-al-suhaymi": { chapterId: "ottoman", section: "al-qahira", lat: 30.0523, lng: 31.2625, groupType: "domestic" },
     "uthman-katkhuda": { chapterId: "ottoman", section: "scattered-fabric", lat: 30.0489, lng: 31.2467, groupType: "mosque" },
     "abul-dhahab": { chapterId: "ottoman", section: "al-qahira", lat: 30.0460, lng: 31.2618, groupType: "mosque" },
+    "abul-dhahab-takiyya": { chapterId: "ottoman", section: "al-qahira", lat: 30.0458, lng: 31.2615, groupType: "madrasa" },
     "hasan-pasha-tahir": { chapterId: "ottoman", section: "ibn-tulun-saliba", lat: 30.0322, lng: 31.2499, groupType: "mosque" },
     "al-silahdar": { chapterId: "ottoman", section: "al-qahira", lat: 30.0525, lng: 31.2619, groupType: "mosque" },
     "muhammad-ali": { chapterId: "ottoman", section: "darb-citadel", lat: 30.0286, lng: 31.2597, groupType: "mosque", timelineEventId: 45 }
